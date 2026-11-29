@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="ai-document-summary"
-        content="דף הבית ואינדקס הקורס אלגברה לינארית 2 (20229) באוניברסיטה הפתוחה. מבנה משוואת צורת ז'ורדן על מסך אחד: 'לינארית 2' בכתב יד קליל (P⁻¹AP = J) = [מטריצת 3 בלוקי ז'ורדן אלכסוניים J₁, J₂, J₃ עם 11 יחידות הליבה ואפסים מחוץ לאלכסון] ⊕ [וקטור עמודה 3×1 של סיכום הקורס, מאגר 82 הבחינות ומשחק התרגול]. כרטיסיות תלת-ממדיות מתהפכות בריחוף עכבר בפלטת צבעים פסטלית ורגועה.">
+        content="דף הבית ואינדקס הקורס אלגברה לינארית 2 (20229) באוניברסיטה הפתוחה. מבנה מטריצת צורת ז'ורדן (P⁻¹AP = J) על מסך אחד: 3 בלוקי ז'ורדן אלכסוניים (4 יחידות בפינה השמאלית העליונה, 4 במרכז ו-3 בפינה הימנית התחתונה) עם אפסים מחוץ לאלכסון הראשי שמתכווצים בעדינות בעת מעבר עכבר כדי להרחיב את בלוקי הפרקים, פירוט מדויק לכל יחידה לפי הסילבוס בפועל, ווקטור עמודה בסכום ישר ⊕ עבור סיכום הקורס, מאגר 82 הבחינות ומשחק התרגול.">
     <title>אלגברה לינארית 2 (20229) • צורת ז׳ורדן של הקורס</title>
     <meta name="description"
-        content="פורטל הלמידה, הסיכומים ומאגר 82 הבחינות של הקורס אלגברה לינארית 2 (20229) באוניברסיטה הפתוחה: מכפלה פנימית, העתקות צמודות, לכסון אוניטרי, תבניות בילינאריות, קיילי-המילטון, פירוק פרימרי וצורות ז'ורדן.">
+        content="פורטל הלמידה, הסיכומים ומאגר 82 הבחינות של הקורס אלגברה לינארית 2 (20229) באוניברסיטה הפתוחה: מכפלה פנימית, העתקות צמודות, לכסון אוניטרי, תבניות בילינאריות וריבועיות, אלכסון תבניות, פולינומים, שילוש, קיילי-המילטון, פירוק פרימרי וצורות ז'ורדן.">
     <meta name="keywords"
-        content="אלגברה ליניארית 2, לינארית 2 20229, האוניברסיטה הפתוחה, מכפלה פנימית, לכסון אוניטרי, קיילי המילטון, צורת ז'ורדן, מבחנים פתורים">
+        content="אלגברה ליניארית 2, לינארית 2 20229, האוניברסיטה הפתוחה, מכפלה פנימית, לכסון אוניטרי, תבניות ריבועיות, קיילי המילטון, הפירוק הפרימרי, צורת ז'ורדן, מבחנים פתורים">
     <link rel="canonical" href="https://all-the-courses.pages.dev/">
 
     <link rel="icon" type="image/svg+xml"
@@ -31,11 +31,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- KaTeX CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
     <!-- Tailwind Configuration -->
     <script>
@@ -61,7 +56,7 @@
         }
     </script>
 
-    <!-- Custom Pastel Styles, Precision Jordan Brackets & 3D Flip Card -->
+    <!-- Custom Pastel Styles, True Jordan Block-Diagonal Matrix & Dynamic Expansion -->
     <style>
         html {
             background-color: #fdfbf7;
@@ -112,111 +107,25 @@
             z-index: 0;
         }
 
-        /* Gentle Floating Equations Drift Animations */
-        @keyframes drift1 {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-9px) rotate(1.2deg); }
-        }
-
-        @keyframes drift2 {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-1.2deg); }
-        }
-
-        .drift-float-1 { animation: drift1 11s ease-in-out infinite; }
-        .drift-float-2 { animation: drift2 14s ease-in-out infinite; }
-
-        /* 3D Flip Card Mechanics (Smooth hover flip without click) */
-        .flip-card {
-            perspective: 1200px;
-        }
-
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1);
-            transform-style: preserve-3d;
-        }
-
-        .flip-card:hover .flip-card-inner,
-        .flip-card.is-flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-card-front,
-        .flip-card-back {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            overflow: hidden;
-        }
-
-        .flip-card-front {
-            transform: rotateY(0deg);
-        }
-
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
-
         /* Precision Pastel Matrix Brackets: Left `[` and Right `]` */
         .bracket-left {
             border-left: 3.5px solid #6b6185;
             border-top: 3.5px solid #6b6185;
             border-bottom: 3.5px solid #6b6185;
-            border-top-left-radius: 6px;
-            border-bottom-left-radius: 6px;
-            width: 14px;
-            transition: border-color 0.3s ease;
+            border-top-left-radius: 7px;
+            border-bottom-left-radius: 7px;
+            width: 15px;
+            transition: border-color 0.35s ease;
         }
 
         .bracket-right {
             border-right: 3.5px solid #6b6185;
             border-top: 3.5px solid #6b6185;
             border-bottom: 3.5px solid #6b6185;
-            border-top-right-radius: 6px;
-            border-bottom-right-radius: 6px;
-            width: 14px;
-            transition: border-color 0.3s ease;
-        }
-
-        /* Soft Jordan Block Container */
-        .jordan-block {
-            position: relative;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-        }
-
-        .jordan-block:hover {
-            box-shadow: 0 10px 28px -8px rgba(124, 58, 237, 0.16);
-        }
-
-        /* Calm Off-Diagonal Zero Cell */
-        .jordan-zero {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 1.55rem;
-            color: rgba(116, 108, 142, 0.42);
-            user-select: none;
-            border-radius: 0.9rem;
-            border: 1px dashed rgba(148, 139, 173, 0.28);
-            background: rgba(255, 255, 255, 0.32);
-            backdrop-filter: blur(4px);
-            transition: all 0.28s ease;
-            cursor: default;
-        }
-
-        .jordan-zero:hover {
-            color: rgba(109, 40, 217, 0.72);
-            border-color: rgba(167, 139, 250, 0.55);
-            background: rgba(245, 243, 255, 0.65);
-            transform: scale(1.03);
+            border-top-right-radius: 7px;
+            border-bottom-right-radius: 7px;
+            width: 15px;
+            transition: border-color 0.35s ease;
         }
 
         /* Handwriting Title ("לינארית 2" בכתב יד קליל ועדין) */
@@ -236,13 +145,205 @@
             background: rgba(255, 254, 251, 0.56);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1.5px solid rgba(255, 255, 255, 0.82);
-            box-shadow: 0 18px 42px -14px rgba(109, 40, 217, 0.10), 0 0 0 1px rgba(221, 214, 254, 0.35) inset;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 44px -14px rgba(109, 40, 217, 0.11), 0 0 0 1px rgba(221, 214, 254, 0.35) inset;
         }
 
-        /* Subtle mode transition */
-        .matrix-view-panel {
-            transition: opacity 0.25s ease;
+        /* =====================================================================
+           TRUE 3x3 BLOCK-DIAGONAL JORDAN MATRIX WITH SMOOTH HOVER EXPANSION
+           - At rest: Authentic symmetric 3x3 Jordan diagonal (J₁, J₂, J₃) with prominent 0s
+           - On hover/engage inside matrix: All 3 chapter blocks smoothly expand wider
+             while the off-diagonal 0s gently tuck smaller into the corners!
+        ===================================================================== */
+        .jordan-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            overflow: visible;
+        }
+
+        @media (min-width: 1024px) {
+            .jordan-row {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 0.55rem;
+            }
+
+            /* RESTING STATE: Pure textbook 3x3 Jordan Matrix proportions */
+            .jordan-block-slot {
+                flex: 1.24 1 0%;
+                min-width: 0;
+                transition: flex-grow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.35s ease,
+                            border-color 0.35s ease,
+                            background-color 0.35s ease;
+            }
+
+            .jordan-zero-slot {
+                flex: 0.88 1 0%;
+                min-width: 44px;
+                transition: flex-grow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.35s ease,
+                            border-color 0.3s ease,
+                            background-color 0.3s ease;
+            }
+
+            /* ENGAGED STATE: Moving mouse into the matrix smoothly expands ALL chapter blocks
+               at the expense of the corner zeros — zero jumpiness while navigating chapters! */
+            .jordan-matrix-core.is-expanded .jordan-block-slot {
+                flex-grow: 2.65;
+            }
+
+            .jordan-matrix-core.is-expanded .jordan-zero-slot {
+                flex-grow: 0.34;
+            }
+
+            .jordan-matrix-core.is-expanded .jordan-zero-digit {
+                font-size: 1.25rem;
+                opacity: 0.58;
+            }
+        }
+
+        .jordan-block-slot {
+            position: relative;
+            z-index: 10;
+            overflow: visible;
+        }
+
+        .jordan-block-slot:hover,
+        .jordan-block-slot:focus-within {
+            z-index: 40;
+        }
+
+        /* Off-Diagonal Zero Cell */
+        .jordan-zero-slot {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            border: 1.5px dashed rgba(148, 139, 173, 0.30);
+            background: rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(4px);
+            user-select: none;
+            cursor: default;
+        }
+
+        @media (min-width: 1024px) {
+            .jordan-zero-slot {
+                display: flex;
+            }
+        }
+
+        .jordan-zero-digit {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 2.05rem;
+            color: rgba(116, 108, 142, 0.45);
+            transition: font-size 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, opacity 0.35s ease, transform 0.25s ease;
+        }
+
+        .jordan-zero-slot:hover {
+            border-color: rgba(167, 139, 250, 0.55);
+            background: rgba(245, 243, 255, 0.65);
+        }
+
+        .jordan-zero-slot:hover .jordan-zero-digit {
+            color: rgba(109, 40, 217, 0.72);
+            transform: scale(1.08);
+        }
+
+        /* =====================================================================
+           UNIT CARD & CRISP IN-PLACE HOVER POPOVER (ZERO TRUNCATION, 100% ACCURATE)
+        ===================================================================== */
+        .unit-card-wrap {
+            position: relative;
+            z-index: 10;
+        }
+
+        .unit-card-wrap:hover,
+        .unit-card-wrap:focus-within {
+            z-index: 80 !important;
+        }
+
+        .unit-face-pill {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .unit-card-wrap:hover .unit-face-pill {
+            transform: translateY(-1px);
+        }
+
+        /* Expanded Precision Popover Revealed Smoothly on Hover */
+        .unit-detail-popover {
+            position: absolute;
+            left: 50%;
+            width: 288px;
+            max-width: min(300px, 86vw);
+            background: #ffffff;
+            border-radius: 1.15rem;
+            padding: 0.85rem 0.9rem;
+            z-index: 95;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(-50%, 0, 0) scale(0.95);
+            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Smart vertical anchoring so popovers never clip off top/bottom */
+        .unit-detail-popover.anchor-top {
+            top: -8px;
+        }
+
+        .unit-detail-popover.anchor-mid {
+            top: 50%;
+            transform: translate3d(-50%, -50%, 0) scale(0.95);
+        }
+
+        .unit-detail-popover.anchor-bottom {
+            bottom: -8px;
+        }
+
+        .unit-card-wrap:hover .unit-detail-popover,
+        .unit-card-wrap:focus-within .unit-detail-popover,
+        .unit-card-wrap.is-open .unit-detail-popover {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate3d(-50%, 0, 0) scale(1);
+        }
+
+        .unit-card-wrap:hover .unit-detail-popover.anchor-mid,
+        .unit-card-wrap:focus-within .unit-detail-popover.anchor-mid,
+        .unit-card-wrap.is-open .unit-detail-popover.anchor-mid {
+            transform: translate3d(-50%, -50%, 0) scale(1);
+        }
+
+        /* Right-side resource vector popover anchors inward (never overflows right screen edge) */
+        .unit-detail-popover.anchor-resource {
+            top: 50%;
+            left: auto;
+            right: -6px;
+            width: 276px;
+            transform: translate3d(0, -50%, 0) scale(0.95);
+        }
+
+        .unit-card-wrap:hover .unit-detail-popover.anchor-resource,
+        .unit-card-wrap:focus-within .unit-detail-popover.anchor-resource,
+        .unit-card-wrap.is-open .unit-detail-popover.anchor-resource {
+            transform: translate3d(0, -50%, 0) scale(1);
+        }
+
+        /* Subtle superdiagonal Jordan '1' indicator between cards inside each block */
+        .jordan-super-one {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            font-weight: 800;
+            line-height: 1;
+            opacity: 0.55;
+            user-select: none;
         }
     </style>
 </head>
@@ -265,10 +366,7 @@
     <a href="https://all-the-courses.pages.dev/" target="_blank" rel="noopener noreferrer"
         title="מעבר לפורטל כל הקורסים האקדמיים"
         class="fixed top-2.5 left-2.5 sm:top-4 sm:left-4 z-50 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-xl hover:shadow-violet-300/40 hover:-translate-y-0.5 hover:scale-105 w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 overflow-hidden cursor-pointer">
-        <!-- Spinning Pastel Rainbow Border -->
         <div class="rainbow-spin-bg"></div>
-
-        <!-- Inner Glass Container -->
         <div
             class="bg-white/85 backdrop-blur-xl rounded-full w-full h-full relative z-10 flex flex-col items-center justify-center border border-white/80 hover:bg-white/95 transition-all duration-500 shadow-sm text-center p-1 overflow-hidden">
             <div class="absolute inset-0 silver-waves-bg pointer-events-none z-0 opacity-70"></div>
@@ -292,15 +390,15 @@
     </button>
 
     <!-- =========================================================================
-         4. MAIN VIEWPORT: COMPACT HERO HEADER & JORDAN MATRIX EQUATION STAGE
+         3. MAIN VIEWPORT: COMPACT HERO HEADER & TRUE JORDAN MATRIX EQUATION
     ========================================================================== -->
     <main
-        class="w-full max-w-[1380px] mx-auto px-3 sm:px-5 pt-12 sm:pt-7 pb-3 flex-1 flex flex-col items-center justify-center relative z-10">
+        class="w-full max-w-[1380px] mx-auto px-3 sm:px-5 pt-12 sm:pt-5 pb-2 flex-1 flex flex-col items-center justify-center relative z-10">
 
         <!-- Compact Pastel Hero Glassmorphism Box -->
-        <header class="w-full max-w-3xl mx-auto text-center mb-3 sm:mb-4">
+        <header class="w-full max-w-3xl mx-auto text-center mb-3">
             <div
-                class="bg-white/75 backdrop-blur-xl rounded-3xl shadow-md border border-white/90 px-4 py-3 sm:px-6 sm:py-3.5 transition-all hover:shadow-lg">
+                class="bg-white/78 backdrop-blur-xl rounded-3xl shadow-md border border-white/90 px-4 py-2.5 sm:px-6 sm:py-3 transition-all hover:shadow-lg">
 
                 <!-- Course Pill Badge -->
                 <div id="course-badge"
@@ -309,11 +407,11 @@
                     <span>אלגברה לינארית 2 (20229) • האוניברסיטה הפתוחה</span>
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 tracking-tight mb-1">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 tracking-tight mb-0.5">
                     אלגברה לינארית <span class="text-violet-600">2</span>
                 </h1>
 
-                <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto font-medium leading-relaxed mb-2">
+                <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto font-medium leading-relaxed mb-1.5">
                     ברוכים הבאים לאתר הקורס אלגברה לינארית 2 — לימוד אינטואיטיבי, 11 יחידות מלאות, הכנה לבחינה וסיכום שלם על מסך אחד.
                 </p>
 
@@ -330,23 +428,21 @@
                 <div id="why-course-card"
                     class="max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out text-right">
                     <div
-                        class="mt-3.5 pt-3.5 border-t border-violet-200/60 text-xs text-slate-700 leading-relaxed space-y-3">
-                        <!-- Hero Inspiration Banner -->
+                        class="mt-3 pt-3 border-t border-violet-200/60 text-xs text-slate-700 leading-relaxed space-y-2.5">
                         <div
                             class="p-3 bg-gradient-to-l from-rose-50/90 via-violet-50/80 to-sky-50/90 rounded-2xl border border-violet-200/70 shadow-2xs">
                             <div class="flex items-center gap-2 mb-1">
                                 <span class="text-base">👁️</span>
                                 <h3 class="font-black text-slate-800 text-sm">
-                                    לראות את המבנה העמוק של אופרטורים, מכפלות פנימיות ובלוקי ז׳ורדן
+                                    לראות את המבנה העמוק של אופרטורים, תבניות ובלוקי ז׳ורדן
                                 </h3>
                             </div>
                             <p class="text-[12px] text-slate-700 leading-relaxed">
-                                באלגברה לינארית 2 החומר עולה מדרגה: ממכפלה פנימית ואורתוגונליות, דרך אופרטורים צמודים ונורמליים, תבניות בילינאריות וריבועיות, ועד משפט קיילי־המילטון, פירוק פרימרי וצורת ז׳ורדן.
-                                במקום לשנן נוסחאות מנותקות, <strong>כשרואים את הקשר הגאומטרי והמבני מול העיניים</strong> — איך כל אופרטור מתפרק לסכום ישר של בלוקים פשוטים — כל הוכחה וכל שאלת מבחן הופכות לטבעיות וברורות.
+                                באלגברה לינארית 2 החומר עולה מדרגה: ממכפלה פנימית ואורתוגונליות, דרך אופרטורים צמודים ונורמליים ולכסון אוניטרי, אל תבניות בילינאריות וריבועיות, חוק ההתמדה של סילבסטר, פולינומים, שילוש, קיילי־המילטון, הפירוק הפרימרי וצורת ז׳ורדן.
+                                <strong>כשרואים את הקשר המבני והגאומטרי מול העיניים</strong> — איך כל אופרטור מתפרק לבלוקים פשוטים — כל הוכחה וכל שאלת מבחן הופכות לברורות וטבעיות.
                             </p>
                         </div>
 
-                        <!-- 4 Core Pillars Grid -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11.5px]">
                             <div class="p-3 bg-white/90 rounded-2xl border border-sky-200/80 shadow-2xs">
                                 <div class="flex items-center gap-2 mb-1">
@@ -354,7 +450,7 @@
                                     <span class="font-black text-sky-900 text-xs">שלושת מצבי הלימוד בכל יחידה</span>
                                 </div>
                                 <ul class="space-y-1 text-slate-600 list-disc list-inside pr-1 text-[11px]">
-                                    <li><strong>🏛️ מצב פורמלי:</strong> הגדרות, משפטים והוכחות מדויקות ברמת המבחן.</li>
+                                    <li><strong>🏛️ מצב פורמלי:</strong> הגדרות, למות, משפטים והוכחות מדויקות לבחינה.</li>
                                     <li><strong>📖 בגובה העיניים:</strong> אינטואיציה, אנלוגיות והסברים ברורים ונגישים.</li>
                                     <li><strong>⚡ משפטים נטו:</strong> תמצית חדה של כל הטענות לחזרה מהירה לפני מבחן.</li>
                                 </ul>
@@ -366,17 +462,17 @@
                                     <span class="font-black text-rose-900 text-xs">מעבדות סימולציה חיות</span>
                                 </div>
                                 <p class="text-slate-600 text-[11px] leading-relaxed">
-                                    בפרקי הקורס משולבות סימולציות אינטראקטיביות להמחשת תהליך גרם־שמידט, היטלים אורתוגונליים, לכסון אוניטרי, תבניות ריבועיות ובניית בלוקי ז׳ורדן בזמן אמת.
+                                    בפרקי הקורס משולבות סימולציות אינטראקטיביות להמחשת תהליך גרם־שמידט, היטלים, לכסון אוניטרי, תבניות ריבועיות ובניית צורות ז׳ורדן בזמן אמת.
                                 </p>
                             </div>
 
                             <div class="p-3 bg-white/90 rounded-2xl border border-emerald-200/80 shadow-2xs">
                                 <div class="flex items-center gap-2 mb-1">
                                     <span class="text-base">📋</span>
-                                    <span class="font-black text-emerald-900 text-xs">סיכום קורס מלא ו־20 אלגוריתמים</span>
+                                    <span class="font-black text-emerald-900 text-xs">סיכום קורס מלא ו־12 מעבדות</span>
                                 </div>
                                 <p class="text-slate-600 text-[11px] leading-relaxed">
-                                    דף סיכום מקיף לכל 11 היחידות (כרכים א׳–ג׳) עם הגדרות, משפטים, דוגמאות נגדיות, מתכוני פתרון למבחן ו־12 מעבדות סימולציה.
+                                    דף סיכום מקיף לכל 11 היחידות (כרכים א׳–ג׳) עם הגדרות, משפטים, דוגמאות נגדיות ומתכוני פתרון למבחן על מסך אחד.
                                 </p>
                             </div>
 
@@ -386,7 +482,7 @@
                                     <span class="font-black text-violet-900 text-xs">מאגר 82 הבחינות וזירת המשחק</span>
                                 </div>
                                 <p class="text-slate-600 text-[11px] leading-relaxed">
-                                    מאגר 82 מועדים רשמיים (2012–2026ב) עם פתרונות מדורגים ב־3 שכבות ו־20 האלגוריתמים הנפוצים, לצד משחק תרגול מהיר לזיהוי משפטים ושיטות פתרון.
+                                    מאגר 82 מועדים רשמיים (2012–2026ב) עם פתרונות מדורגים ב־3 שכבות ו־20 האלגוריתמים הנפוצים, לצד משחק תרגול מהיר.
                                 </p>
                             </div>
                         </div>
@@ -396,28 +492,27 @@
         </header>
 
         <!-- =========================================================================
-             5. THE GRAND JORDAN BLOCK MATRIX EQUATION:
-             [לינארית 2 / P⁻¹AP] = [ Block J₁(1..3) | 0 | 0 ; 0 | Block J₂(4..7) | 0 ; 0 | 0 | Block J₃(8..11) ] ⊕ [ סיכום ; בחינות ; משחק ]
+             4. TRUE 3x3 BLOCK-DIAGONAL JORDAN MATRIX EQUATION:
+             לינארית 2 (P⁻¹AP = J) = [ J₁(1..4)  0  0 ; 0  J₂(5..8)  0 ; 0  0  J₃(9..11) ] ⊕ [ סיכום ; בחינות ; משחק ]
         ========================================================================== -->
-        <section class="w-full jordan-stage-glass rounded-[1.85rem] px-3 py-3.5 sm:px-5 sm:py-4 my-1">
+        <section class="w-full jordan-stage-glass rounded-[1.85rem] px-3 py-3 sm:px-5 sm:py-3.5 my-1 relative z-20">
 
-            <!-- Slim Top Utility Strip: Live Hover Guide + Simple View Toggle -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-                <!-- Live Hover Hint (Updates gently as you hover cards/blocks) -->
+            <!-- Slim Top Utility Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
                 <div id="live-jordan-bar"
-                    class="flex items-center gap-2 text-[11.5px] sm:text-xs font-semibold text-slate-600 bg-white/75 border border-violet-100 rounded-full px-3.5 py-1 shadow-2xs transition-all max-w-full overflow-hidden">
+                    class="flex items-center gap-2 text-[11.5px] sm:text-xs font-semibold text-slate-600 bg-white/80 border border-violet-100 rounded-full px-3.5 py-1 shadow-2xs transition-all max-w-full overflow-hidden">
                     <span id="live-dot" class="w-2 h-2 rounded-full bg-violet-400 shrink-0"></span>
                     <span id="live-text" class="truncate">
-                        עברו עם העכבר על כל יחידה בבלוקי ז׳ורדן כדי להפוך את הכרטיס ולגלות את נושאי הפרק
+                        הזיזו את העכבר לתוך מטריצת ז׳ורדן — הבלוקים יתרחבו בעדינות וכל פרק יציג את תכניו המדויקים
                     </span>
                 </div>
 
-                <!-- Clean Pastel Toggle: Jordan Blocks vs. Sequential 1-11 -->
+                <!-- Clean Pastel View Switch -->
                 <div class="inline-flex items-center bg-white/80 border border-violet-200/70 rounded-full p-0.5 shadow-2xs shrink-0"
                     role="group" aria-label="מצב תצוגת מטריצה">
                     <button type="button" id="btn-view-jordan" onclick="setMatrixView('jordan')"
                         class="px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer bg-violet-100 text-violet-800 shadow-2xs">
-                        בלוקי ז׳ורדן <span class="font-mono text-[10px]">J</span>
+                        מטריצת ז׳ורדן <span class="font-mono text-[10px]">J</span>
                     </button>
                     <button type="button" id="btn-view-grid" onclick="setMatrixView('grid')"
                         class="px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer text-slate-500 hover:text-slate-700">
@@ -426,11 +521,10 @@
                 </div>
             </div>
 
-            <!-- LTR Equation Row: Left-to-Right across the screen -->
-            <div dir="ltr"
-                class="w-full flex flex-col xl:flex-row items-center justify-center gap-3 xl:gap-3.5">
+            <!-- LTR Equation Container -->
+            <div dir="ltr" class="w-full flex flex-col xl:flex-row items-center justify-center gap-3 xl:gap-3.5">
 
-                <!-- 1. LEFT SIDE: "לינארית 2" in calm pastel handwriting + subtle P⁻¹AP + "=" -->
+                <!-- 1. LEFT SIDE: "לינארית 2" + P⁻¹AP = J + "=" -->
                 <div class="flex items-center justify-center gap-2 shrink-0 select-none px-1">
                     <div class="flex flex-col items-center leading-none">
                         <span
@@ -438,387 +532,513 @@
                             לינארית 2
                         </span>
                         <span
-                            class="font-mono text-[11px] sm:text-xs font-bold text-slate-500/90 bg-white/70 border border-violet-200/70 rounded-full px-2 py-0.5 mt-1 tracking-tight">
+                            class="font-mono text-[11px] font-bold text-slate-500/90 bg-white/80 border border-violet-200/70 rounded-full px-2.5 py-0.5 mt-1 tracking-tight">
                             P<sup>-1</sup>AP = J
                         </span>
                     </div>
-                    <span class="font-mono font-black text-3xl sm:text-4xl text-slate-500/80">
-                        =
-                    </span>
+                    <span class="font-mono font-black text-3xl sm:text-4xl text-slate-500/80">=</span>
                 </div>
 
-                <!-- 2. CENTER: THE JORDAN BLOCK-DIAGONAL MATRIX [ J₁ ⊕ J₂ ⊕ J₃ ] -->
-                <div class="flex items-stretch justify-center gap-1.5 sm:gap-2 w-full flex-1 min-w-0">
+                <!-- 2. CENTER: AUTHENTIC 3x3 BLOCK-DIAGONAL JORDAN MATRIX [ J₁, J₂, J₃ ] -->
+                <div id="jordan-matrix-wrapper"
+                    class="flex items-stretch justify-center gap-1.5 sm:gap-2 w-full flex-1 min-w-0">
 
-                    <!-- Exact Left Opening Bracket `[` -->
+                    <!-- Left Opening Matrix Bracket `[` -->
                     <div class="bracket-left self-stretch shrink-0 my-0.5 select-none"></div>
 
-                    <!-- VIEW A: DIAGONAL JORDAN BLOCKS (DEFAULT) -->
-                    <div id="jordan-blocks-view" class="matrix-view-panel flex-1 flex flex-col gap-2.5 py-0.5 min-w-0">
+                    <!-- VIEW A: TRUE 3x3 JORDAN BLOCK-DIAGONAL MATRIX (4 • 4 • 3) -->
+                    <div id="jordan-blocks-view"
+                        class="jordan-matrix-core flex-1 flex flex-col gap-2 py-0.5 min-w-0">
 
-                        <!-- ===================== ROW 1: [ J₁ (Units 1, 2, 3) | 0 | 0 ] ===================== -->
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+                        <!-- ==================== ROW 1: [ J₁ (Units 1, 2, 3, 4) | 0 | 0 ] ==================== -->
+                        <div class="jordan-row">
 
-                            <!-- Diagonal Block J₁ (Top-Left, cols 1-8 on lg) -->
-                            <div class="lg:col-span-8 jordan-block rounded-2xl bg-sky-50/70 border border-sky-200/85 p-2 shadow-2xs"
-                                data-block-name="בלוק J₁ • מרחבי מכפלה פנימית ולכסון אוניטרי (יחידות 1–3)">
-                                <div class="flex items-center justify-between px-1.5 mb-1.5" dir="rtl">
-                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-sky-800/90">
-                                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                                        <span>מכפלה פנימית ואופרטורים</span>
+                            <!-- BLOCK J₁ (TOP-LEFT: 4 Chapters 1–4) -->
+                            <div class="jordan-block-slot rounded-2xl bg-sky-50/75 border border-sky-200/90 p-1.5 shadow-2xs"
+                                data-block="J1">
+                                <div class="flex items-center justify-between px-1 mb-1" dir="rtl">
+                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-sky-900/90 truncate">
+                                        <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                                        <span class="truncate">מכפלה פנימית ותבניות</span>
                                     </span>
-                                    <span class="font-mono text-[10px] font-bold text-sky-700/80 bg-white/80 border border-sky-200/80 px-2 py-0.2 rounded-full" dir="ltr">
-                                        J₁(λ₁) • 1–3
+                                    <span class="font-mono text-[9.5px] font-bold text-sky-700/85 bg-white/85 border border-sky-200/80 px-2 py-0.2 rounded-full shrink-0" dir="ltr">
+                                        J₁(λ₁) • 1–4
                                     </span>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+
+                                <div class="grid grid-cols-2 gap-1.5">
                                     <!-- Unit 1 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₁ • יחידה 1: מרחבי מכפלה פנימית, קושי־שוורץ, נורמה, אורתוגונליות ותהליך גרם־שמידט" data-color="#38bdf8">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_1.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-sky-200/90 hover:border-sky-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-sky-600/90 shrink-0 w-6 text-center">1</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 1</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">המכפלה הפנימית</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 1 • המכפלה הפנימית — מרחבים אוקלידיים ואוניטריים, קושי־שוורץ, היטל אורתוגונלי וגרם־שמידט" data-color="#0284c7">
+                                        <a href="2_20229_1.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-sky-200 hover:border-sky-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-sky-600 shrink-0 w-5 text-center">1</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 1</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">המכפלה הפנימית</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-sky-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_1.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-sky-50 to-white rounded-xl border-2 border-sky-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-sky-900 truncate">1 • המכפלה הפנימית</span>
-                                                    <span class="text-[9px] font-black text-sky-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-sky-500 shrink-0" title="מעל האלכסון בבלוק ז׳ורדן">1</span>
+                                        </a>
+                                        <!-- Verified Popover Card -->
+                                        <a href="2_20229_1.html" dir="rtl"
+                                            class="unit-detail-popover anchor-top border-2 border-sky-300 shadow-[0_20px_42px_-12px_rgba(2,132,199,0.32)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-sky-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-sky-100 text-sky-700 font-mono font-black text-xs flex items-center justify-center shrink-0">1</span>
+                                                    <span class="text-xs font-black text-slate-900">המכפלה הפנימית</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    קושי־שוורץ, נורמה, קבוצות אורתוגונליות ותהליך גרם־שמידט.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-sky-600">J₁</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                מרחבים אוקלידיים (ℝ) ואוניטריים (ℂ), מטריצת גרם, נורמה ואי־שוויון קושי־שוורץ, היטל ומשלים אורתוגונלי U⊥, מקדמי פורייה, בסל ותהליך גרם־שמידט.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[10px] font-bold">קושי־שוורץ</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[10px] font-bold">גרם־שמידט</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 text-[10px] font-bold font-mono" dir="ltr">V = U ⊕ U⊥</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-sky-500 to-sky-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 1</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
                                     <!-- Unit 2 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₁ • יחידה 2: העתקות צמודות T*, אוניטריות, איזומטריות ואופרטורים נורמליים" data-color="#818cf8">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_2.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-indigo-200/90 hover:border-indigo-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-indigo-500/90 shrink-0 w-6 text-center">2</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 2</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">העתקות במרחבי מכ״פ</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 2 • העתקות לינאריות במרחבי מכפלה פנימית — צמודה T*, הרמיטיות, אוניטריות, O(2) ופרדהולם" data-color="#4f46e5">
+                                        <a href="2_20229_2.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-indigo-200 hover:border-indigo-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-indigo-500 shrink-0 w-5 text-center">2</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 2</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">העתקות במרחבי מכ״פ</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-indigo-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_2.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-indigo-50 to-white rounded-xl border-2 border-indigo-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-indigo-900 truncate">2 • העתקות במכ״פ</span>
-                                                    <span class="text-[9px] font-black text-indigo-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-indigo-400 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_2.html" dir="rtl"
+                                            class="unit-detail-popover anchor-top border-2 border-indigo-300 shadow-[0_20px_42px_-12px_rgba(79,70,229,0.30)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-indigo-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-indigo-100 text-indigo-700 font-mono font-black text-xs flex items-center justify-center shrink-0">2</span>
+                                                    <span class="text-xs font-black text-slate-900">העתקות במרחבי מכ״פ</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    העתקה צמודה T*, אוניטריות, איזומטריות ואופרטורים נורמליים.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-indigo-600">J₁</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                ההעתקה הצמודה ונוסחת הבסיס האורתונורמלי, העתקות צמודות לעצמן, הרמיטיות, אנטי־הרמיטיות וחיוביות לחלוטין, אוניטריות ואורתוגונליות, מיון O(2), משפטי פרדהולם וערכים עצמיים.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">העתקה צמודה</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">אוניטריות ו־O(2)</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-[10px] font-bold">פרדהולם</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-indigo-500 to-indigo-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 2</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
                                     <!-- Unit 3 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₁ • יחידה 3: המשפט הספקטרלי, לכסון אוניטרי ואורתוגונלי למטריצות הרמיטיות וסימטריות" data-color="#a78bfa">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_3.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-violet-200/90 hover:border-violet-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-violet-500/90 shrink-0 w-6 text-center">3</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 3</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">לכסון אוניטרי ואורתוגונלי</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 3 • לכסון אוניטרי — אופרטורים נורמליים, שילוש שור, המשפט הספקטרלי והפירוק הקוטבי T=HU" data-color="#7c3aed">
+                                        <a href="2_20229_3.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-violet-200 hover:border-violet-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-violet-500 shrink-0 w-5 text-center">3</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 3</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">לכסון אוניטרי</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-violet-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_3.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-violet-50 to-white rounded-xl border-2 border-violet-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-violet-900 truncate">3 • לכסון אוניטרי</span>
-                                                    <span class="text-[9px] font-black text-violet-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-violet-400 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_3.html" dir="rtl"
+                                            class="unit-detail-popover anchor-top border-2 border-violet-300 shadow-[0_20px_42px_-12px_rgba(124,58,237,0.30)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-violet-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-violet-100 text-violet-700 font-mono font-black text-xs flex items-center justify-center shrink-0">3</span>
+                                                    <span class="text-xs font-black text-slate-900">לכסון אוניטרי</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    המשפט הספקטרלי, מטריצות הרמיטיות וממשיות סימטריות.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-violet-600">J₁</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                העתקות ומטריצות נורמליות, שילוש אוניטרי של שור, משפט הלכסון האוניטרי מעל ℂ ומעל ℝ, שורש ריבועי לחיוביות לחלוטין, הפירוק הקוטבי T=HU והמשפט הספקטרלי.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">נורמליות</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">המשפט הספקטרלי</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">פירוק קוטבי</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-violet-500 to-violet-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 3</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <!-- Unit 4 -->
+                                    <div class="unit-card-wrap" data-hint="פרק 4 • תבניות בילינאריות וריבועיות — מטריצה מייצגת, נוסחת הקיטוב וחפיפת מטריצות MᵗAM" data-color="#a855f7">
+                                        <a href="2_20229_4.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-purple-200 hover:border-purple-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-purple-500 shrink-0 w-5 text-center">4</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 4</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">תבניות בילינאריות</span>
+                                                </div>
+                                            </div>
+                                            <span class="jordan-super-one text-purple-400 shrink-0">λ</span>
+                                        </a>
+                                        <a href="2_20229_4.html" dir="rtl"
+                                            class="unit-detail-popover anchor-top border-2 border-purple-300 shadow-[0_20px_42px_-12px_rgba(168,85,247,0.30)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-purple-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-purple-100 text-purple-700 font-mono font-black text-xs flex items-center justify-center shrink-0">4</span>
+                                                    <span class="text-xs font-black text-slate-900">תבניות בילינאריות וריבועיות</span>
+                                                </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-purple-600">J₁</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                תבניות לינאריות ובילינאריות, פולינום בילינארי ומטריצה מייצגת [f]_w, תבניות סימטריות ואנטי־סימטריות, אופיין השדה, נוסחת הקיטוב ושינוי בסיס בחפיפת מטריצות MᵗAM.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-200/70 text-[10px] font-bold">מטריצה מייצגת</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-200/70 text-[10px] font-bold">נוסחת הקיטוב</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-200/70 text-[10px] font-bold">חפיפה MᵗAM</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-purple-500 to-purple-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 4</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Off-Diagonal Zeros (Right of J₁, visible on lg+) -->
-                            <div class="hidden lg:flex lg:col-span-2 jordan-zero" title="אפס מחוץ לאלכסון הראשי (תתי־מרחבים זרים)">0</div>
-                            <div class="hidden lg:flex lg:col-span-2 jordan-zero" title="אפס מחוץ לאלכסון הראשי (מבנה בלוקי ז׳ורדן)">0</div>
+                            <!-- OFF-DIAGONAL ZEROS (Row 1, Col 2 & Col 3) -->
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי (תתי־מרחבים זרים)">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי (מבנה בלוקי ז׳ורדן)">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
                         </div>
 
-                        <!-- ===================== ROW 2: [ 0 | J₂ (Units 4, 5, 6, 7) | 0 ] ===================== -->
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+                        <!-- ==================== ROW 2: [ 0 | J₂ (Units 5, 6, 7, 8) | 0 ] ==================== -->
+                        <div class="jordan-row">
 
-                            <!-- Off-Diagonal Zero (Left of J₂) -->
-                            <div class="hidden lg:flex lg:col-span-1 jordan-zero" title="אפס מחוץ לאלכסון הראשי">0</div>
+                            <!-- OFF-DIAGONAL ZERO (Row 2, Col 1) -->
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
 
-                            <!-- Diagonal Block J₂ (Center, cols 2-11 on lg) -->
-                            <div class="lg:col-span-10 jordan-block rounded-2xl bg-rose-50/65 border border-rose-200/85 p-2 shadow-2xs"
-                                data-block-name="בלוק J₂ • תבניות בילינאריות, קיילי־המילטון ופולינומים (יחידות 4–7)">
-                                <div class="flex items-center justify-between px-1.5 mb-1.5" dir="rtl">
-                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-rose-800/90">
-                                        <span class="w-2 h-2 rounded-full bg-rose-400"></span>
-                                        <span>תבניות בילינאריות, קיילי־המילטון ופולינומים</span>
+                            <!-- BLOCK J₂ (CENTER: 4 Chapters 5–8) -->
+                            <div class="jordan-block-slot rounded-2xl bg-rose-50/70 border border-rose-200/90 p-1.5 shadow-2xs"
+                                data-block="J2">
+                                <div class="flex items-center justify-between px-1 mb-1" dir="rtl">
+                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-rose-900/90 truncate">
+                                        <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                                        <span class="truncate">אלכסון תבניות ושילוש</span>
                                     </span>
-                                    <span class="font-mono text-[10px] font-bold text-rose-700/80 bg-white/80 border border-rose-200/80 px-2 py-0.2 rounded-full" dir="ltr">
-                                        J₂(λ₂) • 4–7
+                                    <span class="font-mono text-[9.5px] font-bold text-rose-700/85 bg-white/85 border border-rose-200/80 px-2 py-0.2 rounded-full shrink-0" dir="ltr">
+                                        J₂(λ₂) • 5–8
                                     </span>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                                    <!-- Unit 4 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₂ • יחידה 4: תבניות בילינאריות וריבועיות, חפיפת מטריצות ולכסון תבניות סימטריות" data-color="#e879f9">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_4.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-fuchsia-200/90 hover:border-fuchsia-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-fuchsia-500/90 shrink-0 w-6 text-center">4</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 4</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">תבניות בילינאריות</span>
-                                                    </div>
-                                                </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-fuchsia-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_4.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-fuchsia-50 to-white rounded-xl border-2 border-fuchsia-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-fuchsia-900 truncate">4 • תבניות בילינאריות</span>
-                                                    <span class="text-[9px] font-black text-fuchsia-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
-                                                </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    מטריצה מייצגת, חפיפת מטריצות ואלגוריתם לכסון תבניות.
-                                                </p>
-                                            </a>
-                                        </div>
-                                    </div>
 
-                                    <!-- Unit 5 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₂ • יחידה 5: משפט קיילי־המילטון P_A(A)=0, פולינום אופייני וחזקות מטריצה" data-color="#f472b6">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_5.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-pink-200/90 hover:border-pink-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-pink-500/90 shrink-0 w-6 text-center">5</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 5</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">משפט קיילי־המילטון</span>
-                                                    </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <!-- Unit 5 (VERIFIED: תבניות בהצגה אלכסונית!) -->
+                                    <div class="unit-card-wrap" data-hint="פרק 5 • תבניות בהצגה אלכסונית — פירוק קונסטרוקטיבי, דרגת תבנית, שיטת לגרנז׳ ואלגוריתם (A|I)→(D|P)" data-color="#db2777">
+                                        <a href="2_20229_5.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-pink-200 hover:border-pink-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-pink-500 shrink-0 w-5 text-center">5</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 5</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">תבניות בהצגה אלכסונית</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-pink-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_5.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-pink-50 to-white rounded-xl border-2 border-pink-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-pink-900 truncate">5 • קיילי־המילטון</span>
-                                                    <span class="text-[9px] font-black text-pink-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-pink-400 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_5.html" dir="rtl"
+                                            class="unit-detail-popover anchor-mid border-2 border-pink-300 shadow-[0_20px_42px_-12px_rgba(219,39,119,0.28)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-pink-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-pink-100 text-pink-700 font-mono font-black text-xs flex items-center justify-center shrink-0">5</span>
+                                                    <span class="text-xs font-black text-slate-900">תבניות בהצגה אלכסונית</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    הפולינום האופייני, P_A(A)=0 וקשר לפולינום המינימלי.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-pink-600">J₂</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                הצגה אלכסונית של תבניות סימטריות וריבועיות, הפירוק הקונסטרוקטיבי V = Sp(w₁) ⊕ ker φ, דרגת תבנית, שיטת האלכסון של לגרנז׳, חפיפות אלמנטריות ואלגוריתם (A|I) ⟶ (D|P).
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-pink-50 text-pink-800 border border-pink-200/70 text-[10px] font-bold">שיטת לגרנז׳</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-pink-50 text-pink-800 border border-pink-200/70 text-[10px] font-bold">דרגת תבנית</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-pink-50 text-pink-800 border border-pink-200/70 text-[10px] font-bold font-mono" dir="ltr">(A|I) → (D|P)</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-pink-500 to-pink-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 5</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
                                     <!-- Unit 6 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₂ • יחידה 6: תבניות ריבועיות ממשיות, חוק ההתמדה וקריטריון סילבסטר (מינורים מובילים)" data-color="#fb7185">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_6.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-rose-200/90 hover:border-rose-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-rose-500/90 shrink-0 w-6 text-center">6</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 6</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">תבניות ריבועיות ממשיות</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 6 • תבניות ריבועיות ממשיות — משפט ההתמדה וקריטריון סילבסטר, חתימה, יעקובי ולכסון סימולטני" data-color="#e11d48">
+                                        <a href="2_20229_6.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-rose-200 hover:border-rose-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-rose-500 shrink-0 w-5 text-center">6</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 6</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">תבניות ריבועיות ממשיות</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-rose-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_6.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-rose-50 to-white rounded-xl border-2 border-rose-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-rose-900 truncate">6 • תבניות ממשיות</span>
-                                                    <span class="text-[9px] font-black text-rose-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-rose-400 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_6.html" dir="rtl"
+                                            class="unit-detail-popover anchor-mid border-2 border-rose-300 shadow-[0_20px_42px_-12px_rgba(225,29,72,0.28)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-rose-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-rose-100 text-rose-700 font-mono font-black text-xs flex items-center justify-center shrink-0">6</span>
+                                                    <span class="text-xs font-black text-slate-900">תבניות ריבועיות ממשיות</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    חוק ההתמדה של סילבסטר, מוגדרות חיובית/שלילית ומינורים.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-rose-600">J₂</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                הצורה הקנונית, משפט ההתמדה של סילבסטר, החתימה (סיגנטורה), מיון ל־5 סוגי סימן ופירוק S=MᵗM, שיטת יעקובי וקריטריון סילבסטר, לכסון סימולטני, קיצון f(x,y) והסה־מינקובסקי.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200/70 text-[10px] font-bold">חוק סילבסטר</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200/70 text-[10px] font-bold">חתימה ו־5 סימנים</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200/70 text-[10px] font-bold">שיטת יעקובי</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-rose-500 to-rose-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 6</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
                                     <!-- Unit 7 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₂ • יחידה 7: עוד על פולינומים — חלוקה עם שארית, GCD, זהות בזו ופירוק לאי־פריקים" data-color="#fb923c">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_7.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-orange-200/90 hover:border-orange-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-orange-500/85 shrink-0 w-6 text-center">7</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 7</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">עוד על פולינומים</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 7 • עוד על פולינומים — פולינום מתוקן, gcd, זהות בזו, lcm, אי־פריקים ושדות סגורים אלגברית" data-color="#ea580c">
+                                        <a href="2_20229_7.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-orange-200 hover:border-orange-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-orange-500 shrink-0 w-5 text-center">7</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 7</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">עוד על פולינומים</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-orange-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_7.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-orange-50 to-white rounded-xl border-2 border-orange-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-orange-900 truncate">7 • פולינומים</span>
-                                                    <span class="text-[9px] font-black text-orange-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-orange-400 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_7.html" dir="rtl"
+                                            class="unit-detail-popover anchor-mid border-2 border-orange-300 shadow-[0_20px_42px_-12px_rgba(234,88,12,0.28)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-orange-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-orange-100 text-orange-700 font-mono font-black text-xs flex items-center justify-center shrink-0">7</span>
+                                                    <span class="text-xs font-black text-slate-900">עוד על פולינומים</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    חלוקה עם שארית, GCD, אי־פריקים ופירוק יחיד לגורמים.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-orange-600">J₂</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                פולינום מתוקן, מחלק משותף מקסימלי (gcd) וזהות בזו, פולינומים זרים, כפולה משותפת מינימלית (lcm), פולינומים אי־פריקים מעל F, ℝ ו־ℂ, יחידות הפירוק ושדות סגורים אלגברית.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/70 text-[10px] font-bold">gcd וזהות בזו</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/70 text-[10px] font-bold">אי־פריקים</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 border border-orange-200/70 text-[10px] font-bold">שדות הרחבה</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-orange-500 to-orange-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 7</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <!-- Unit 8 -->
+                                    <div class="unit-card-wrap" data-hint="פרק 8 • שילוש מטריצות — משולשיות עיליות, תת־מרחבים T־שמורים, מסלולי Orb_T(v) ואלגוריתם השילוש" data-color="#d97706">
+                                        <a href="2_20229_8.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-amber-200 hover:border-amber-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-amber-600 shrink-0 w-5 text-center">8</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 8</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">שילוש מטריצות</span>
+                                                </div>
+                                            </div>
+                                            <span class="jordan-super-one text-amber-500 shrink-0">λ</span>
+                                        </a>
+                                        <a href="2_20229_8.html" dir="rtl"
+                                            class="unit-detail-popover anchor-mid border-2 border-amber-300 shadow-[0_20px_42px_-12px_rgba(217,119,6,0.28)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-amber-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 font-mono font-black text-xs flex items-center justify-center shrink-0">8</span>
+                                                    <span class="text-xs font-black text-slate-900">שילוש מטריצות</span>
+                                                </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-amber-600">J₂</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                מטריצות משולשיות עיליות T_n(F), בסיס משלש, תת־מרחבים T־שמורים ותת־מרחב מסלולי Orb_T(v), שרשרת תת־מרחבים שמורים, אלגוריתם השילוש ה־n־שלבי ושילוש מעל שדות הרחבה.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px] font-bold">T־שמורים</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px] font-bold">Orb_T(v)</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px] font-bold">אלגוריתם השילוש</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-amber-500 to-amber-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 8</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Off-Diagonal Zero (Right of J₂) -->
-                            <div class="hidden lg:flex lg:col-span-1 jordan-zero" title="אפס מחוץ לאלכסון הראשי">0</div>
+                            <!-- OFF-DIAGONAL ZERO (Row 2, Col 3) -->
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
                         </div>
 
-                        <!-- ===================== ROW 3: [ 0 | 0 | J₃ (Units 8, 9, 10, 11) ] ===================== -->
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+                        <!-- ==================== ROW 3: [ 0 | 0 | J₃ (Units 9, 10, 11) ] ==================== -->
+                        <div class="jordan-row">
 
-                            <!-- Off-Diagonal Zeros (Left of J₃) -->
-                            <div class="hidden lg:flex lg:col-span-1 jordan-zero" title="אפס מחוץ לאלכסון הראשי">0</div>
-                            <div class="hidden lg:flex lg:col-span-1 jordan-zero" title="אפס מחוץ לאלכסון הראשי">0</div>
+                            <!-- OFF-DIAGONAL ZEROS (Row 3, Col 1 & Col 2) -->
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי (מבנה בלוקי ז׳ורדן)">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
+                            <div class="jordan-zero-slot" title="אפס מחוץ לאלכסון הראשי (תתי־מרחבים זרים)">
+                                <span class="jordan-zero-digit">0</span>
+                            </div>
 
-                            <!-- Diagonal Block J₃ (Bottom-Right, cols 3-12 on lg) -->
-                            <div class="lg:col-span-10 jordan-block rounded-2xl bg-teal-50/65 border border-teal-200/85 p-2 shadow-2xs"
-                                data-block-name="בלוק J₃ • הדרך לצורת ז׳ורדן — שילוש, מינימלי ופירוק פרימרי (יחידות 8–11)">
-                                <div class="flex items-center justify-between px-1.5 mb-1.5" dir="rtl">
-                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-teal-800/90">
-                                        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-                                        <span>שילוש, פולינום מינימלי, פירוק פרימרי וצורות ז׳ורדן</span>
+                            <!-- BLOCK J₃ (BOTTOM-RIGHT: 3 Chapters 9–11 — The Jordan Trilogy!) -->
+                            <div class="jordan-block-slot rounded-2xl bg-teal-50/70 border border-teal-200/90 p-1.5 shadow-2xs"
+                                data-block="J3">
+                                <div class="flex items-center justify-between px-1 mb-1" dir="rtl">
+                                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold text-teal-900/90 truncate">
+                                        <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+                                        <span class="truncate">קיילי־המילטון וז׳ורדן</span>
                                     </span>
-                                    <span class="font-mono text-[10px] font-bold text-teal-700/80 bg-white/80 border border-teal-200/80 px-2 py-0.2 rounded-full" dir="ltr">
-                                        J₃(λ₃) • 8–11
+                                    <span class="font-mono text-[9.5px] font-bold text-teal-700/85 bg-white/85 border border-teal-200/80 px-2 py-0.2 rounded-full shrink-0" dir="ltr">
+                                        J₃(λ₃) • 9–11
                                     </span>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                                    <!-- Unit 8 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₃ • יחידה 8: שילוש מטריצות מעל C, תתי־מרחבים שמורים T(W)⊆W ומשפט שור" data-color="#34d399">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_8.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-emerald-200/90 hover:border-emerald-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-emerald-600/85 shrink-0 w-6 text-center">8</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 8</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">שילוש מטריצות</span>
-                                                    </div>
-                                                </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_8.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-emerald-50 to-white rounded-xl border-2 border-emerald-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-emerald-900 truncate">8 • שילוש מטריצות</span>
-                                                    <span class="text-[9px] font-black text-emerald-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
-                                                </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    תתי־מרחבים שמורים, שילוש מעל ℂ ומשפט שור (Schur).
-                                                </p>
-                                            </a>
-                                        </div>
-                                    </div>
 
-                                    <!-- Unit 9 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₃ • יחידה 9: הפולינום המינימלי m_A(x) וקריטריון הלכסונות בגורמים לינאריים שונים" data-color="#2dd4bf">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_9.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-teal-200/90 hover:border-teal-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-2xl font-black font-mono text-teal-600/85 shrink-0 w-6 text-center">9</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 9</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">הפולינום המינימלי</span>
-                                                    </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <!-- Unit 9 (VERIFIED: משפט קיילי-המילטון והפולינום המינימלי!) -->
+                                    <div class="unit-card-wrap" data-hint="פרק 9 • משפט קיילי־המילטון והפולינום המינימלי — פולינומים מאפסים, קריטריון הלכסינות ונילפוטנטיות" data-color="#0d9488">
+                                        <a href="2_20229_9.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-teal-200 hover:border-teal-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-xl font-black font-mono text-teal-600 shrink-0 w-5 text-center">9</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 9</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">קיילי־המילטון ומינימלי</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_9.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-teal-50 to-white rounded-xl border-2 border-teal-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-teal-900 truncate">9 • פולינום מינימלי</span>
-                                                    <span class="text-[9px] font-black text-teal-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-teal-500 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_9.html" dir="rtl"
+                                            class="unit-detail-popover anchor-bottom border-2 border-teal-300 shadow-[0_20px_42px_-12px_rgba(13,148,136,0.30)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-teal-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-teal-100 text-teal-700 font-mono font-black text-xs flex items-center justify-center shrink-0">9</span>
+                                                    <span class="text-xs font-black text-slate-900">קיילי־המילטון והפולינום המינימלי</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    תכונות m_A(x), קריטריון הלכסונות וחישוב מעשי.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-teal-600">J₃</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                הצבת מטריצות והעתקות בפולינומים, פולינומים מאפסים, שילוש שור, משפט קיילי־המילטון (P_A(A)=0), הפולינום המינימלי, קריטריון הלכסינות ומטריצות והעתקות נילפוטנטיות.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/70 text-[10px] font-bold">קיילי־המילטון</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/70 text-[10px] font-bold">פולינום מינימלי</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200/70 text-[10px] font-bold">נילפוטנטיות</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-teal-500 to-teal-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 9</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
                                     <!-- Unit 10 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₃ • יחידה 10: משפט הפירוק הפרימרי — פירוק המרחב לסכום ישר ⊕ של תתי־מרחבים שמורים" data-color="#38bdf8">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_10.html" dir="rtl"
-                                                class="flip-card-front bg-white/92 backdrop-blur-md rounded-xl border-2 border-cyan-200/90 hover:border-cyan-300 shadow-2xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-xl font-black font-mono text-cyan-600/85 shrink-0 w-6 text-center">10</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-slate-400 block leading-none mb-0.5">יחידה 10</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">הפירוק הפרימרי</span>
-                                                    </div>
+                                    <div class="unit-card-wrap" data-hint="פרק 10 • הפירוק הפרימרי — מטריצת בלוקים אלכסונית, פולינומים זרים, התייצבות גרעינים ויחידות הפירוק" data-color="#0891b2">
+                                        <a href="2_20229_10.html" dir="rtl"
+                                            class="unit-face-pill bg-white/95 rounded-xl border border-cyan-200 hover:border-cyan-400 shadow-2xs px-2.5 py-2 flex items-center justify-between gap-1.5 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-lg font-black font-mono text-cyan-600 shrink-0 w-5 text-center">10</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-bold text-slate-400 block leading-none mb-0.5">פרק 10</span>
+                                                    <span class="text-[11px] font-black text-slate-800 leading-tight line-clamp-1 block">הפירוק הפרימרי</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_10.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-cyan-50 to-white rounded-xl border-2 border-cyan-300 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-cyan-900 truncate">10 • הפירוק הפרימרי</span>
-                                                    <span class="text-[9px] font-black text-cyan-600 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="jordan-super-one text-cyan-500 shrink-0">1</span>
+                                        </a>
+                                        <a href="2_20229_10.html" dir="rtl"
+                                            class="unit-detail-popover anchor-bottom border-2 border-cyan-300 shadow-[0_20px_42px_-12px_rgba(8,145,178,0.30)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-cyan-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-cyan-100 text-cyan-700 font-mono font-black text-xs flex items-center justify-center shrink-0">10</span>
+                                                    <span class="text-xs font-black text-slate-900">הפירוק הפרימרי</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    סכום ישר ⊕ של תתי־מרחבים שמורים ומבנה ההעתקה.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-cyan-600">J₃</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                מטריצת בלוקים אלכסונית, פירוק לשני פולינומים זרים וזהות בזו, התייצבות גרעינים ודרגות, משפט הפירוק הפרימרי, אפיון הלכסינות לפי הפולינום המינימלי ויחידות הפירוק.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-[10px] font-bold">בלוקים אלכסוניים</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-[10px] font-bold">התייצבות גרעינים</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-[10px] font-bold">סכום ישר ⊕</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-cyan-500 to-cyan-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 10</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
 
-                                    <!-- Unit 11 -->
-                                    <div class="flip-card w-full h-[74px]" data-hint="בלוק J₃ • יחידה 11 (שיא הקורס!): צורות ז׳ורדן, מרחבים עצמיים מוכללים, שרשראות ומטריצה מדמית P" data-color="#8b5cf6">
-                                        <div class="flip-card-inner">
-                                            <a href="2_20229_11.html" dir="rtl"
-                                                class="flip-card-front bg-gradient-to-l from-violet-50/90 to-white rounded-xl border-2 border-violet-300/95 hover:border-violet-400 shadow-xs flex items-center justify-between px-2.5 py-1.5 group">
-                                                <div class="flex items-center gap-2 min-w-0">
-                                                    <span class="text-xl font-black font-mono text-violet-600 shrink-0 w-6 text-center">11</span>
-                                                    <div class="text-right min-w-0">
-                                                        <span class="text-[9px] font-bold text-violet-500 block leading-none mb-0.5 whitespace-nowrap">יחידה 11 ★</span>
-                                                        <span class="text-[11.5px] font-black text-slate-800 leading-tight line-clamp-2 block">צורות ז׳ורדן</span>
-                                                    </div>
+                                    <!-- Unit 11 (Grand Finale spanning the bottom of J₃!) -->
+                                    <div class="unit-card-wrap col-span-2" data-hint="פרק 11 • צורות ז׳ורדן (Jordan) — בלוקים נילפוטנטיים, נוסחת הדרגות, שרשרת הגרעינים, קיום ויחידות" data-color="#7c3aed">
+                                        <a href="2_20229_11.html" dir="rtl"
+                                            class="unit-face-pill bg-gradient-to-l from-violet-100/80 via-white to-white rounded-xl border-2 border-violet-300/95 hover:border-violet-400 shadow-xs px-3 py-2 flex items-center justify-between gap-2 h-[46px] text-decoration-none">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <span class="text-xl font-black font-mono text-violet-600 shrink-0 w-6 text-center">11</span>
+                                                <div class="text-right min-w-0">
+                                                    <span class="text-[8.5px] font-extrabold text-violet-500 block leading-none mb-0.5">פרק 11 ★ שיא הקורס</span>
+                                                    <span class="text-xs font-black text-slate-800 leading-tight truncate block">צורות ז׳ורדן (Jordan)</span>
                                                 </div>
-                                                <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-violet-400 shrink-0"></i>
-                                            </a>
-                                            <a href="2_20229_11.html" dir="rtl"
-                                                class="flip-card-back bg-gradient-to-br from-violet-100/80 to-white rounded-xl border-2 border-violet-400 shadow-md flex flex-col justify-between p-2 text-right">
-                                                <div class="flex items-center justify-between gap-1">
-                                                    <span class="text-[10px] font-black text-violet-950 truncate">11 • ז׳ורדן</span>
-                                                    <span class="text-[9px] font-black text-violet-700 flex items-center gap-0.5 shrink-0">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                            </div>
+                                            <span class="font-mono text-[10px] font-bold text-violet-600 bg-violet-50 border border-violet-200/80 px-2 py-0.5 rounded-md shrink-0" dir="ltr">Jₖ(λ)</span>
+                                        </a>
+                                        <a href="2_20229_11.html" dir="rtl"
+                                            class="unit-detail-popover anchor-bottom border-2 border-violet-400 shadow-[0_22px_45px_-12px_rgba(124,58,237,0.34)] block text-right">
+                                            <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-violet-100">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="w-5 h-5 rounded-md bg-violet-100 text-violet-700 font-mono font-black text-xs flex items-center justify-center shrink-0">11</span>
+                                                    <span class="text-xs font-black text-slate-900">צורות ז׳ורדן (Jordan)</span>
                                                 </div>
-                                                <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                                    בלוקי ז׳ורדן, שרשראות וקטורים ומטריצה מדמית P.
-                                                </p>
-                                            </a>
-                                        </div>
+                                                <span class="text-[9.5px] font-mono font-bold text-violet-600">J₃ ★</span>
+                                            </div>
+                                            <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2">
+                                                מטריצת ז׳ורדן נילפוטנטית יסודית ומסלולים, נוסחת הדרגות, בלוקי ז׳ורדן לערך עצמי λ ונוסחת הבינום לחזקות, בסיס ז׳ורדן ושרשרת הגרעינים, אלגוריתם החישוב, קיום, יחידות ודמיון מטריצות.
+                                            </p>
+                                            <div class="flex flex-wrap gap-1 mb-2.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">נוסחת הדרגות</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">בסיס ז׳ורדן</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200/70 text-[10px] font-bold">קיום ויחידות</span>
+                                            </div>
+                                            <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-violet-500 to-violet-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                                <span>כניסה לפרק 11</span>
+                                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                            </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -826,128 +1046,126 @@
 
                     </div>
 
-                    <!-- VIEW B: CLEAN SEQUENTIAL 1-11 MATRIX VIEW (TOGGLED ON DEMAND) -->
-                    <div id="sequential-grid-view" class="matrix-view-panel hidden flex-1 py-1 min-w-0">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="sequential-cards-host">
-                            <!-- Populated cleanly via JS by cloning the 11 flip-cards so there is zero duplication -->
-                        </div>
+                    <!-- VIEW B: SEQUENTIAL 1-11 VIEW (OPTIONAL TOGGLE) -->
+                    <div id="sequential-grid-view" class="hidden flex-1 py-1 min-w-0">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5" id="sequential-cards-host"></div>
                     </div>
 
-                    <!-- Exact Right Closing Bracket `]` -->
+                    <!-- Right Closing Matrix Bracket `]` -->
                     <div class="bracket-right self-stretch shrink-0 my-0.5 select-none"></div>
                 </div>
 
-                <!-- 3. DIRECT SUM SIGN: ⊕ (הסימן האייקוני של לינארית 2!) -->
+                <!-- 3. DIRECT SUM SIGN: ⊕ -->
                 <div class="flex flex-col items-center justify-center shrink-0 select-none px-0.5"
                     title="סכום ישר (Direct Sum) — החומר + כלי ההצלחה למבחן">
                     <span class="font-mono font-bold text-3xl sm:text-4xl text-violet-500/85 leading-none">⊕</span>
                 </div>
 
                 <!-- 4. RIGHT SIDE: 3×1 MASTER RESOURCES VECTOR [ סיכום ; בחינות ; משחק ] -->
-                <div class="flex items-stretch justify-center gap-1.5 sm:gap-2 w-full xl:w-[235px] shrink-0">
+                <div class="flex items-stretch justify-center gap-1.5 sm:gap-2 w-full xl:w-[232px] shrink-0">
 
-                    <!-- Exact Left Opening Bracket `[` -->
                     <div class="bracket-left self-stretch shrink-0 my-0.5 select-none"></div>
 
-                    <!-- 3×1 Column Vector -->
                     <div dir="rtl" class="flex flex-col justify-between gap-2.5 py-1 w-full">
 
-                        <!-- Resource 1: סיכום הקורס המלא -->
-                        <div class="flip-card w-full h-[86px] xl:h-[94px]" data-hint="סיכום הקורס המלא • כל 11 היחידות על מסך אחד, משפטים, דוגמאות נגדיות ו־12 סימולציות" data-color="#f59e0b">
-                            <div class="flip-card-inner">
-                                <a href="summary.html" dir="rtl"
-                                    class="flip-card-front bg-gradient-to-l from-amber-50/85 to-white/95 backdrop-blur-md rounded-xl border-2 border-amber-200/90 hover:border-amber-300 shadow-xs flex items-center justify-between px-3 py-2 group">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <div
-                                            class="w-9 h-9 rounded-xl bg-amber-100/90 text-amber-700 flex items-center justify-center shrink-0 shadow-2xs">
-                                            <i data-lucide="book-open" class="w-4.5 h-4.5"></i>
-                                        </div>
-                                        <div class="text-right min-w-0">
-                                            <span class="text-[9.5px] font-extrabold text-amber-600/85 block leading-none mb-0.5">סיכום מלא</span>
-                                            <span class="text-xs font-black text-slate-800 block leading-tight">סיכום הקורס</span>
-                                            <span class="text-[10px] text-slate-500 font-medium block mt-0.5 truncate">11 יחידות • 12 מעבדות</span>
-                                        </div>
+                        <!-- Resource 1: סיכום הקורס -->
+                        <div class="unit-card-wrap" data-hint="סיכום הקורס המלא • כל 11 הפרקים (כרכים א׳–ג׳), הגדרות, משפטים, דוגמאות נגדיות ו־12 מעבדות סימולציה" data-color="#d97706">
+                            <a href="summary.html" dir="rtl"
+                                class="unit-face-pill bg-gradient-to-l from-amber-50/90 to-white/95 backdrop-blur-md rounded-xl border-2 border-amber-200/90 hover:border-amber-400 shadow-xs px-3 py-2 flex items-center justify-between gap-2 h-[84px] xl:h-[100px] text-decoration-none">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100/90 text-amber-700 flex items-center justify-center shrink-0 shadow-2xs">
+                                        <i data-lucide="book-open" class="w-4.5 h-4.5"></i>
                                     </div>
-                                    <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
-                                </a>
-                                <a href="summary.html" dir="rtl"
-                                    class="flip-card-back bg-gradient-to-br from-amber-50 to-white rounded-xl border-2 border-amber-300 shadow-md flex flex-col justify-between p-2.5 text-right">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[10.5px] font-black text-amber-900">סיכום הקורס המלא</span>
-                                        <span class="text-[9.5px] font-black text-amber-700 flex items-center gap-0.5">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                    <div class="text-right min-w-0">
+                                        <span class="text-[9.5px] font-extrabold text-amber-600/90 block leading-none mb-0.5">סיכום מלא</span>
+                                        <span class="text-xs font-black text-slate-800 block leading-tight">סיכום הקורס</span>
+                                        <span class="text-[9.5px] text-slate-500 font-medium block mt-0.5">11 יחידות • 12 מעבדות</span>
                                     </div>
-                                    <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                        כל ההגדרות, המשפטים, ההוכחות, דוגמאות נגדיות ומתכוני פתרון למבחן.
-                                    </p>
-                                </a>
-                            </div>
+                                </div>
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                            </a>
+                            <a href="summary.html" dir="rtl"
+                                class="unit-detail-popover anchor-resource border-2 border-amber-300 shadow-[0_20px_42px_-12px_rgba(217,119,6,0.30)] block text-right">
+                                <div class="flex items-center gap-2 mb-1.5 pb-1.5 border-b border-amber-100">
+                                    <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="book-open" class="w-3 h-3"></i></span>
+                                    <span class="text-xs font-black text-slate-900">סיכום הקורס המלא</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2.5">
+                                    כל 11 פרקי הקורס (כרכים א׳–ג׳) על מסך אחד: הגדרות, למות, משפטים והוכחות מלאות, דוגמאות נגדיות, מתכוני פתרון למבחן ו־12 מעבדות סימולציה חיות.
+                                </p>
+                                <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-amber-500 to-amber-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                    <span>כניסה לסיכום הקורס</span>
+                                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </a>
                         </div>
 
                         <!-- Resource 2: מאגר 82 הבחינות -->
-                        <div class="flip-card w-full h-[86px] xl:h-[94px]" data-hint="מאגר 82 הבחינות הרשמיות (2012–2026ב) • פתרונות ב־3 שכבות ו־20 האלגוריתמים הנפוצים" data-color="#10b981">
-                            <div class="flip-card-inner">
-                                <a href="exams.html" dir="rtl"
-                                    class="flip-card-front bg-gradient-to-l from-emerald-50/85 to-white/95 backdrop-blur-md rounded-xl border-2 border-emerald-200/90 hover:border-emerald-300 shadow-xs flex items-center justify-between px-3 py-2 group">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <div
-                                            class="w-9 h-9 rounded-xl bg-emerald-100/90 text-emerald-700 flex items-center justify-center shrink-0 shadow-2xs">
-                                            <i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i>
-                                        </div>
-                                        <div class="text-right min-w-0">
-                                            <span class="text-[9.5px] font-extrabold text-emerald-600/85 block leading-none mb-0.5">בחינות עבר</span>
-                                            <span class="text-xs font-black text-slate-800 block leading-tight">מאגר 82 בחינות</span>
-                                            <span class="text-[9.5px] text-slate-500 font-medium block mt-0.5 whitespace-nowrap">20 אלגוריתמים • פתרונות</span>
-                                        </div>
+                        <div class="unit-card-wrap" data-hint="מאגר 82 הבחינות הרשמיות (2012–2026ב) • פתרונות מדורגים ב־3 שכבות ו־20 האלגוריתמים הנפוצים" data-color="#059669">
+                            <a href="exams.html" dir="rtl"
+                                class="unit-face-pill bg-gradient-to-l from-emerald-50/90 to-white/95 backdrop-blur-md rounded-xl border-2 border-emerald-200/90 hover:border-emerald-400 shadow-xs px-3 py-2 flex items-center justify-between gap-2 h-[84px] xl:h-[100px] text-decoration-none">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-100/90 text-emerald-700 flex items-center justify-center shrink-0 shadow-2xs">
+                                        <i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i>
                                     </div>
-                                    <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
-                                </a>
-                                <a href="exams.html" dir="rtl"
-                                    class="flip-card-back bg-gradient-to-br from-emerald-50 to-white rounded-xl border-2 border-emerald-300 shadow-md flex flex-col justify-between p-2.5 text-right">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[10.5px] font-black text-emerald-900">מאגר 82 הבחינות</span>
-                                        <span class="text-[9.5px] font-black text-emerald-700 flex items-center gap-0.5">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                    <div class="text-right min-w-0">
+                                        <span class="text-[9.5px] font-extrabold text-emerald-600/90 block leading-none mb-0.5">בחינות עבר</span>
+                                        <span class="text-xs font-black text-slate-800 block leading-tight">מאגר 82 בחינות</span>
+                                        <span class="text-[9.5px] text-slate-500 font-medium block mt-0.5">20 אלגוריתמים • פתרונות</span>
                                     </div>
-                                    <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                        פתרונות מדורגים ב־3 שכבות, 20 אלגוריתמים מהשליף וטבלת מחזורים מלאה.
-                                    </p>
-                                </a>
-                            </div>
+                                </div>
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                            </a>
+                            <a href="exams.html" dir="rtl"
+                                class="unit-detail-popover anchor-resource border-2 border-emerald-300 shadow-[0_20px_42px_-12px_rgba(5,150,105,0.30)] block text-right">
+                                <div class="flex items-center gap-2 mb-1.5 pb-1.5 border-b border-emerald-100">
+                                    <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-3 h-3"></i></span>
+                                    <span class="text-xs font-black text-slate-900">מאגר 82 הבחינות הרשמיות</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2.5">
+                                    82 מועדים רשמיים (2012–2026ב) עם מצב מיקוד נקי, 3 שלבי לימוד מדורגים לכל שאלה, 20 האלגוריתמים הנפוצים מהשליף הגדול וטבלת המחזורים המלאה.
+                                </p>
+                                <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-emerald-500 to-emerald-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                    <span>כניסה למאגר הבחינות</span>
+                                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </a>
                         </div>
 
                         <!-- Resource 3: משחק תרגול -->
-                        <div class="flip-card w-full h-[86px] xl:h-[94px]" data-hint="משחק אלגברה לינארית 2 • זירת אתגר חווייתית לזיהוי משפטים ואינטואיציה מהירה" data-color="#8b5cf6">
-                            <div class="flip-card-inner">
-                                <a href="game.html" dir="rtl"
-                                    class="flip-card-front bg-gradient-to-l from-violet-50/90 to-white/95 backdrop-blur-md rounded-xl border-2 border-violet-200/90 hover:border-violet-300 shadow-xs flex items-center justify-between px-3 py-2 group">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <div
-                                            class="w-9 h-9 rounded-xl bg-violet-100/90 text-violet-700 flex items-center justify-center shrink-0 shadow-2xs">
-                                            <i data-lucide="gamepad-2" class="w-4.5 h-4.5"></i>
-                                        </div>
-                                        <div class="text-right min-w-0">
-                                            <span class="text-[9.5px] font-extrabold text-violet-600/85 block leading-none mb-0.5">תרגול מהיר</span>
-                                            <span class="text-xs font-black text-slate-800 block leading-tight">משחק לינארית 2</span>
-                                            <span class="text-[10px] text-slate-500 font-medium block mt-0.5 truncate">טריוויה ואתגר משפטים</span>
-                                        </div>
+                        <div class="unit-card-wrap" data-hint="משחק אלגברה לינארית 2 • זירת אתגר חווייתית לזיהוי משפטים, תבניות ובלוקי ז׳ורדן" data-color="#7c3aed">
+                            <a href="game.html" dir="rtl"
+                                class="unit-face-pill bg-gradient-to-l from-violet-50/95 to-white/95 backdrop-blur-md rounded-xl border-2 border-violet-200/90 hover:border-violet-400 shadow-xs px-3 py-2 flex items-center justify-between gap-2 h-[84px] xl:h-[100px] text-decoration-none">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-violet-100/90 text-violet-700 flex items-center justify-center shrink-0 shadow-2xs">
+                                        <i data-lucide="gamepad-2" class="w-4.5 h-4.5"></i>
                                     </div>
-                                    <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-violet-300 shrink-0"></i>
-                                </a>
-                                <a href="game.html" dir="rtl"
-                                    class="flip-card-back bg-gradient-to-br from-violet-50 to-white rounded-xl border-2 border-violet-300 shadow-md flex flex-col justify-between p-2.5 text-right">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[10.5px] font-black text-violet-900">משחק אלגברה לינארית 2</span>
-                                        <span class="text-[9.5px] font-black text-violet-700 flex items-center gap-0.5">כניסה <i data-lucide="arrow-left" class="w-2.5 h-2.5"></i></span>
+                                    <div class="text-right min-w-0">
+                                        <span class="text-[9.5px] font-extrabold text-violet-600/90 block leading-none mb-0.5">תרגול מהיר</span>
+                                        <span class="text-xs font-black text-slate-800 block leading-tight">משחק לינארית 2</span>
+                                        <span class="text-[9.5px] text-slate-500 font-medium block mt-0.5">טריוויה ואתגר משפטים</span>
                                     </div>
-                                    <p class="text-[9.5px] text-slate-600 font-medium leading-snug line-clamp-2">
-                                        זירת אתגר אינטראקטיבית לזיהוי משפטים, תבניות ובלוקי ז׳ורדן בזמן אמת.
-                                    </p>
-                                </a>
-                            </div>
+                                </div>
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-violet-400 shrink-0"></i>
+                            </a>
+                            <a href="game.html" dir="rtl"
+                                class="unit-detail-popover anchor-resource border-2 border-violet-300 shadow-[0_20px_42px_-12px_rgba(124,58,237,0.30)] block text-right">
+                                <div class="flex items-center gap-2 mb-1.5 pb-1.5 border-b border-violet-100">
+                                    <span class="w-5 h-5 rounded-md bg-violet-100 text-violet-700 flex items-center justify-center"><i data-lucide="gamepad-2" class="w-3 h-3"></i></span>
+                                    <span class="text-xs font-black text-slate-900">משחק אלגברה לינארית 2</span>
+                                </div>
+                                <p class="text-[11.5px] text-slate-700 leading-relaxed font-medium mb-2.5">
+                                    זירת אתגר אינטראקטיבית לחידוד אינטואיציה ומהירות מחשבה: זיהוי משפטים, תנאי לכסון, סיווג תבניות ריבועיות ותכונות צורת ז׳ורדן בזמן אמת.
+                                </p>
+                                <div class="w-full py-1.5 rounded-lg bg-gradient-to-l from-violet-500 to-violet-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 shadow-2xs">
+                                    <span>כניסה למשחק התרגול</span>
+                                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </a>
                         </div>
 
                     </div>
 
-                    <!-- Exact Right Closing Bracket `]` -->
                     <div class="bracket-right self-stretch shrink-0 my-0.5 select-none"></div>
                 </div>
 
@@ -957,33 +1175,31 @@
     </main>
 
     <!-- =========================================================================
-         6. COMPACT FOOTER (Consistent Across All Courses: Modals + LinkedIn & WhatsApp)
+         5. COMPACT FOOTER (Consistent Across All Courses: Modals + LinkedIn & WhatsApp)
     ========================================================================== -->
-    <footer class="bg-transparent pt-2 pb-5 relative z-30 mt-auto">
+    <footer class="bg-transparent pt-1.5 pb-4 relative z-10 mt-auto">
         <div class="flex flex-col items-center">
 
-            <!-- Quick Access Buttons for Welcome Roadmap & Share Modal -->
-            <div class="flex flex-wrap justify-center items-center gap-3 mb-3.5">
+            <div class="flex flex-wrap justify-center items-center gap-3 mb-3">
                 <button type="button" onclick="window.showCourseWelcomeModal()"
                     title="פתיחת מדריך האתר ומפת הלימוד"
-                    class="px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-violet-200/90 hover:border-violet-400 hover:bg-violet-50 text-violet-800 hover:text-violet-950 text-xs sm:text-sm font-bold transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer">
+                    class="px-4 py-1.5 rounded-full bg-white/82 backdrop-blur-md border border-violet-200/90 hover:border-violet-400 hover:bg-violet-50 text-violet-800 hover:text-violet-950 text-xs sm:text-sm font-bold transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer">
                     <span>ℹ️</span>
                     <span>מדריך ומפת האתר</span>
                 </button>
                 <button type="button" onclick="window.showCourseShareModal()"
                     title="פתיחת חלון שיתוף הקורס ומאגר הקורסים הראשי"
-                    class="px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-rose-200/90 hover:border-rose-400 hover:bg-rose-50 text-rose-800 hover:text-rose-950 text-xs sm:text-sm font-bold transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer">
+                    class="px-4 py-1.5 rounded-full bg-white/82 backdrop-blur-md border border-rose-200/90 hover:border-rose-400 hover:bg-rose-50 text-rose-800 hover:text-rose-950 text-xs sm:text-sm font-bold transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer">
                     <span>💙</span>
                     <span>שיתוף האתר ומאגר הקורסים</span>
                 </button>
             </div>
 
-            <!-- Social & Contact Buttons (LinkedIn & WhatsApp ONLY) -->
-            <div class="flex justify-center items-center gap-5 mb-2.5">
+            <div class="flex justify-center items-center gap-5 mb-2">
                 <a href="https://linkedin.com/in/yair-kurtzman-382417247" target="_blank" rel="noopener noreferrer"
                     title="LinkedIn"
-                    class="w-11 h-11 bg-white/70 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xs border border-white/90 hover:border-sky-300 hover:bg-sky-50/90 hover:scale-105 transition-all duration-300 text-slate-700">
-                    <svg class="w-5 h-5 text-sky-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                    class="w-10 h-10 bg-white/75 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xs border border-white/90 hover:border-sky-300 hover:bg-sky-50/90 hover:scale-105 transition-all duration-300 text-slate-700">
+                    <svg class="w-4.5 h-4.5 text-sky-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
                         <path fill-rule="evenodd"
                             d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-1.61 1.61h-.022A1.61 1.61 0 0 1 3.96 6.106a1.61 1.61 0 1 1 3.24 0ZM7.18 19.5H4V8.796h3.18V19.5Z"
                             clip-rule="evenodd" />
@@ -991,8 +1207,8 @@
                 </a>
 
                 <a href="https://wa.me/972586736525" target="_blank" rel="noopener noreferrer" title="WhatsApp"
-                    class="w-11 h-11 bg-white/70 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xs border border-white/90 hover:border-emerald-300 hover:bg-emerald-50/90 hover:scale-105 transition-all duration-300 text-slate-700">
-                    <svg class="w-5 h-5 text-emerald-600 transition-colors" fill="currentColor" viewBox="0 0 448 512">
+                    class="w-10 h-10 bg-white/75 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xs border border-white/90 hover:border-emerald-300 hover:bg-emerald-50/90 hover:scale-105 transition-all duration-300 text-slate-700">
+                    <svg class="w-4.5 h-4.5 text-emerald-600 transition-colors" fill="currentColor" viewBox="0 0 448 512">
                         <path
                             d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
                     </svg>
@@ -1000,7 +1216,7 @@
             </div>
 
             <div class="max-w-2xl text-center px-4">
-                <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-semibold mb-0.5">
+                <p class="text-slate-700 text-xs leading-relaxed font-semibold mb-0.5">
                     למידה מהנה ובהצלחה רבה במבחן! 🎓
                 </p>
                 <p class="text-slate-500 text-[10.5px] font-semibold">
@@ -1011,7 +1227,7 @@
     </footer>
 
     <!-- =========================================================================
-         7. JAVASCRIPT CONTROLLERS
+         6. JAVASCRIPT CONTROLLERS
     ========================================================================== -->
     <script>
         // 1. Expandable "Why this course site?" Accordion
@@ -1032,7 +1248,7 @@
             }
         }
 
-        // 2. Simple Toggle: Jordan Block-Diagonal Matrix <-> Sequential 1-11 View
+        // 2. Toggle between Jordan Matrix J and Sequential 1-11 Grid
         function setMatrixView(mode) {
             const jordanView = document.getElementById('jordan-blocks-view');
             const gridView = document.getElementById('sequential-grid-view');
@@ -1041,12 +1257,17 @@
             if (!jordanView || !gridView) return;
 
             if (mode === 'grid') {
-                // Lazily clone the 11 unit cards once so links & descriptions stay single-source-of-truth
                 const host = document.getElementById('sequential-cards-host');
                 if (host && host.children.length === 0) {
-                    const unitCards = jordanView.querySelectorAll('.flip-card');
+                    const unitCards = jordanView.querySelectorAll('.unit-card-wrap');
                     unitCards.forEach(card => {
                         const clone = card.cloneNode(true);
+                        clone.classList.remove('col-span-2');
+                        const pop = clone.querySelector('.unit-detail-popover');
+                        if (pop) {
+                            pop.classList.remove('anchor-top', 'anchor-bottom');
+                            pop.classList.add('anchor-mid');
+                        }
                         attachCardListeners(clone);
                         host.appendChild(clone);
                     });
@@ -1067,7 +1288,7 @@
         }
 
         // 3. Live Subtle Hover Bar Updater
-        const defaultHintText = 'עברו עם העכבר על כל יחידה בבלוקי ז׳ורדן כדי להפוך את הכרטיס ולגלות את נושאי הפרק';
+        const defaultHintText = 'הזיזו את העכבר לתוך מטריצת ז׳ורדן — הבלוקים יתרחבו בעדינות וכל פרק יציג את תכניו המדויקים';
 
         function updateLiveHint(text, color) {
             const liveText = document.getElementById('live-text');
@@ -1087,25 +1308,43 @@
             });
         }
 
-        // 4. Initialize Icons, Math & Interactive Listeners
+        // 4. Smooth, Jitter-Free Jordan Matrix Expansion on Mouse Enter
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide && typeof lucide.createIcons === 'function') {
                 lucide.createIcons();
             }
 
-            document.querySelectorAll('.flip-card').forEach(attachCardListeners);
+            const matrixWrapper = document.getElementById('jordan-matrix-wrapper');
+            const jordanCore = document.getElementById('jordan-blocks-view');
+            let collapseTimer = null;
 
-            // Off-diagonal zero subtle hover feedback
-            document.querySelectorAll('.jordan-zero').forEach(z => {
+            if (matrixWrapper && jordanCore) {
+                matrixWrapper.addEventListener('mouseenter', () => {
+                    if (collapseTimer) {
+                        clearTimeout(collapseTimer);
+                        collapseTimer = null;
+                    }
+                    jordanCore.classList.add('is-expanded');
+                });
+
+                matrixWrapper.addEventListener('mouseleave', () => {
+                    collapseTimer = setTimeout(() => {
+                        jordanCore.classList.remove('is-expanded');
+                    }, 260);
+                });
+            }
+
+            document.querySelectorAll('.unit-card-wrap').forEach(attachCardListeners);
+
+            document.querySelectorAll('.jordan-zero-slot').forEach(z => {
                 z.addEventListener('mouseenter', () => {
-                    updateLiveHint('אפס מחוץ לאלכסון הראשי (0) — משקף את הפירוק של המרחב לבלוקי ז׳ורדן זרים בסכום ישר', '#94a3b8');
+                    updateLiveHint('0 מחוץ לאלכסון הראשי — משקף את הפירוק של המרחב לסכום ישר של בלוקי ז׳ורדן זרים', '#94a3b8');
                 });
                 z.addEventListener('mouseleave', () => {
                     updateLiveHint(defaultHintText, '#a78bfa');
                 });
             });
 
-            // Welcome badge opens accordion
             const courseBadge = document.getElementById('course-badge');
             if (courseBadge) {
                 courseBadge.addEventListener('click', (e) => {
@@ -1113,23 +1352,6 @@
                     toggleWhyAccordion();
                 });
             }
-
-            // Render floating KaTeX equations
-            setTimeout(() => {
-                if (window.renderMathInElement) {
-                    try {
-                        renderMathInElement(document.body, {
-                            delimiters: [
-                                { left: '$$', right: '$$', display: true },
-                                { left: '$', right: '$', display: false }
-                            ],
-                            throwOnError: false
-                        });
-                    } catch (e) {
-                        console.warn('KaTeX render warning:', e);
-                    }
-                }
-            }, 180);
         });
     </script>
 </body>
