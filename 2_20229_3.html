@@ -2997,7 +2997,26 @@ document.addEventListener('keydown', function(e) {
     window.closeQuestionsModal();
   }
 });
-</script></body></html><script>window.INTUITIVE_SIMS = JSON.parse(document.getElementById('intuitive-sims-json').textContent);
+</script><script id="real-chapter-nav-override">
+(function () {
+  function goReal(target) {
+    if (!target || target === '#') return false;
+    window.location.href = target;
+    return false;
+  }
+  window.handleChapterNav = function (ev, targetFile) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    return goReal(targetFile || 'index.html');
+  };
+  window.navigateChapterLink = function (elOrFile, ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (typeof elOrFile === 'string') return goReal(elOrFile);
+    var target = elOrFile && (elOrFile.getAttribute('data-chapter-file') || elOrFile.getAttribute('data-target-file') || elOrFile.getAttribute('href'));
+    return goReal(target || 'index.html');
+  };
+})();
+</script>
+</body></html><script>window.INTUITIVE_SIMS = JSON.parse(document.getElementById('intuitive-sims-json').textContent);
 window.QUESTIONS_BANK = JSON.parse(document.getElementById('questions-bank-json').textContent);
 window.ICONS_BY_SIM = JSON.parse(document.getElementById('icons-by-sim-json').textContent);
 window.ORDERED_TAB_IDS = [

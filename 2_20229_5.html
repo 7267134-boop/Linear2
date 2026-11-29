@@ -7787,5 +7787,24 @@ window.closeQuestionsModal();
 }
 });
 </script>
+<script id="real-chapter-nav-override">
+(function () {
+  function goReal(target) {
+    if (!target || target === '#') return false;
+    window.location.href = target;
+    return false;
+  }
+  window.handleChapterNav = function (ev, targetFile) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    return goReal(targetFile || 'index.html');
+  };
+  window.navigateChapterLink = function (elOrFile, ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (typeof elOrFile === 'string') return goReal(elOrFile);
+    var target = elOrFile && (elOrFile.getAttribute('data-chapter-file') || elOrFile.getAttribute('data-target-file') || elOrFile.getAttribute('href'));
+    return goReal(target || 'index.html');
+  };
+})();
+</script>
 </body>
 </html>
