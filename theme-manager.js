@@ -1336,22 +1336,30 @@
         };
     }
 
+    function normalizePageStem(name) {
+        const cleaned = String(name || '').split('?')[0].split('#')[0].replace(/\/+$/, '');
+        const parts = cleaned.split('/').filter(Boolean);
+        const last = parts.length ? parts[parts.length - 1] : '';
+        return last.toLowerCase().replace(/\.html?$/i, '');
+    }
+
     function getCurrentFileName() {
-        const path = window.location.pathname || '';
-        const parts = path.split('/');
-        let name = parts[parts.length - 1] || 'index.html';
-        if (!name || name === '') name = 'index.html';
-        return decodeURIComponent(name).toLowerCase();
+        const path = decodeURIComponent(window.location.pathname || '').replace(/\/+$/, '');
+        const parts = path.split('/').filter(Boolean);
+        return (parts.length ? parts[parts.length - 1] : 'index.html').toLowerCase();
     }
 
     function getCurrentUnit() {
-        const fileName = getCurrentFileName();
-        return COURSE_CONFIG.units.find(u => u.file.toLowerCase() === fileName) || null;
+        const stem = normalizePageStem(getCurrentFileName());
+        if (!stem || stem === 'index') return null;
+        // Match both "/1.html" (local/file://) and "/1" (Cloudflare Pages Pretty URLs!)
+        return COURSE_CONFIG.units.find(u => normalizePageStem(u.file) === stem) || null;
     }
 
     function isIndexPage() {
-        const fileName = getCurrentFileName();
-        return fileName === 'index.html' || fileName === '' || !!document.getElementById('theme-toggle-btn');
+        if (getCurrentUnit()) return false;
+        const stem = normalizePageStem(getCurrentFileName());
+        return !stem || stem === 'index' || !!document.getElementById('theme-toggle-btn');
     }
 
     // -------------------------------------------------------------------------
