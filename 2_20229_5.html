@@ -4,6 +4,7 @@
 <meta content="פרק 5 באלגברה לינארית 2 (20229): תבניות בהצגה אלכסונית. הצגה אלכסונית של תבניות בילינאריות סימטריות ותבניות ריבועיות, חפיפת מטריצות, הפירוק הקונסטרוקטיבי V = Sp(w₁) ⊕ ker φ, דרגה של תבנית, שיטת האלכסון של לגרנז' (מקרה ראשון ומקרה שני), חפיפות אלמנטריות ואלגוריתם הצמד (A | I) ⟶ (D | P)." name="ai-document-summary"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>אלגברה ליניארית 2 (20229) — פרק 5: תבניות בהצגה אלכסונית</title>
 <meta content="אתר הלימוד האינטראקטיבי המלא לפרק 5 באלגברה ליניארית 2 (20229): תבניות בהצגה אלכסונית (סעיפים 5.1–5.3), כל 15 ההגדרות, הטענות והמשפטים, כל ההוכחות הפורמליות שלב-אחר-שלב, וכל הדוגמאות, השאלות הרשמיות ו-10 תחנות מבחן עם סימולציות אינטראקטיביות." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -97,10 +98,26 @@ mono: ['JetBrains Mono', 'Consolas', 'monospace']
 <link href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<style>mjx-mtext{direction:rtl !important;unicode-bidi:bidi-override !important;}.katex .mord.text{direction:rtl !important;unicode-bidi:isolate !important;font-family:'Assistant','Heebo',sans-serif !important;}:root{--c-bg-page:#faf6ec;--c-bg-grad1:#ffffff;--c-bg-grad2:#fdfbf4;--c-bg-grad3:#fbf4df;--c-primary:#87550d;--c-primary-mid:#a66d12;--c-primary-light:#e8c87c;--c-primary-soft:#fbf4df;--c-secondary:#c28720;--c-secondary-soft:#fdfbf4;--c-secondary-border:#f4e2b2;--c-text-dark:#2e1a05;--primary:#a66d12;--primary-dark:#87550d;--secondary:#c28720;--accent:#b47814;}body{background-color:#faf6ec !important;background-image:radial-gradient(circle at 1px 1px,rgba(166,109,18,0.08) 1px,transparent 0),radial-gradient(900px circle at 15% 15%,rgba(244,226,178,0.38),transparent 55%),radial-gradient(800px circle at 85% 75%,rgba(232,200,124,0.28),transparent 55%) !important;background-size:26px 26px,100% 100%,100% 100% !important;font-family:'Heebo','Assistant',sans-serif;overflow-x:hidden;color:#291805;line-height:1.78;}h1,h2,h3,h4,.font-rubik{font-family:'Heebo','Rubik',sans-serif;}::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar,main::-webkit-scrollbar,#main-content::-webkit-scrollbar,#sidebar::-webkit-scrollbar,#modal-body::-webkit-scrollbar{width:7px;height:7px;}::-webkit-scrollbar-track{background:#fbf4df;}::-webkit-scrollbar-thumb{background:#e2be6b;border-radius:9999px;}::-webkit-scrollbar-thumb:hover{background:#a66d12;}.silver-scroll::-webkit-scrollbar,.blue-scroll::-webkit-scrollbar{width:6px !important;}.silver-scroll::-webkit-scrollbar-track,.blue-scroll::-webkit-scrollbar-track{background:rgba(251,244,223,0.55) !important;border-radius:9999px !important;}.silver-scroll::-webkit-scrollbar-thumb,.blue-scroll::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,#e8c87c,#d8a748) !important;border-radius:9999px !important;}.silver-scroll::-webkit-scrollbar-thumb:hover,.blue-scroll::-webkit-scrollbar-thumb:hover{background:#a66d12 !important;}.tab-content{display:none;opacity:0;transform:translateY(10px);transition:opacity 0.3s ease,transform 0.3s ease;}.tab-content.active{display:block;opacity:1;transform:translateY(0);animation:fadeInTab 0.3s cubic-bezier(0.16,1,0.3,1) forwards;}@keyframes fadeInTab{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}@keyframes silver-blue-waves{0%{background-position:200% center;}100%{background-position:-200% center;}}.silver-waves-bg,.silver-blue-waves-bg{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,0.72) 25%,transparent 30%,rgba(244,226,178,0.78) 45%,rgba(255,255,255,0.68) 50%,transparent 55%,rgba(232,200,124,0.46) 70%,transparent 75%) !important;background-size:200% 100% !important;animation:silver-blue-waves 4.2s linear infinite !important;}@keyframes metallic-ambient-shift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}.sidebar-animated-mesh{background:linear-gradient(145deg,#ffffff 0%,#fdfbf4 25%,#fbf4df 60%,#f4e2b2 86%,#fefcf6 100%) !important;background-size:250% 250% !important;animation:metallic-ambient-shift 12s ease infinite !important;}aside#sidebar{width:22.5rem;transition:width 0.3s cubic-bezier(0.4,0,0.2,1),margin-right 0.3s cubic-bezier(0.4,0,0.2,1),opacity 0.3s ease,min-width 0.3s cubic-bezier(0.4,0,0.2,1) !important;}body.sidebar-collapsed aside#sidebar,aside#sidebar.sidebar-closed{width:0 !important;min-width:0 !important;opacity:0 !important;pointer-events:none !important;overflow:hidden !important;border-left-width:0 !important;margin-right:0 !important;}#sidebar-toggle-btn{position:fixed !important;top:50% !important;transform:translateY(-50%) !important;z-index:45 !important;width:1.65rem !important;height:4.2rem !important;background:linear-gradient(135deg,#69400b,#a66d12,#c28720) !important;color:#ffffff !important;border-radius:0.65rem 0 0 0.65rem !important;display:flex !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;box-shadow:-3px 0 14px rgba(166,109,18,0.32) !important;transition:right 0.3s cubic-bezier(0.4,0,0.2,1),background 0.2s,box-shadow 0.2s !important;border:1px solid #e8c87c !important;border-right:none !important;}#sidebar-toggle-btn:hover{background:linear-gradient(135deg,#4d2e08,#87550d,#a66d12) !important;color:#ffffff !important;box-shadow:-4px 0 18px rgba(166,109,18,0.48) !important;}body:not(.sidebar-collapsed) #sidebar-toggle-btn{right:22.5rem !important;}body.sidebar-collapsed #sidebar-toggle-btn{right:0 !important;border-right:1px solid #e8c87c !important;}body:not(.sidebar-collapsed) #sidebar-toggle-icon{transform:rotate(180deg) !important;}#sidebar-toggle-icon{transition:transform 0.3s ease !important;}.nav-group-box-p1,.nav-group-box-p2,.nav-group-box-p3{padding:0 !important;border:none !important;background:transparent !important;box-shadow:none !important;margin-bottom:0.35rem !important;}.nav-group-header{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(244,226,178,0.92),rgba(253,251,244,0.92)) !important;border-right:4px solid #a66d12 !important;border-top:1px solid rgba(232,200,124,0.55) !important;border-bottom:1px solid rgba(232,200,124,0.55) !important;border-left:1px solid rgba(232,200,124,0.55) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(166,109,18,0.10) !important;}.nav-group-header-part2{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(250,232,190,0.92),rgba(254,251,243,0.92)) !important;border-right:4px solid #b45309 !important;border-top:1px solid rgba(232,190,120,0.55) !important;border-bottom:1px solid rgba(232,190,120,0.55) !important;border-left:1px solid rgba(232,190,120,0.55) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(180,83,9,0.10) !important;}.nav-group-header-part3{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(226,242,218,0.90),rgba(253,252,242,0.92)) !important;border-right:4px solid #0f766e !important;border-top:1px solid rgba(167,243,208,0.65) !important;border-bottom:1px solid rgba(167,243,208,0.65) !important;border-left:1px solid rgba(167,243,208,0.65) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(15,118,110,0.08) !important;}.nav-group-title{font-size:0.76rem !important;font-weight:900 !important;color:#3d2305 !important;letter-spacing:0.01em !important;display:flex !important;align-items:center !important;gap:0.35rem !important;}.nav-group-desc{font-size:0.66rem !important;color:#69400b !important;line-height:1.38 !important;margin-top:0.15rem !important;margin-bottom:0 !important;font-weight:500 !important;}.part-divider{border:none !important;height:1px !important;background:linear-gradient(to left,transparent,#d8a748,transparent) !important;margin:0.65rem 0 !important;}.nav-btn{display:flex !important;align-items:center !important;justify-content:space-between !important;width:100% !important;text-align:right !important;padding:0.58rem 0.75rem 0.58rem 2.3rem !important;border-radius:0.8rem !important;color:#3d2305 !important;transition:all 0.22s cubic-bezier(0.4,0,0.2,1) !important;font-size:0.76rem !important;font-weight:700 !important;background:rgba(255,255,255,0.92) !important;backdrop-filter:blur(8px) !important;border:1px solid rgba(216,167,72,0.52) !important;position:relative !important;cursor:pointer !important;line-height:1.35 !important;}.nav-btn:hover{background-color:#fbf4df !important;color:#87550d !important;border-color:#c28720 !important;padding-right:0.95rem !important;box-shadow:0 3px 10px rgba(166,109,18,0.14) !important;}.nav-btn.active-nav{background:linear-gradient(135deg,#69400b 0%,#a66d12 55%,#c28720 100%) !important;color:#ffffff !important;font-weight:800 !important;box-shadow:0 4px 16px rgba(166,109,18,0.34) !important;border:1px solid #e8c87c !important;overflow:hidden !important;}.nav-btn.active-nav::after{content:'' !important;position:absolute !important;inset:0 !important;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,0.35) 40%,transparent 60%) !important;background-size:200% 100% !important;animation:silver-blue-waves 3.5s linear infinite !important;pointer-events:none !important;}.nav-btn.active-nav span{position:relative !important;z-index:1 !important;}.q-btn-hint{position:absolute;left:0.38rem;top:50%;transform:translateY(-50%);width:1.5rem;height:1.5rem;border-radius:0.5rem;background:rgba(255,255,255,0.95);color:#87550d;border:1px solid #e8c87c;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;cursor:pointer;z-index:20;transition:all 0.15s ease;}.q-btn-hint:hover{background:#a66d12;color:#ffffff;border-color:#87550d;}.bidi-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}.st-ttl{font-size:0.85rem;font-weight:900;color:#291805;}.c-ttl{font-size:1.15rem;font-weight:900;color:#2e1a05;}.c-lead{font-size:0.83rem;color:#57534e;margin-top:0.4rem;line-height:1.65;}.c-grid2{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1rem;margin:1rem 0;font-size:0.85rem;}@media (min-width:768px){.st-ttl,.c-lead,.c-grid2{font-size:0.87rem;}.c-ttl{font-size:1.25rem;}.c-grid2{grid-template-columns:repeat(2,minmax(0,1fr));}}.f-row{display:flex;align-items:center;gap:0.5rem;}.f-row-w{display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;}.f-btw{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}.pst-ttl{font-size:0.9rem;font-weight:900;color:#2e1a05;}.katex-mathml,mjx-assistive-mml{display:none !important;}.katex,.katex-html,bdi.ltr-math,.ltr-math,mjx-container:not([display="true"]){direction:ltr !important;unicode-bidi:isolate !important;overflow:visible !important;overflow-x:visible !important;overflow-y:visible !important;scrollbar-width:none !important;-ms-overflow-style:none !important;}.katex::-webkit-scrollbar,.katex-html::-webkit-scrollbar,.katex-display::-webkit-scrollbar,mjx-container::-webkit-scrollbar,.ltr-math::-webkit-scrollbar,.bidi-ltr::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important;}.katex-display,mjx-container[jax="CHTML"][display="true"],mjx-container[display="true"]{direction:ltr !important;unicode-bidi:isolate !important;display:block !important;text-align:center !important;margin:0.65rem 0 !important;padding:0.55rem 0.5rem !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none !important;background:rgba(253,251,244,0.78) !important;border-radius:0.75rem !important;border:1px solid rgba(232,200,124,0.45) !important;}mjx-utext,mjx-mtext{unicode-bidi:plaintext;font-family:'Heebo','Assistant',sans-serif !important;}.katex{direction:ltr !important;unicode-bidi:isolate !important;display:inline-block !important;color:#1c1917 !important;}.formal-mode-view{display:block;}.eyelevel-mode-view,.theorems-mode-view{display:none !important;}body.study-mode-formal .formal-mode-view,body[data-study-mode="formal"] .formal-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}body.study-mode-eyelevel .formal-mode-view,body.study-mode-eyelevel .theorems-mode-view,body[data-study-mode="eyelevel"] .formal-mode-view,body[data-study-mode="eyelevel"] .theorems-mode-view{display:none !important;}body.study-mode-eyelevel .eyelevel-mode-view,body[data-study-mode="eyelevel"] .eyelevel-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}body.study-mode-theorems .formal-mode-view,body.study-mode-theorems .eyelevel-mode-view,body[data-study-mode="theorems"] .formal-mode-view,body[data-study-mode="theorems"] .eyelevel-mode-view{display:none !important;}body.study-mode-theorems .theorems-mode-view,body[data-study-mode="theorems"] .theorems-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}@keyframes modeFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}.study-mode-btn,.mode-switch-btn{color:#5c3b11;background:transparent;border:1px solid transparent;cursor:pointer;}.study-mode-btn:hover:not(.active-mode-btn),.mode-switch-btn:hover:not(.active-mode-btn){color:#2e1a05;background:rgba(255,255,255,0.72);}.study-mode-btn.active-mode-btn,.mode-switch-btn.active-mode-btn{background:#ffffff !important;color:#4d2e08 !important;border-color:#e8c87c !important;box-shadow:0 2px 8px -1px rgba(166,109,18,0.22) !important;}body[data-study-mode="eyelevel"] .study-mode-btn.active-mode-btn,body[data-study-mode="eyelevel"] .mode-switch-btn.active-mode-btn{color:#065f46 !important;border-color:#6ee7b7 !important;box-shadow:0 2px 8px -1px rgba(5,150,105,0.20) !important;}body[data-study-mode="theorems"] .study-mode-btn.active-mode-btn,body[data-study-mode="theorems"] .mode-switch-btn.active-mode-btn{color:#87550d !important;border-color:#fcd34d !important;box-shadow:0 2px 8px -1px rgba(180,83,9,0.22) !important;}body.study-mode-eyelevel{background-color:#f8f6ec !important;}body.study-mode-theorems{background-color:#fbf7ef !important;}@media (max-width:1023px){aside#sidebar{position:fixed !important;top:0 !important;right:0 !important;bottom:0 !important;z-index:44 !important;width:min(21.5rem,86vw) !important;min-width:min(21.5rem,86vw) !important;box-shadow:-8px 0 28px rgba(166,109,18,0.26) !important;}body.sidebar-collapsed aside#sidebar,aside#sidebar.sidebar-closed{width:0 !important;min-width:0 !important;opacity:0 !important;pointer-events:none !important;}body:not(.sidebar-collapsed) #sidebar-toggle-btn{right:min(21.5rem,86vw) !important;}body.sidebar-collapsed #sidebar-toggle-btn{right:0 !important;}}</style>
+<style>mjx-mtext{direction:rtl !important;unicode-bidi:bidi-override !important;}.katex .mord.text{direction:rtl !important;unicode-bidi:isolate !important;font-family:'Assistant','Heebo',sans-serif !important;}:root{--c-bg-page:#faf6ec;--c-bg-grad1:#ffffff;--c-bg-grad2:#fdfbf4;--c-bg-grad3:#fbf4df;--c-primary:#87550d;--c-primary-mid:#a66d12;--c-primary-light:#e8c87c;--c-primary-soft:#fbf4df;--c-secondary:#c28720;--c-secondary-soft:#fdfbf4;--c-secondary-border:#f4e2b2;--c-text-dark:#2e1a05;--primary:#a66d12;--primary-dark:#87550d;--secondary:#c28720;--accent:#b47814;}body{background-color:#faf6ec !important;background-image:radial-gradient(circle at 1px 1px,rgba(166,109,18,0.08) 1px,transparent 0),radial-gradient(900px circle at 15% 15%,rgba(244,226,178,0.38),transparent 55%),radial-gradient(800px circle at 85% 75%,rgba(232,200,124,0.28),transparent 55%) !important;background-size:26px 26px,100% 100%,100% 100% !important;font-family:'Heebo','Assistant',sans-serif;overflow-x:hidden;color:#291805;line-height:1.78;}h1,h2,h3,h4,.font-rubik{font-family:'Heebo','Rubik',sans-serif;}::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar,main::-webkit-scrollbar,#main-content::-webkit-scrollbar,#sidebar::-webkit-scrollbar,#modal-body::-webkit-scrollbar{width:7px;height:7px;}::-webkit-scrollbar-track{background:#fbf4df;}::-webkit-scrollbar-thumb{background:#e2be6b;border-radius:9999px;}::-webkit-scrollbar-thumb:hover{background:#a66d12;}.silver-scroll::-webkit-scrollbar,.blue-scroll::-webkit-scrollbar{width:6px !important;}.silver-scroll::-webkit-scrollbar-track,.blue-scroll::-webkit-scrollbar-track{background:rgba(251,244,223,0.55) !important;border-radius:9999px !important;}.silver-scroll::-webkit-scrollbar-thumb,.blue-scroll::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,#e8c87c,#d8a748) !important;border-radius:9999px !important;}.silver-scroll::-webkit-scrollbar-thumb:hover,.blue-scroll::-webkit-scrollbar-thumb:hover{background:#a66d12 !important;}.tab-content{display:none;opacity:0;transform:translateY(10px);transition:opacity 0.3s ease,transform 0.3s ease;}.tab-content.active{display:block;opacity:1;transform:translateY(0);animation:fadeInTab 0.3s cubic-bezier(0.16,1,0.3,1) forwards;}@keyframes fadeInTab{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}@keyframes silver-blue-waves{0%{background-position:200% center;}100%{background-position:-200% center;}}.silver-waves-bg,.silver-blue-waves-bg{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,0.72) 25%,transparent 30%,rgba(244,226,178,0.78) 45%,rgba(255,255,255,0.68) 50%,transparent 55%,rgba(232,200,124,0.46) 70%,transparent 75%) !important;background-size:200% 100% !important;animation:silver-blue-waves 4.2s linear infinite !important;}@keyframes metallic-ambient-shift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}.sidebar-animated-mesh{background:linear-gradient(145deg,#ffffff 0%,#fdfbf4 25%,#fbf4df 60%,#f4e2b2 86%,#fefcf6 100%) !important;background-size:250% 250% !important;animation:metallic-ambient-shift 12s ease infinite !important;}aside#sidebar{width:22.5rem;transition:width 0.3s cubic-bezier(0.4,0,0.2,1),margin-right 0.3s cubic-bezier(0.4,0,0.2,1),opacity 0.3s ease,min-width 0.3s cubic-bezier(0.4,0,0.2,1) !important;}body.sidebar-collapsed aside#sidebar,aside#sidebar.sidebar-closed{width:0 !important;min-width:0 !important;opacity:0 !important;pointer-events:none !important;overflow:hidden !important;border-left-width:0 !important;margin-right:0 !important;}#sidebar-toggle-btn{position:fixed !important;top:50% !important;transform:translateY(-50%) !important;z-index:45 !important;width:1.65rem !important;height:4.2rem !important;background:linear-gradient(135deg,#69400b,#a66d12,#c28720) !important;color:#ffffff !important;border-radius:0.65rem 0 0 0.65rem !important;display:flex !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;box-shadow:-3px 0 14px rgba(166,109,18,0.32) !important;transition:right 0.3s cubic-bezier(0.4,0,0.2,1),background 0.2s,box-shadow 0.2s !important;border:1px solid #e8c87c !important;border-right:none !important;}#sidebar-toggle-btn:hover{background:linear-gradient(135deg,#4d2e08,#87550d,#a66d12) !important;color:#ffffff !important;box-shadow:-4px 0 18px rgba(166,109,18,0.48) !important;}body:not(.sidebar-collapsed) #sidebar-toggle-btn{right:22.5rem !important;}body.sidebar-collapsed #sidebar-toggle-btn{right:0 !important;border-right:1px solid #e8c87c !important;}body:not(.sidebar-collapsed) #sidebar-toggle-icon{transform:rotate(180deg) !important;}#sidebar-toggle-icon{transition:transform 0.3s ease !important;}.nav-group-box-p1,.nav-group-box-p2,.nav-group-box-p3{padding:0 !important;border:none !important;background:transparent !important;box-shadow:none !important;margin-bottom:0.35rem !important;}.nav-group-header{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(244,226,178,0.92),rgba(253,251,244,0.92)) !important;border-right:4px solid #a66d12 !important;border-top:1px solid rgba(232,200,124,0.55) !important;border-bottom:1px solid rgba(232,200,124,0.55) !important;border-left:1px solid rgba(232,200,124,0.55) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(166,109,18,0.10) !important;}.nav-group-header-part2{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(250,232,190,0.92),rgba(254,251,243,0.92)) !important;border-right:4px solid #b45309 !important;border-top:1px solid rgba(232,190,120,0.55) !important;border-bottom:1px solid rgba(232,190,120,0.55) !important;border-left:1px solid rgba(232,190,120,0.55) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(180,83,9,0.10) !important;}.nav-group-header-part3{padding:0.62rem 0.8rem !important;border-radius:0.9rem !important;background:linear-gradient(to left,rgba(226,242,218,0.90),rgba(253,252,242,0.92)) !important;border-right:4px solid #0f766e !important;border-top:1px solid rgba(167,243,208,0.65) !important;border-bottom:1px solid rgba(167,243,208,0.65) !important;border-left:1px solid rgba(167,243,208,0.65) !important;margin-bottom:0.45rem !important;box-shadow:0 2px 8px rgba(15,118,110,0.08) !important;}.nav-group-title{font-size:0.76rem !important;font-weight:900 !important;color:#3d2305 !important;letter-spacing:0.01em !important;display:flex !important;align-items:center !important;gap:0.35rem !important;}.nav-group-desc{font-size:0.66rem !important;color:#69400b !important;line-height:1.38 !important;margin-top:0.15rem !important;margin-bottom:0 !important;font-weight:500 !important;}.part-divider{border:none !important;height:1px !important;background:linear-gradient(to left,transparent,#d8a748,transparent) !important;margin:0.65rem 0 !important;}.nav-btn{display:flex !important;align-items:center !important;justify-content:space-between !important;width:100% !important;text-align:right !important;padding:0.58rem 0.75rem 0.58rem 2.3rem !important;border-radius:0.8rem !important;color:#3d2305 !important;transition:all 0.22s cubic-bezier(0.4,0,0.2,1) !important;font-size:0.76rem !important;font-weight:700 !important;background:rgba(255,255,255,0.92) !important;backdrop-filter:blur(8px) !important;border:1px solid rgba(216,167,72,0.52) !important;position:relative !important;cursor:pointer !important;line-height:1.35 !important;}.nav-btn:hover{background-color:#fbf4df !important;color:#87550d !important;border-color:#c28720 !important;padding-right:0.95rem !important;box-shadow:0 3px 10px rgba(166,109,18,0.14) !important;}.nav-btn.active-nav{background:linear-gradient(135deg,#69400b 0%,#a66d12 55%,#c28720 100%) !important;color:#ffffff !important;font-weight:800 !important;box-shadow:0 4px 16px rgba(166,109,18,0.34) !important;border:1px solid #e8c87c !important;overflow:hidden !important;}.nav-btn.active-nav::after{content:'' !important;position:absolute !important;inset:0 !important;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,0.35) 40%,transparent 60%) !important;background-size:200% 100% !important;animation:silver-blue-waves 3.5s linear infinite !important;pointer-events:none !important;}.nav-btn.active-nav span{position:relative !important;z-index:1 !important;}.q-btn-hint{position:absolute;left:0.38rem;top:50%;transform:translateY(-50%);width:1.5rem;height:1.5rem;border-radius:0.5rem;background:rgba(255,255,255,0.95);color:#87550d;border:1px solid #e8c87c;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;cursor:pointer;z-index:20;transition:all 0.15s ease;}.q-btn-hint:hover{background:#a66d12;color:#ffffff;border-color:#87550d;}.bidi-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}.st-ttl{font-size:0.85rem;font-weight:900;color:#291805;}.c-ttl{font-size:1.15rem;font-weight:900;color:#2e1a05;}.c-lead{font-size:0.83rem;color:#57534e;margin-top:0.4rem;line-height:1.65;}.c-grid2{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1rem;margin:1rem 0;font-size:0.85rem;}@media (min-width:768px){.st-ttl,.c-lead,.c-grid2{font-size:0.87rem;}.c-ttl{font-size:1.25rem;}.c-grid2{grid-template-columns:repeat(2,minmax(0,1fr));}}.f-row{display:flex;align-items:center;gap:0.5rem;}.f-row-w{display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;}.f-btw{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}.pst-ttl{font-size:0.9rem;font-weight:900;color:#2e1a05;}.katex-mathml,mjx-assistive-mml{display:none !important;}.katex,.katex-html,bdi.ltr-math,.ltr-math,mjx-container:not([display="true"]){direction:ltr !important;unicode-bidi:isolate !important;overflow:visible !important;overflow-x:visible !important;overflow-y:visible !important;scrollbar-width:none !important;-ms-overflow-style:none !important;}.katex::-webkit-scrollbar,.katex-html::-webkit-scrollbar,.katex-display::-webkit-scrollbar,mjx-container::-webkit-scrollbar,.ltr-math::-webkit-scrollbar,.bidi-ltr::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important;}.katex-display,mjx-container[jax="CHTML"][display="true"],mjx-container[display="true"]{direction:ltr !important;unicode-bidi:isolate !important;display:block !important;text-align:center !important;margin:0.65rem 0 !important;padding:0.55rem 0.5rem !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none !important;background:rgba(253,251,244,0.78) !important;border-radius:0.75rem !important;border:1px solid rgba(232,200,124,0.45) !important;}mjx-utext,mjx-mtext{unicode-bidi:plaintext;font-family:'Heebo','Assistant',sans-serif !important;}.katex{direction:ltr !important;unicode-bidi:isolate !important;display:inline-block !important;color:#1c1917 !important;}.formal-mode-view{display:block;}.eyelevel-mode-view,.theorems-mode-view{display:none !important;}body.study-mode-formal .formal-mode-view,body[data-study-mode="formal"] .formal-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}body.study-mode-eyelevel .formal-mode-view,body.study-mode-eyelevel .theorems-mode-view,body[data-study-mode="eyelevel"] .formal-mode-view,body[data-study-mode="eyelevel"] .theorems-mode-view{display:none !important;}body.study-mode-eyelevel .eyelevel-mode-view,body[data-study-mode="eyelevel"] .eyelevel-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}body.study-mode-theorems .formal-mode-view,body.study-mode-theorems .eyelevel-mode-view,body[data-study-mode="theorems"] .formal-mode-view,body[data-study-mode="theorems"] .eyelevel-mode-view{display:none !important;}body.study-mode-theorems .theorems-mode-view,body[data-study-mode="theorems"] .theorems-mode-view{display:block !important;animation:modeFadeIn 0.28s ease-out;}@keyframes modeFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}.study-mode-btn,.mode-switch-btn{color:#5c3b11;background:transparent;border:1px solid transparent;cursor:pointer;}.study-mode-btn:hover:not(.active-mode-btn),.mode-switch-btn:hover:not(.active-mode-btn){color:#2e1a05;background:rgba(255,255,255,0.72);}.study-mode-btn.active-mode-btn,.mode-switch-btn.active-mode-btn{background:#ffffff !important;color:#4d2e08 !important;border-color:#e8c87c !important;box-shadow:0 2px 8px -1px rgba(166,109,18,0.22) !important;}body[data-study-mode="eyelevel"] .study-mode-btn.active-mode-btn,body[data-study-mode="eyelevel"] .mode-switch-btn.active-mode-btn{color:#065f46 !important;border-color:#6ee7b7 !important;box-shadow:0 2px 8px -1px rgba(5,150,105,0.20) !important;}body[data-study-mode="theorems"] .study-mode-btn.active-mode-btn,body[data-study-mode="theorems"] .mode-switch-btn.active-mode-btn{color:#87550d !important;border-color:#fcd34d !important;box-shadow:0 2px 8px -1px rgba(180,83,9,0.22) !important;}body.study-mode-eyelevel{background-color:#f8f6ec !important;}body.study-mode-theorems{background-color:#fbf7ef !important;}@media (max-width:1023px){aside#sidebar{position:fixed !important;top:0 !important;right:0 !important;bottom:0 !important;z-index:44 !important;width:min(21.5rem,86vw) !important;min-width:min(21.5rem,86vw) !important;box-shadow:-8px 0 28px rgba(166,109,18,0.26) !important;}body.sidebar-collapsed aside#sidebar,aside#sidebar.sidebar-closed{width:0 !important;min-width:0 !important;opacity:0 !important;pointer-events:none !important;}body:not(.sidebar-collapsed) #sidebar-toggle-btn{right:min(21.5rem,86vw) !important;}body.sidebar-collapsed #sidebar-toggle-btn{right:0 !important;}}
+/* YT-VIDEO-SUMMARY-CSS */
+.nav-btn.has-video-btn { padding-left: 4.35rem !important; }
+.video-btn-hint {
+    position: absolute; left: 2.25rem; top: 50%; transform: translateY(-50%);
+    width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.96); color: #dc2626;
+    border: 1px solid #fca5a5; display: flex; align-items: center; justify-content: center;
+    z-index: 20; transition: all 0.18s ease; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.video-btn-hint:hover {
+    background: #dc2626; color: #ffffff; border-color: #b91c1c;
+    transform: translateY(-50%) scale(1.06);
+}
+</style>
 <style id="chapter-palette-style">.content-wrapper{background:rgba(255,255,255,0.98) !important;border-color:rgba(16,185,129,0.18) !important;box-shadow:0 12px 30px -6px rgba(5,150,105,0.05),0 4px 14px -2px rgba(166,109,18,0.05) !important;border-radius:1.5rem !important;}.part-banner{padding:1.05rem 1.35rem;border-radius:1.3rem;background:linear-gradient(135deg,rgba(236,253,245,0.90) 0%,#ffffff 55%,rgba(254,243,199,0.72) 100%) !important;border:1.5px solid #a7f3d0 !important;border-right:5px solid #059669 !important;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;color:#064e3b !important;box-shadow:0 4px 16px -4px rgba(5,150,105,0.08) !important;}.part1-banner .part-badge-icon{background:linear-gradient(135deg,#065f46,#059669,#10b981) !important;box-shadow:0 3px 10px rgba(5,150,105,0.25) !important;}.part2-banner{background:linear-gradient(135deg,rgba(254,243,199,0.92) 0%,#ffffff 55%,rgba(240,253,250,0.75) 100%) !important;border:1.5px solid #fde68a !important;border-right:5px solid #b47814 !important;color:#3d2305 !important;box-shadow:0 4px 16px -4px rgba(180,120,20,0.09) !important;}.part2-banner .part-badge-icon{background:linear-gradient(135deg,#69400b,#a66d12,#d97706) !important;box-shadow:0 3px 10px rgba(166,109,18,0.25) !important;}.part3-banner{background:linear-gradient(135deg,rgba(204,251,241,0.88) 0%,#ffffff 55%,rgba(247,254,231,0.80) 100%) !important;border:1.5px solid #99f6e4 !important;border-right:5px solid #0d9488 !important;color:#134e4a !important;box-shadow:0 4px 16px -4px rgba(13,148,136,0.08) !important;}.part3-banner .part-badge-icon{background:linear-gradient(135deg,#115e59,#0d9488,#14b8a6) !important;box-shadow:0 3px 10px rgba(13,148,136,0.25) !important;}.part-badge-icon{width:2.5rem;height:2.5rem;border-radius:0.85rem;color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;flex-shrink:0;}.part-switch-btn{padding:0.4rem 0.8rem;border-radius:0.8rem;background:#ffffff !important;color:#3d2305 !important;border:1px solid #e8c87c !important;cursor:pointer;transition:all 0.18s ease;box-shadow:0 1px 4px rgba(166,109,18,0.06);}.part-switch-btn:hover{background:#ecfdf5 !important;border-color:#10b981 !important;color:#065f46 !important;transform:translateY(-1px);}.part-banner .part-switch-btn:nth-child(3){background:linear-gradient(135deg,#065f46,#059669) !important;border-color:#34d399 !important;color:#ffffff !important;box-shadow:0 3px 10px rgba(5,150,105,0.22) !important;}.part-banner .part-switch-btn:nth-child(3):hover{background:linear-gradient(135deg,#064e3b,#047857) !important;}.welcome-box{border-right:4px solid #10b981 !important;background:linear-gradient(135deg,rgba(236,253,245,0.80) 0%,rgba(255,255,255,0.98) 58%,rgba(254,243,199,0.48) 100%) !important;box-shadow:0 5px 18px -4px rgba(16,185,129,0.08) !important;border-top:1px solid rgba(52,211,153,0.28) !important;border-bottom:1px solid rgba(232,200,124,0.35) !important;border-left:1px solid rgba(52,211,153,0.24) !important;border-radius:1.3rem !important;}.welcome-box h3{color:#065f46 !important;}.concept-card{border-right:4px solid #10b981 !important;background:linear-gradient(135deg,#ffffff 0%,#fcfffd 74%,#f2fbf7 100%) !important;border-top:1px solid rgba(52,211,153,0.26) !important;border-bottom:1px solid rgba(52,211,153,0.26) !important;border-left:1px solid rgba(52,211,153,0.26) !important;box-shadow:0 7px 22px -6px rgba(16,185,129,0.07),0 2px 6px rgba(0,0,0,0.02) !important;border-radius:1.45rem !important;padding:1.45rem 1.65rem !important;position:relative;}.concept-card .badge-p1{background:linear-gradient(135deg,#047857,#10b981) !important;color:#ffffff !important;box-shadow:0 2px 6px rgba(5,150,105,0.22) !important;padding:0.24rem 0.78rem;border-radius:0.75rem;font-weight:900;font-size:0.75rem;}.concept-card .c-ttl{color:#064e3b !important;}article.concept-card:nth-of-type(even){border-right:4px solid #d97706 !important;background:linear-gradient(135deg,#ffffff 0%,#fffefc 74%,#fef9e7 100%) !important;border-top:1px solid rgba(232,200,124,0.42) !important;border-bottom:1px solid rgba(232,200,124,0.42) !important;border-left:1px solid rgba(232,200,124,0.42) !important;box-shadow:0 7px 22px -6px rgba(180,120,20,0.08),0 2px 6px rgba(0,0,0,0.02) !important;}article.concept-card:nth-of-type(even) .badge-p1{background:linear-gradient(135deg,#87550d,#c28720) !important;box-shadow:0 2px 6px rgba(166,109,18,0.24) !important;}article.concept-card:nth-of-type(even) .c-ttl{color:#4d2e08 !important;}article.concept-card:nth-of-type(3n){border-right:4px solid #0d9488 !important;background:linear-gradient(135deg,#ffffff 0%,#fafdfc 74%,#f0fdfa 100%) !important;border-top:1px solid rgba(45,212,191,0.28) !important;border-bottom:1px solid rgba(45,212,191,0.28) !important;border-left:1px solid rgba(45,212,191,0.28) !important;box-shadow:0 7px 22px -6px rgba(13,148,136,0.07),0 2px 6px rgba(0,0,0,0.02) !important;}article.concept-card:nth-of-type(3n) .badge-p1{background:linear-gradient(135deg,#0f766e,#14b8a6) !important;box-shadow:0 2px 6px rgba(13,148,136,0.22) !important;}article.concept-card:nth-of-type(3n) .c-ttl{color:#134e4a !important;}.formal-box{border-right:4px solid #10b981 !important;background:linear-gradient(135deg,#f3fcf7 0%,#ffffff 72%,#fdfbf4 100%) !important;border-top:1px solid rgba(52,211,153,0.26) !important;border-bottom:1px solid rgba(52,211,153,0.26) !important;border-left:1px solid rgba(52,211,153,0.26) !important;border-radius:1.1rem !important;padding:1.1rem 1.35rem !important;box-shadow:0 3px 12px -3px rgba(16,185,129,0.05) !important;}.fbox-hdr{font-size:0.79rem;font-weight:800;color:#065f46 !important;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.35rem;}.fbox-body{font-size:0.92rem;color:#1c1917;font-weight:500;line-height:1.78;}.intuition-box,.concept-box,.intuition-flow-box{padding:1.1rem 1.35rem !important;border-radius:1.15rem !important;border-right:4px solid #f59e0b !important;background:linear-gradient(to left,rgba(254,243,199,0.52),rgba(255,255,255,0.98)) !important;box-shadow:0 3px 14px -3px rgba(245,158,11,0.07) !important;border-top:1px solid rgba(251,191,36,0.30) !important;border-bottom:1px solid rgba(251,191,36,0.30) !important;border-left:1px solid rgba(251,191,36,0.30) !important;color:#3d2305 !important;}.ibox-hdr{font-size:0.79rem;font-weight:800;color:#b45309 !important;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.35rem;}.ibox-body{font-size:0.89rem;color:#291805;line-height:1.78;}.course-reminder-box{background:linear-gradient(135deg,#f7fee7 0%,#ffffff 58%,#fefce8 100%) !important;border:1px solid rgba(132,204,22,0.28) !important;border-right:4px solid #65a30d !important;border-radius:1.1rem !important;padding:0.95rem 1.25rem !important;color:#2e1a05 !important;box-shadow:0 3px 12px -3px rgba(101,163,13,0.07) !important;}.course-reminder-box > div:first-child{color:#3f6212 !important;}.ex-box{padding:1.05rem 1.2rem !important;border-radius:1.1rem !important;background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 82%) !important;border:1px solid rgba(52,211,153,0.30) !important;border-right:3.5px solid #10b981 !important;box-shadow:0 3px 12px -3px rgba(16,185,129,0.06) !important;}.ex-hdr{font-weight:800;color:#047857 !important;display:flex;align-items:center;gap:0.375rem;font-size:0.83rem;}.pit-box{padding:1.05rem 1.2rem !important;border-radius:1.1rem !important;background:linear-gradient(135deg,#fffaf5 0%,#ffffff 65%,#fff7ed 100%) !important;border:1px solid rgba(251,146,60,0.26) !important;border-right:3.5px solid #fb923c !important;box-shadow:0 3px 12px -3px rgba(251,146,60,0.06) !important;}.pit-hdr{font-weight:800;color:#9a3412 !important;display:flex;align-items:center;gap:0.375rem;font-size:0.83rem;}.ex-body,.pit-body{color:#291805 !important;line-height:1.72;margin-top:0.3rem;}.visual-slot-container{background:linear-gradient(135deg,#fdfbf4 0%,#ffffff 55%,#f2fbf7 100%) !important;border:1.5px solid #e8c87c !important;box-shadow:0 4px 16px -4px rgba(166,109,18,0.08) !important;}.visual-aid-slot .lg\:col-span-6.space-y-2 > div:nth-child(1){background:linear-gradient(to left,#fdfbf4,#ffffff) !important;border:1px solid #e8c87c !important;border-right:3.5px solid #c28720 !important;}.visual-aid-slot .lg\:col-span-6.space-y-2 > div:nth-child(2){background:linear-gradient(to left,#f0fdfa,#ffffff) !important;border:1px solid #99f6e4 !important;border-right:3.5px solid #0d9488 !important;}.visual-aid-slot .lg\:col-span-6.space-y-2 > div:nth-child(3){background:linear-gradient(to left,#ecfdf5,#ffffff) !important;border:1px solid #a7f3d0 !important;border-right:3.5px solid #10b981 !important;}.math-proof-frame{border-right:4.5px solid #0d9488 !important;background:linear-gradient(135deg,#ffffff 0%,#fafdfc 74%,#f0fdfa 100%) !important;border-top:1px solid rgba(45,212,191,0.28) !important;border-bottom:1px solid rgba(45,212,191,0.28) !important;border-left:1px solid rgba(45,212,191,0.28) !important;border-radius:1.45rem !important;padding:1.45rem 1.65rem !important;box-shadow:0 7px 22px -5px rgba(13,148,136,0.07),0 2px 6px rgba(0,0,0,0.02) !important;position:relative;}article.math-proof-frame:nth-of-type(even){border-right:4.5px solid #b47814 !important;background:linear-gradient(135deg,#ffffff 0%,#fffefc 74%,#fdfbf4 100%) !important;border-top:1px solid rgba(232,200,124,0.42) !important;border-bottom:1px solid rgba(232,200,124,0.42) !important;border-left:1px solid rgba(232,200,124,0.42) !important;box-shadow:0 7px 22px -5px rgba(166,109,18,0.08),0 2px 6px rgba(0,0,0,0.02) !important;}.badge-p2{padding:0.24rem 0.78rem;border-radius:0.75rem;font-weight:900;font-size:0.75rem;background:linear-gradient(135deg,#0f766e,#0d9488) !important;color:#ffffff !important;box-shadow:0 2px 6px rgba(13,148,136,0.22);}article.math-proof-frame:nth-of-type(even) .badge-p2{background:linear-gradient(135deg,#87550d,#b47814) !important;box-shadow:0 2px 6px rgba(166,109,18,0.22);}.tag-p2{padding:0.16rem 0.68rem;border-radius:9999px;font-size:0.74rem;font-weight:700;background:#f0fdfa !important;color:#0f766e !important;border:1px solid #99f6e4 !important;}.p-claim-box{padding:1.05rem 1.2rem !important;border-radius:1.05rem !important;background:linear-gradient(135deg,#f2fbf7 0%,#ffffff 100%) !important;border:1px solid rgba(52,211,153,0.30) !important;border-right:3.5px solid #10b981 !important;color:#064e3b !important;}.p-strat-box{padding:1.05rem 1.2rem !important;border-radius:1.05rem !important;background:linear-gradient(135deg,#fefce8 0%,#ffffff 100%) !important;border:1px solid rgba(251,191,36,0.35) !important;border-right:3.5px solid #d97706 !important;color:#451a03 !important;}.proof-step-card{border-right:3.5px solid #10b981 !important;background:#ffffff !important;border-top:1px solid #d1fae5 !important;border-bottom:1px solid #d1fae5 !important;border-left:1px solid #d1fae5 !important;border-radius:1.05rem !important;padding:1.1rem 1.25rem !important;transition:all 0.2s ease;}.proof-step-card:nth-child(even){border-right-color:#d97706 !important;border-top-color:#f4e2b2 !important;border-bottom-color:#f4e2b2 !important;border-left-color:#f4e2b2 !important;}.proof-step-card:hover{border-color:#34d399 !important;box-shadow:0 4px 14px rgba(16,185,129,0.08) !important;}.pst-num{width:1.6rem;height:1.6rem;border-radius:9999px;background:linear-gradient(135deg,#059669,#10b981) !important;color:#ffffff;font-size:0.76rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.proof-step-card:nth-child(even) .pst-num{background:linear-gradient(135deg,#a66d12,#d97706) !important;}.pst-tag{padding:0.16rem 0.65rem;border-radius:0.5rem;background:#ecfdf5 !important;color:#065f46 !important;border:1px solid #a7f3d0 !important;font-size:0.72rem;font-weight:700;}.proof-step-card:nth-child(even) .pst-tag{background:#fdfbf4 !important;color:#69400b !important;border-color:#e8c87c !important;}.pst-sim-btn{padding:0.2rem 0.72rem;border-radius:0.55rem;background:linear-gradient(135deg,#fbf4df,#fdfbf4) !important;color:#69400b !important;border:1px solid #d8a748 !important;font-size:0.72rem;font-weight:800;cursor:pointer;transition:all 0.15s ease;}.pst-sim-btn:hover{background:linear-gradient(135deg,#059669,#10b981) !important;color:#ffffff !important;border-color:#059669 !important;}.pst-math{padding:0.75rem 0.9rem !important;border-radius:0.8rem !important;background:linear-gradient(to left,#fdfbf4,#ffffff) !important;border:1px solid #e8c87c !important;font-size:0.87rem;font-weight:600;color:#2e1a05 !important;overflow-x:auto;}.exercise-frame{border-right:4.5px solid #059669 !important;background:linear-gradient(135deg,#ffffff 0%,#fcfffd 74%,#f4fdf8 100%) !important;border-top:1px solid rgba(52,211,153,0.28) !important;border-bottom:1px solid rgba(52,211,153,0.28) !important;border-left:1px solid rgba(52,211,153,0.28) !important;border-radius:1.45rem !important;padding:1.45rem 1.65rem !important;box-shadow:0 7px 22px -5px rgba(16,185,129,0.07),0 2px 6px rgba(0,0,0,0.02) !important;overflow:hidden;}article.exercise-frame:nth-of-type(even){border-right:4.5px solid #65a30d !important;background:linear-gradient(135deg,#ffffff 0%,#fdfffa 74%,#f7fee7 100%) !important;border-top:1px solid rgba(132,204,22,0.28) !important;border-bottom:1px solid rgba(132,204,22,0.28) !important;border-left:1px solid rgba(132,204,22,0.28) !important;}.badge-p3{padding:0.24rem 0.78rem;border-radius:0.75rem;font-weight:900;font-size:0.75rem;background:linear-gradient(135deg,#047857,#10b981) !important;color:#ffffff !important;box-shadow:0 2px 6px rgba(5,150,105,0.22);}article.exercise-frame:nth-of-type(even) .badge-p3{background:linear-gradient(135deg,#4d7c0f,#65a30d) !important;}.tag-p3{padding:0.16rem 0.68rem;border-radius:9999px;font-size:0.74rem;font-weight:700;background:#ecfdf5 !important;color:#065f46 !important;border:1px solid #a7f3d0 !important;}.q-box{padding:1.05rem 1.25rem !important;background:linear-gradient(135deg,#f2fbf7 0%,#ffffff 70%,#fdfbf4 100%) !important;border-radius:1.05rem !important;border:1px solid rgba(52,211,153,0.30) !important;border-right:4px solid #10b981 !important;font-size:0.9rem;line-height:1.76;color:#1c1917 !important;}.strat-box{background:linear-gradient(135deg,#fffdf7 0%,#ffffff 65%,#fef9c3 100%) !important;border-radius:1.05rem !important;border:1px solid rgba(251,191,36,0.35) !important;border-right:4px solid #d97706 !important;padding:0.95rem 1.2rem !important;font-size:0.86rem;}.strat-sum{cursor:pointer;font-weight:900;color:#78350f !important;display:flex;align-items:center;justify-content:space-between;list-style:none;}.strat-body{margin-top:0.7rem;padding-top:0.7rem;border-top:1px solid rgba(251,191,36,0.30) !important;color:#291805 !important;line-height:1.72;}.sol-step{padding:0.98rem 1.2rem !important;border-radius:1rem !important;background:linear-gradient(to left,#f9fefb,#ffffff) !important;border:1px solid #d1fae5 !important;border-right:3.5px solid #10b981 !important;}.sol-step:nth-child(even){background:linear-gradient(to left,#fdfbf4,#ffffff) !important;border-color:#f4e2b2 !important;border-right-color:#d97706 !important;}.sol-hdr{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;}.sol-num{width:1.6rem;height:1.6rem;border-radius:9999px;background:linear-gradient(135deg,#059669,#10b981) !important;color:#ffffff;font-size:0.76rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.sol-step:nth-child(even) .sol-num{background:linear-gradient(135deg,#a66d12,#d97706) !important;}.sol-btn{padding:0.24rem 0.75rem;border-radius:0.65rem !important;background:linear-gradient(135deg,#059669,#10b981) !important;color:#ffffff !important;border:1px solid #34d399 !important;font-size:0.74rem;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(16,185,129,0.20) !important;transition:all 0.15s ease;}.sol-btn:hover{background:linear-gradient(135deg,#047857,#059669) !important;transform:translateY(-1px);}.sol-body{font-size:0.88rem;color:#1c1917 !important;line-height:1.75;padding-right:0.5rem;}.card-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(16,185,129,0.18) !important;padding-bottom:0.88rem;margin-bottom:0.98rem;}.sim-primary-btn{background:linear-gradient(135deg,#87550d 0%,#a66d12 55%,#c28720 100%) !important;color:#ffffff !important;border:1px solid #e8c87c !important;box-shadow:0 3px 10px rgba(166,109,18,0.24) !important;}.sim-primary-btn:hover{background:linear-gradient(135deg,#69400b 0%,#87550d 55%,#a66d12 100%) !important;filter:brightness(1.03);}@keyframes pulse-gold-emerald-ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.38),0 4px 14px rgba(166,109,18,0.30);}70%{box-shadow:0 0 0 9px rgba(16,185,129,0),0 6px 18px rgba(166,109,18,0.38);}100%{box-shadow:0 0 0 0 rgba(16,185,129,0),0 4px 14px rgba(166,109,18,0.30);}}.sim-circle-btn,.sim-launcher-circle{width:3.45rem !important;height:3.45rem !important;border-radius:9999px !important;background:radial-gradient(circle at 30% 28%,#ffffff 0%,#fef9c3 28%,#f4e2b2 62%,#d8a748 90%,#a66d12 100%) !important;border:2px solid #c28720 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;animation:pulse-gold-emerald-ring 2.8s infinite !important;transition:transform 0.24s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.24s ease,border-color 0.2s ease !important;position:relative !important;flex-shrink:0 !important;padding:2px !important;}.sim-circle-btn:hover,.sim-launcher-circle:hover{transform:scale(1.12) rotate(-4deg) !important;border-color:#059669 !important;background:radial-gradient(circle at 30% 28%,#ffffff 0%,#ecfdf5 28%,#a7f3d0 62%,#34d399 88%,#059669 100%) !important;box-shadow:0 8px 22px rgba(5,150,105,0.38),0 0 0 4px rgba(167,243,208,0.65) !important;}.sim-circle-btn:active,.sim-launcher-circle:active{transform:scale(0.95) !important;}.sim-circle-btn::after,.sim-launcher-circle::after{display:none !important;content:none !important;}.subchapter-nav-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:1.85rem;padding:1rem 1.35rem;border-radius:1.25rem;background:linear-gradient(135deg,#f2fbf7 0%,#ffffff 50%,#fdfbf4 100%) !important;border:1.5px solid #e8c87c !important;box-shadow:0 4px 16px rgba(166,109,18,0.08) !important;}.subchapter-nav-btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.55rem 1.08rem;border-radius:0.85rem;background:linear-gradient(135deg,#065f46,#059669,#10b981) !important;border:1px solid #6ee7b7 !important;color:#ffffff !important;font-size:0.8rem;font-weight:800;cursor:pointer;box-shadow:0 3px 12px rgba(5,150,105,0.24) !important;transition:all 0.2s ease;}.subchapter-nav-btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#064e3b,#047857) !important;box-shadow:0 6px 16px rgba(5,150,105,0.34) !important;}#tab-p1-1 .content-wrapper > h2,#tab-p2-1 .content-wrapper > h2,#tab-p3-1 .content-wrapper > h2{color:#064e3b !important;border-right:5px solid #10b981;padding-right:0.85rem;}#tab-p1-2 .content-wrapper > h2,#tab-p2-2 .content-wrapper > h2,#tab-p3-2 .content-wrapper > h2{color:#5c3709 !important;border-right:5px solid #d97706;padding-right:0.85rem;}#tab-p1-2 .welcome-box{border-right-color:#d97706 !important;background:linear-gradient(135deg,rgba(254,243,199,0.78) 0%,#ffffff 58%,rgba(236,253,245,0.50) 100%) !important;}#tab-p1-2 .welcome-box h3{color:#78350f !important;}#tab-p1-3 .content-wrapper > h2,#tab-p2-3 .content-wrapper > h2,#tab-p3-3 .content-wrapper > h2{color:#134e4a !important;border-right:5px solid #0d9488;padding-right:0.85rem;}#tab-p1-3 .welcome-box{border-right-color:#0d9488 !important;background:linear-gradient(135deg,rgba(204,251,241,0.75) 0%,#ffffff 58%,rgba(254,243,199,0.48) 100%) !important;}#tab-p1-3 .welcome-box h3{color:#115e59 !important;}#tab-p1-4 .content-wrapper > h2,#tab-p2-4 .content-wrapper > h2,#tab-p3-4 .content-wrapper > h2{color:#365314 !important;border-right:5px solid #65a30d;padding-right:0.85rem;}#tab-p1-4 .welcome-box{border-right-color:#65a30d !important;background:linear-gradient(135deg,rgba(236,252,203,0.75) 0%,#ffffff 58%,rgba(254,243,199,0.48) 100%) !important;}#tab-p1-4 .welcome-box h3{color:#3f6212 !important;}#tab-p1-5 .content-wrapper > h2,#tab-p2-5 .content-wrapper > h2,#tab-p3-5 .content-wrapper > h2{color:#065f46 !important;border-right:5px solid #059669;padding-right:0.85rem;}#tab-p1-6 .content-wrapper > h2,#tab-p2-6 .content-wrapper > h2,#tab-p3-6 .content-wrapper > h2{color:#4d2e08 !important;border-right:5px solid #b47814;padding-right:0.85rem;}#tab-p1-6 .welcome-box{border-right-color:#b47814 !important;background:linear-gradient(135deg,rgba(251,244,223,0.88) 0%,#ffffff 58%,rgba(209,250,229,0.52) 100%) !important;}#tab-p1-6 .welcome-box h3{color:#5c3709 !important;}.eye-chapter-banner{background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 52%,#fef3c7 100%) !important;border:1.5px solid #a7f3d0 !important;border-right:5px solid #10b981 !important;border-radius:1.5rem;padding:1.65rem 1.9rem;box-shadow:0 8px 24px -10px rgba(5,150,105,0.12) !important;}.eye-mode-pill{display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.88rem;border-radius:9999px;background:linear-gradient(135deg,#d1fae5,#ecfdf5) !important;color:#065f46 !important;border:1px solid #6ee7b7 !important;font-size:0.76rem;font-weight:800;}.eye-main-title{font-size:1.52rem;line-height:1.36;font-weight:900;color:#064e3b !important;margin-top:0.45rem;margin-bottom:0.65rem;}.eye-lead-p,.eye-main-sub{font-size:0.98rem;line-height:1.86;color:#291805 !important;}.eye-story-card{background:linear-gradient(145deg,#ffffff 0%,#fcfffd 65%,#f2fbf7 100%) !important;border:1.5px solid #a7f3d0 !important;border-right:5px solid #10b981 !important;border-radius:1.35rem;padding:1.55rem 1.8rem;box-shadow:0 6px 20px -8px rgba(5,150,105,0.10) !important;}.eye-story-card:nth-of-type(even){background:linear-gradient(145deg,#ffffff 0%,#fffefc 65%,#fdfbf4 100%) !important;border-color:#e8c87c !important;border-right:5px solid #d97706 !important;box-shadow:0 6px 20px -8px rgba(166,109,18,0.10) !important;}.eye-section-title{font-size:1.2rem;font-weight:900;color:#064e3b !important;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid #d1fae5 !important;}.eye-story-card:nth-of-type(even) .eye-section-title{color:#4d2e08 !important;border-bottom-color:#f4e2b2 !important;}.eye-prose{font-size:0.96rem;line-height:1.88;color:#291805 !important;}.eye-graphic-box{background:linear-gradient(135deg,#fcfffd 0%,#ffffff 55%,#fdfbf4 100%) !important;border:1.5px solid #e8c87c !important;border-radius:1.2rem;overflow:hidden;box-shadow:0 5px 18px -6px rgba(166,109,18,0.10) !important;}.eye-graphic-header{background:linear-gradient(to left,#ecfdf5,#fdfbf4,#ffffff) !important;padding:0.6rem 1.05rem;border-bottom:1px solid #e8c87c !important;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}.eye-graphic-badge{font-size:0.72rem;font-weight:800;padding:0.2rem 0.68rem;border-radius:9999px;background:linear-gradient(135deg,#047857,#10b981) !important;color:#ffffff !important;}.eye-graphic-title{font-size:0.82rem;font-weight:800;color:#2e1a05 !important;flex:1;}.eye-graphic-tag{font-size:0.72rem;font-weight:800;color:#69400b !important;background:#ffffff;padding:0.16rem 0.6rem;border-radius:0.5rem;border:1px solid #e8c87c !important;}.eye-svg-wrapper{padding:0.8rem 0.95rem;background:#ffffff;overflow-x:auto;display:flex;justify-content:center;}.theorems-header{background:linear-gradient(135deg,#fffbeb 0%,#ffffff 55%,#ecfdf5 100%) !important;border:1.5px solid #fde68a !important;border-right:5px solid #d97706 !important;border-radius:1.35rem;padding:1.4rem 1.75rem;box-shadow:0 6px 20px -8px rgba(217,119,6,0.12) !important;}.theorems-badge{display:inline-flex;align-items:center;gap:0.35rem;padding:0.25rem 0.85rem;border-radius:9999px;background:linear-gradient(135deg,#87550d,#b47814) !important;color:#ffffff !important;font-size:0.74rem;font-weight:900;}.theorems-connector{display:flex;align-items:center;gap:0.6rem;padding:0.58rem 1.05rem;border-radius:0.85rem;background:linear-gradient(to left,#ecfdf5,#fdfbf4) !important;border:1px solid #a7f3d0 !important;border-right:3.5px solid #10b981 !important;font-size:0.84rem;font-weight:700;color:#065f46 !important;}.theorems-connector-dot{width:0.55rem;height:0.55rem;border-radius:9999px;background:#10b981 !important;flex-shrink:0;box-shadow:0 0 0 3px rgba(16,185,129,0.22) !important;}.theorems-item-card{background:#ffffff !important;border:1.5px solid #fde68a !important;border-right:5px solid #d97706 !important;border-radius:1.25rem;padding:1.3rem 1.55rem;box-shadow:0 6px 18px -6px rgba(217,119,6,0.08) !important;}.theorems-item-card:nth-of-type(even){border-color:#a7f3d0 !important;border-right:5px solid #10b981 !important;box-shadow:0 6px 18px -6px rgba(16,185,129,0.08) !important;}.theorems-item-header{display:flex;align-items:center;flex-wrap:wrap;gap:0.7rem;margin-bottom:0.7rem;padding-bottom:0.55rem;border-bottom:1px solid #f4e2b2 !important;}.theorems-item-num{width:1.85rem;height:1.85rem;border-radius:0.6rem;background:linear-gradient(135deg,#87550d,#c28720) !important;color:#ffffff !important;font-size:0.78rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(166,109,18,0.24);}.theorems-item-card:nth-of-type(even) .theorems-item-num{background:linear-gradient(135deg,#059669,#10b981) !important;}.theorems-item-title{font-size:1.08rem;font-weight:900;color:#2e1a05 !important;}.theorems-statement-box{background:linear-gradient(to left,#fdfbf4,#ffffff) !important;border:1px solid #e8c87c !important;border-right:4px solid #a66d12 !important;border-radius:0.95rem;padding:0.95rem 1.2rem;font-size:0.93rem;line-height:1.78;color:#291805 !important;}.theorems-item-card:nth-of-type(even) .theorems-statement-box{background:linear-gradient(to left,#f2fbf7,#ffffff) !important;border-color:#a7f3d0 !important;border-right-color:#10b981 !important;}</style>
 <style id="ch5-upgraded-ui-styles">.visual-aid-slot{max-width:100%;overflow:hidden;}#sim-modal-overlay .sim-clean-modal-card{background-color:#ffffff !important;color:#0f172a !important;}.sim-circle-btn,.sim-launcher-circle{width:3.5rem !important;height:3.5rem !important;border-radius:9999px !important;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f0f9ff 45%,#e0f2fe 100%) !important;border:2px solid #38bdf8 !important;box-shadow:0 3px 10px rgba(2,132,199,0.16) !important;animation:none !important;transition:transform 0.18s ease,box-shadow 0.18s ease !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;flex-shrink:0 !important;}.sim-circle-btn:hover,.sim-launcher-circle:hover{transform:scale(1.08) !important;border-color:#0284c7 !important;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#e0f2fe 55%,#bae6fd 100%) !important;box-shadow:0 6px 16px rgba(2,132,199,0.26) !important;}.eye-graphic-box,.eye-svg-wrapper{background:#ffffff !important;border-color:#bae6fd !important;}.eye-graphic-header{background:linear-gradient(to left,#f0f9ff,#ffffff) !important;border-bottom:1px solid #bae6fd !important;}.subchapter-nav-bar{margin-top:2.25rem !important;margin-bottom:0.75rem !important;padding:1rem 1.35rem !important;border-radius:1.25rem !important;background:rgba(255,255,255,0.96) !important;border:1.5px solid #e8c87c !important;box-shadow:0 4px 16px rgba(166,109,18,0.07) !important;display:flex !important;align-items:center !important;justify-content:flex-end !important;gap:1rem !important;}.subchapter-sky-btn{padding:0.6rem 1.15rem !important;border-radius:0.85rem !important;background:linear-gradient(135deg,#87550d,#a66d12,#c28720) !important;color:#ffffff !important;font-size:0.8rem !important;font-weight:800 !important;border:1px solid #e8c87c !important;box-shadow:0 2px 8px rgba(166,109,18,0.22) !important;display:inline-flex !important;align-items:center !important;gap:0.5rem !important;cursor:pointer !important;transition:all 0.2s cubic-bezier(0.16,1,0.3,1) !important;}.subchapter-sky-btn:hover{background:linear-gradient(135deg,#69400b,#87550d,#a66d12) !important;transform:translateY(-2px) !important;box-shadow:0 6px 14px rgba(166,109,18,0.28) !important;}.bidi-ltr,.ltr-math,.katex,.katex-display{direction:ltr !important;unicode-bidi:isolate !important;}.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:0.25rem 0;-webkit-overflow-scrolling:touch;}svg[id^="svg-main-"],#sim-stage-svg{max-width:100%;height:auto;display:block;}@media (max-width:1024px){.content-wrapper{padding:1rem !important;}}@media (max-width:640px){.concept-card,.proof-card,.ex-card,.eye-story-card,.theorems-item-card{padding:0.95rem !important;border-radius:1rem !important;}#sim-modal-overlay > div{max-height:95vh !important;width:98vw !important;border-radius:1rem !important;}#sim-step-buttons .sim-step-btn{min-width:100% !important;}}</style>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a66d12'%3E%3Cpath d='M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v6h6V5H5zm8 0v6h6V5h-6zm6 8h-6v6h6v-6zm-8 6v-6H5v6h6z'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+    <script src="theme-manager.js"></script>
 </head>
 <body class="h-screen flex overflow-hidden study-mode-formal selection:bg-amber-200 selection:text-amber-950" data-study-mode="formal">
 <button aria-label="הסתר/הצג תפריט ניווט" id="sidebar-toggle-btn" onclick="toggleSidebar()" title="הסתר/הצג תפריט ניווט" type="button">
@@ -185,40 +202,40 @@ mono: ['JetBrains Mono', 'Consolas', 'monospace']
 </div>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.1 5.1א הצגה אלכסונית תבנית בילינארית סימטרית תבנית ריבועית חפיפת מטריצות טענה 5.1.1 משפט 5.1.2 משפט 5.1.2' משפט 5.1.2'' סכום ריבועים">
-<button class="nav-btn active-nav" id="btn-tab-p1-1" onclick="showTab('tab-p1-1')" type="button">
+<button class="nav-btn active-nav has-video-btn" id="btn-tab-p1-1" onclick="showTab('tab-p1-1')" type="button">
 <span>📐 הצגה אלכסונית ומשפטי הלכסון (5.1א)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-1', '📐 הצגה אלכסונית ומשפטי הלכסון (5.1א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-1', '📐 הצגה אלכסונית ומשפטי הלכסון (5.1א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=kaUPM1slM8U&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.1א)" aria-label="סרטון סיכום ב-YouTube (5.1א)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.1 5.1ב מנגנון ההוכחה הקיר הניצב סכום ישר גרעין אופיין 2 מאפיין 2 Z2 דרגה של תבנית הגדרה 5.1.3 אינווריאנט">
-<button class="nav-btn" id="btn-tab-p1-2" onclick="showTab('tab-p1-2')" type="button">
+<button class="nav-btn has-video-btn" id="btn-tab-p1-2" onclick="showTab('tab-p1-2')" type="button">
 <span>🧭 מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-2', '🧭 מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-2', '🧭 מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=kWdM2naUXX8&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.1ב)" aria-label="סרטון סיכום ב-YouTube (5.1ב)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.2 5.2א שיטת האלכסון של לגרנז' לגראנז' מקרה ראשון השלמה לריבוע איבר אלכסוני שונה מאפס חילוץ הבסיס המלכסן">
-<button class="nav-btn" id="btn-tab-p1-3" onclick="showTab('tab-p1-3')" type="button">
+<button class="nav-btn has-video-btn" id="btn-tab-p1-3" onclick="showTab('tab-p1-3')" type="button">
 <span>🧮 שיטת האלכסון של לגרנז' — מקרה ראשון (5.2א)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-3', '🧮 שיטת האלכסון של לגרנז׳ — מקרה ראשון (5.2א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-3', '🧮 שיטת האלכסון של לגרנז׳ — מקרה ראשון (5.2א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=3uHjVvDQCyI&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.2א)" aria-label="סרטון סיכום ב-YouTube (5.2א)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.2 5.2ב שיטת לגרנז' לגראנז' מקרה שני כל איברי האלכסון אפס הפרש ריבועים הצבה היפרבולית הפיכות המעבר שאלה 5.2.5">
-<button class="nav-btn" id="btn-tab-p1-4" onclick="showTab('tab-p1-4')" type="button">
+<button class="nav-btn has-video-btn" id="btn-tab-p1-4" onclick="showTab('tab-p1-4')" type="button">
 <span>🔄 שיטת לגרנז' — מקרה שני והפיכות המעבר (5.2ב)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-4', '🔄 שיטת לגרנז׳ — מקרה שני והפיכות המעבר (5.2ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-4', '🔄 שיטת לגרנז׳ — מקרה שני והפיכות המעבר (5.2ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=KCfkbfeRaOw&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.2ב)" aria-label="סרטון סיכום ב-YouTube (5.2ב)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.3 5.3א חפיפות אלמנטריות פעולות שורה ועמודה EAE^t הגדרה 5.3.1 טענה 5.3.2 מטריצה אלמנטרית">
-<button class="nav-btn" id="btn-tab-p1-5" onclick="showTab('tab-p1-5')" type="button">
+<button class="nav-btn has-video-btn" id="btn-tab-p1-5" onclick="showTab('tab-p1-5')" type="button">
 <span>⚙️ חפיפות אלמנטריות וטענה 5.3.2 (5.3א)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-5', '⚙️ חפיפות אלמנטריות וטענה 5.3.2 (5.3א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-5', '⚙️ חפיפות אלמנטריות וטענה 5.3.2 (5.3א)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=fIIH1IWqvUI&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.3א)" aria-label="סרטון סיכום ב-YouTube (5.3א)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 <div class="relative group/nav mb-1 nav-item-row" data-keywords="חלק א 5.3 5.3ב אלגוריתם הצמד (A|I) (D|P) משפט 5.3.3 PAP^t=D שורות P בסיס מלכסן השוואת שיטות">
-<button class="nav-btn" id="btn-tab-p1-6" onclick="showTab('tab-p1-6')" type="button">
+<button class="nav-btn has-video-btn" id="btn-tab-p1-6" onclick="showTab('tab-p1-6')" type="button">
 <span>🏆 אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב)</span>
 </button>
-<button class="q-btn-hint" onclick="showQuestions('tab-p1-6', '🏆 אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button>
+<button class="q-btn-hint" onclick="showQuestions('tab-p1-6', '🏆 אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב)', event)" title="שאלות תרגול ליחידה זו" type="button">❓</button><!-- YT-SIDEBAR-BTN --><a href="https://www.youtube.com/watch?v=cKmRD8tDwXQ&list=PLbSfigHmEbQs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="video-btn-hint" title="צפייה בסרטון הסיכום ב-YouTube (5.3ב)" aria-label="סרטון סיכום ב-YouTube (5.3ב)"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg></a>
 </div>
 </div>
 <hr class="part-divider"/>
@@ -787,6 +804,54 @@ $$q(v) = \delta_1 x_1^2 + \delta_2 x_2^2 + \dots + \delta_n x_n^2, \qquad [v]_w 
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.1א</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    הצגה אלכסונית ומשפטי הלכסון (5.1א)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=kaUPM1slM8U&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="kaUPM1slM8U"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="הצגה אלכסונית ומשפטי הלכסון (5.1א) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="הצגה אלכסונית ומשפטי הלכסון (5.1א) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p1-2')" title="הבא: 1.2 מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)" type="button">
 <span>הבא: 1.2 מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)</span>
@@ -1138,6 +1203,54 @@ $$V = \text{Sp}(w_1) \oplus U$$</div>
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.1ב</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=kWdM2naUXX8&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="kWdM2naUXX8"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="מנגנון ההוכחה, אופיין 2 והגדרת הדרגה (5.1ב) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p1-3')" title="הבא: 1.3 שיטת האלכסון של לגרנז' — מקרה ראשון (5.2א)" type="button">
 <span>הבא: 1.3 שיטת האלכסון של לגרנז' — מקרה ראשון (5.2א)</span>
@@ -1428,6 +1541,54 @@ $$\alpha_{11}x_1^2 + 2\alpha_{12}x_1x_2 + \dots + 2\alpha_{1n}x_1x_n = \frac{1}{
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.2א</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    שיטת האלכסון של לגרנז' — מקרה ראשון (5.2א)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=3uHjVvDQCyI&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="3uHjVvDQCyI"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="שיטת האלכסון של לגרנז&#x27; — מקרה ראשון (5.2א) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="שיטת האלכסון של לגרנז&#x27; — מקרה ראשון (5.2א) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p1-4')" title="הבא: 1.4 שיטת לגרנז' — מקרה שני והפיכות המעבר (5.2ב)" type="button">
 <span>הבא: 1.4 שיטת לגרנז' — מקרה שני והפיכות המעבר (5.2ב)</span>
@@ -1709,6 +1870,54 @@ $$x_1 = x'_1 + x'_2, \qquad x_2 = x'_1 - x'_2, \qquad x_i = x'_i \quad (3 \le i 
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.2ב</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    שיטת לגרנז' — מקרה שני והפיכות המעבר (5.2ב)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=KCfkbfeRaOw&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="KCfkbfeRaOw"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="שיטת לגרנז&#x27; — מקרה שני והפיכות המעבר (5.2ב) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="שיטת לגרנז&#x27; — מקרה שני והפיכות המעבר (5.2ב) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p1-5')" title="הבא: 1.5 חפיפות אלמנטריות וטענה 5.3.2 (5.3א)" type="button">
 <span>הבא: 1.5 חפיפות אלמנטריות וטענה 5.3.2 (5.3א)</span>
@@ -1979,6 +2188,54 @@ $$\begin{pmatrix} 6 &amp; 3 \\ 3 &amp; 0 \end{pmatrix} \xrightarrow{R_2 \to R_2 
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.3א</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    חפיפות אלמנטריות וטענה 5.3.2 (5.3א)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=fIIH1IWqvUI&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="fIIH1IWqvUI"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="חפיפות אלמנטריות וטענה 5.3.2 (5.3א) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="חפיפות אלמנטריות וטענה 5.3.2 (5.3א) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p1-6')" title="הבא: 1.6 אלגוריתם הצמד $(A \mid I)$ ומשפט 5.3.3 (5.3ב)" type="button">
 <span>הבא: 1.6 אלגוריתם הצמד $(A \mid I)$ ומשפט 5.3.3 (5.3ב)</span>
@@ -2250,6 +2507,54 @@ $$P A P^t = D$$</div>
 </div>
 </article>
 </div>
+
+
+<!-- YT-VIDEO-SUMMARY-START -->
+<div class="video-summary-card bg-white rounded-3xl border border-sky-200/90 shadow-sm overflow-hidden mt-8 mb-5">
+    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-sky-50/90 via-white to-blue-50/70 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                        <span>🎬</span>
+                        <span>סרטון סיכום • יחידה 5.3ב</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                </div>
+                <h3 class="text-base md:text-lg font-black text-sky-950 leading-snug mt-0.5">
+                    אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב)
+                </h3>
+            </div>
+        </div>
+        <a href="https://www.youtube.com/watch?v=cKmRD8tDwXQ&list=PLbSfigHmEbQs"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+            <span>פתיחה ב-YouTube</span>
+            <span class="text-[11px]">↗</span>
+        </a>
+    </div>
+    <div class="p-4 md:p-5 bg-slate-50/70">
+        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-sky-200/80 shadow-md"
+            style="padding-top: 56.25%; background-color: #020617;"
+            data-yt-id="cKmRD8tDwXQ"
+            data-yt-list="PLbSfigHmEbQs"
+            data-yt-title="אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב) - סרטון סיכום">
+            <iframe
+                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                title="אלגוריתם הצמד (A | I) ומשפט 5.3.3 (5.3ב) - סרטון סיכום"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+<!-- YT-VIDEO-SUMMARY-END -->
 <div aria-label="ניווט בין תתי-פרקים" class="subchapter-nav-bar justify-end">
 <button class="subchapter-sky-btn" onclick="showTab('tab-p2-1')" title="הבא: 2.1 הוכחות פורמליות — סעיף 5.1א (טענה 5.1.1 ושקילות המשפטים)" type="button">
 <span>הבא: 2.1 הוכחות פורמליות — סעיף 5.1א (טענה 5.1.1 ושקילות המשפטים)</span>
@@ -7214,6 +7519,7 @@ window.renderMathInElementSafe(secEl, true);
 secEl.dataset.visualsReady = '1';
 };
 window.showTab = function(tabId) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
 const targetSec = document.getElementById(tabId);
 if (!targetSec) return;
 const resultsBox = document.getElementById('sidebar-search-results');
@@ -7574,6 +7880,7 @@ eyelevel: { badge: 'בגובה העיניים', icon: '📖', toast: 'מצב ל�
 theorems: { badge: 'משפטים נטו', icon: '⚡', toast: 'מצב משפטים נטו — רצף ממוקד ונקי של כל ההגדרות, הטענות והמשפטים' }
 };
 window.setStudyMode = function(mode, silent) {
+            if (typeof pauseAllSummaryVideos === "function") pauseAllSummaryVideos();
 const m = ['formal', 'eyelevel', 'theorems'].includes(mode) ? mode : 'formal';
 window.currentStudyMode = m;
 document.body.setAttribute('data-study-mode', m);
@@ -7806,5 +8113,79 @@ window.closeQuestionsModal();
   };
 })();
 </script>
+
+
+<script id="yt-summary-video-script">
+/* YT-VIDEO-SUMMARY-JS */
+function pauseAllSummaryVideos() {
+    document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+        try {
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            }
+        } catch (e) {}
+    });
+}
+
+function initYouTubeSummaryPlayers() {
+    const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        && window.location.origin && window.location.origin !== 'null';
+
+    document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+        const videoId = slot.getAttribute('data-yt-id');
+        const listId = slot.getAttribute('data-yt-list') || '';
+        const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+        const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+        const iframe = slot.querySelector('.yt-summary-iframe');
+
+        if (isHttpOrigin && iframe) {
+            const params = new URLSearchParams({
+                rel: '0',
+                enablejsapi: '1',
+                origin: window.location.origin
+            });
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            if (!iframe.getAttribute('src')) {
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+            }
+        } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+            slot.dataset.ytFallbackReady = '1';
+            slot.innerHTML = '';
+            const link = document.createElement('a');
+            link.href = watchUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'group absolute inset-0 block w-full h-full overflow-hidden';
+            link.title = title;
+
+            const img = document.createElement('img');
+            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg';
+            img.alt = title;
+            img.className = 'w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300';
+            img.onerror = function() {
+                if (!this.dataset.fb) {
+                    this.dataset.fb = '1';
+                    this.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg';
+                }
+            };
+
+            const overlay = document.createElement('div');
+            overlay.className = 'absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4';
+            overlay.innerHTML = '<div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200"><svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></div><div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">צפייה ב-YouTube</div>';
+
+            link.appendChild(img);
+            link.appendChild(overlay);
+            slot.appendChild(link);
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+} else {
+    initYouTubeSummaryPlayers();
+}
+</script>
+
 </body>
 </html>
