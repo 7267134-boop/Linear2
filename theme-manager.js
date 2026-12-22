@@ -45,6 +45,10 @@
                     img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert {
                         filter: invert(1) hue-rotate(180deg);
                     }
+                    /* Prevent triple-inversion of nested dark elements/media */
+                    :is(aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert) :is(img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert) {
+                        filter: none;
+                    }
                 `;
             } else if (currentTheme === 'reading') {
                 // Reading mode via sepia and slightly reduced brightness
@@ -1207,6 +1211,8 @@
 };
 
     const STORAGE_KEY = 'course_progress_v1_' + COURSE_CONFIG.courseId;
+    const EXAMS_CONFIG = {"examsUrl":"exams.html","isEmbeddedPL":false,"pools":[{"id":"20229","label":"מבחני 20229","file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2"}],"statusKeys":["linear2_20229_exam_study_status_v2"],"exams":[{"id":"2026b-81","title":"2026ב מועד א' (81)","short":"2026b-81","year":"2026","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2026b-86","title":"2026ב מועד ב' (86)","short":"2026b-86","year":"2026","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2026a-91","title":"2026א מועד א'2 (91)","short":"2026a-91","year":"2026","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025c-83","title":"2025ג מועד א' (83)","short":"2025c-83","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025c-93","title":"2025ג מועד ב' (93)","short":"2025c-93","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025b-84","title":"2025ב מועד א' (84)","short":"2025b-84","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025b-89","title":"2025ב מועד א2' (89)","short":"2025b-89","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025b-98","title":"2025ב מועד ב' (98)","short":"2025b-98","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025a-83","title":"2025א מועד א' (83)","short":"2025a-83","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025a-86","title":"2025א מועד א2' (86)","short":"2025a-86","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2025a-98","title":"2025א מועד ב' (98)","short":"2025a-98","year":"2025","qCount":9,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024c-83","title":"2024ג מועד א' (83)","short":"2024c-83","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024c-92","title":"2024ג מועד ב' (92)","short":"2024c-92","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024b-82","title":"2024ב מועד א' (82)","short":"2024b-82","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024b-87","title":"2024ב מועד א2' (87)","short":"2024b-87","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024b-96","title":"2024ב מועד ב' (96)","short":"2024b-96","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024a-82","title":"2024א מועד א' (82)","short":"2024a-82","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024a-85","title":"2024א מועד א2' (85)","short":"2024a-85","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2024a-98","title":"2024א מועד ב' (98)","short":"2024a-98","year":"2024","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023b-83","title":"2023ב מועד א' (83)","short":"2023b-83","year":"2023","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023b-86","title":"2023ב מועד א2' (86)","short":"2023b-86","year":"2023","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023b-94","title":"2023ב מועד ב' (94)","short":"2023b-94","year":"2023","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023a-81","title":"2023א מועד א' (81)","short":"2023a-81","year":"2023","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023a-88","title":"2023א מועד א2' (88)","short":"2023a-88","year":"2023","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2023a-98","title":"2023א מועד ב' (98)","short":"2023a-98","year":"2023","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022c-65","title":"2022ג מועד א' (65)","short":"2022c-65","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022b-81","title":"2022ב מועד א' (81)","short":"2022b-81","year":"2022","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022b-84","title":"2022ב מועד א2' (84)","short":"2022b-84","year":"2022","qCount":8,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022b-95","title":"2022ב מועד ב' (95)","short":"2022b-95","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022a-61","title":"2022א מועד א' (61)","short":"2022a-61","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022a-81","title":"2022א מועד א2' (81)","short":"2022a-81","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022a-89","title":"2022א מועד א3' (89)","short":"2022a-89","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2022a-98","title":"2022א מועד ב' (98)","short":"2022a-98","year":"2022","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2021c-85","title":"2021ג מועד א' (85)","short":"2021c-85","year":"2021","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2021b-56","title":"2021ב מועד א' (56)","short":"2021b-56","year":"2021","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2021b-66","title":"2021ב מועד א2' (66)","short":"2021b-66","year":"2021","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2021b-92","title":"2021ב מועד ב' (92)","short":"2021b-92","year":"2021","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2021a-72","title":"2021א מועד א' (72)","short":"2021a-72","year":"2021","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2020c-76","title":"2020ג מועד א' (76)","short":"2020c-76","year":"2020","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2020b-78","title":"2020ב מועד א' (78)","short":"2020b-78","year":"2020","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2020b-79","title":"2020ב מועד ב' (79)","short":"2020b-79","year":"2020","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2020a-83","title":"2020א מועד א' (83)","short":"2020a-83","year":"2020","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2020a-87","title":"2020א מועד ב' (87)","short":"2020a-87","year":"2020","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2019b-86","title":"2019ב מועד א' (86)","short":"2019b-86","year":"2019","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2019a-86","title":"2019א מועד א' (86)","short":"2019a-86","year":"2019","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2019a-87","title":"2019א מועד ב' (87)","short":"2019a-87","year":"2019","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2019c-91","title":"2019ג מועד ב' (91)","short":"2019c-91","year":"2019","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018c-98","title":"2018ג מועד ב' (98)","short":"2018c-98","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018b-83","title":"2018ב מועד א' (83)","short":"2018b-83","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018b-91","title":"2018ב מועד ב' (91)","short":"2018b-91","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018a-85","title":"2018א מועד א' (84/85)","short":"2018a-85","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018a-91","title":"2018א מועד ב' (91)","short":"2018a-91","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018c-91","title":"2018ג מועד ב' (91)","short":"2018c-91","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2018a-84","title":"2018א מועד א' (84)","short":"2018a-84","year":"2018","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017c-83","title":"2017ג מועד א' (83)","short":"2017c-83","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017c-90","title":"2017ג מועד ב' (90)","short":"2017c-90","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017b-84","title":"2017ב מועד א' (84)","short":"2017b-84","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017b-87","title":"2017ב מועד א2' (87)","short":"2017b-87","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017b-91","title":"2017ב מועד ב' (91)","short":"2017b-91","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017a-82","title":"2017א מועד א' (82)","short":"2017a-82","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017a-85","title":"2017א מועד א2' (85)","short":"2017a-85","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2017a-92","title":"2017א מועד ב' (92)","short":"2017a-92","year":"2017","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016c-83","title":"2016ג מועד א' (83)","short":"2016c-83","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016c-90","title":"2016ג מועד ב' (90)","short":"2016c-90","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016b-82","title":"2016ב מועד א' (82)","short":"2016b-82","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016a-82","title":"2016א מועד א' (82)","short":"2016a-82","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016a-83","title":"2016א מועד א2' (83)","short":"2016a-83","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2016a-94","title":"2016א מועד ב' (94)","short":"2016a-94","year":"2016","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015c-82","title":"2015ג מועד א' (82)","short":"2015c-82","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015c-91","title":"2015ג מועד ב' (91)","short":"2015c-91","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015b-83","title":"2015ב מועד א' (83)","short":"2015b-83","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015b-86","title":"2015ב מועד א2' (86)","short":"2015b-86","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015b-94","title":"2015ב מועד ב' (94)","short":"2015b-94","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015a-83","title":"2015א מועד א' (83)","short":"2015a-83","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2015a-85","title":"2015א מועד ב' (85)","short":"2015a-85","year":"2015","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014c-82","title":"2014ג מועד א' (82)","short":"2014c-82","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014b-81","title":"2014ב מועד א' (81)","short":"2014b-81","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014b-84","title":"2014ב מועד א2' (84)","short":"2014b-84","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014b-90","title":"2014ב מועד ב' (90)","short":"2014b-90","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014a-85","title":"2014א מועד א' (85)","short":"2014a-85","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2014a-a1","title":"2014א מועד א'1","short":"2014a-a1","year":"2014","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013c-83","title":"2013ג מועד א' (83)","short":"2013c-83","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013b-90","title":"2013ב מועד ב' (90)","short":"2013b-90","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013b-85","title":"2013ב מועד א'2 (85)","short":"2013b-85","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013b-a1","title":"2013ב מועד א'1","short":"2013b-a1","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013a-93","title":"2013א מועד ב' (93)","short":"2013a-93","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013a-84","title":"2013א מועד א'2 (84)","short":"2013a-84","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2013a-a1","title":"2013א מועד א'1","short":"2013a-a1","year":"2013","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012c-a","title":"2012ג מועד א'","short":"2012c-a","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012c-b","title":"2012ג מועד ב'","short":"2012c-b","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012b-82","title":"2012ב מועד א' (82)","short":"2012b-82","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012b-88","title":"2012ב מועד 88 (חלקי)","short":"2012b-88","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012b-b","title":"2012ב מועד ב'","short":"2012b-b","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"2012a-81","title":"2012א מועד א' (81)","short":"2012a-81","year":"2012","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-ex1","title":"בחינה לדוגמה 1 (ex1) + פתרון מלא","short":"sample-ex1","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-ex2","title":"בחינה לדוגמה 2 (ex2) + פתרון מלא","short":"sample-ex2","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-ex3","title":"בחינה לדוגמה 3 (ex3) + פתרון מלא","short":"sample-ex3","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-ex4","title":"בחינה לדוגמה 4 (ex4) + פתרון מלא","short":"sample-ex4","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-ex5","title":"בחינה לדוגמה 5 (ex5) + פתרון מלא","short":"sample-ex5","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"},{"id":"sample-test-e","title":"מבחן לדוגמה Test-E + פתרון רשמי","short":"sample-test-e","year":"2026","qCount":5,"file":"exams.html","statusKey":"linear2_20229_exam_study_status_v2","poolId":"20229"}]};
+    const EXAMS_STATUS_KEYS = EXAMS_CONFIG.statusKeys;
 
     // -------------------------------------------------------------------------
     // Local State Storage Helpers (100% Browser-Local)
@@ -1359,7 +1365,7 @@
     function isIndexPage() {
         if (getCurrentUnit()) return false;
         const stem = normalizePageStem(getCurrentFileName());
-        return !stem || stem === 'index' || !!document.getElementById('theme-toggle-btn');
+        return !stem || stem === 'index';
     }
 
     // -------------------------------------------------------------------------
@@ -2180,6 +2186,142 @@
                     justify-self: auto;
                 }
             }
+
+            /* ============================================================
+               MODAL HEADER ELLIPTICAL PILL TOGGLE: יחידות הלימוד | מבחנים
+               ============================================================ */
+            .cp-modal-header {
+                gap: 0.75rem;
+                flex-wrap: wrap;
+            }
+            .cp-mode-toggle {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                padding: 4px;
+                border-radius: 9999px;
+                background: linear-gradient(135deg, rgba(226, 232, 240, 0.92), rgba(241, 245, 249, 0.98));
+                border: 1.5px solid rgba(148, 163, 184, 0.45);
+                box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.06);
+                flex-shrink: 0;
+                gap: 2px;
+            }
+            .cp-mode-btn {
+                position: relative;
+                z-index: 2;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                padding: 7px 18px;
+                border-radius: 9999px;
+                border: none;
+                background: transparent;
+                color: #475569;
+                font-size: 0.8rem;
+                font-weight: 800;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .cp-mode-btn:hover:not(.active) {
+                color: #0f172a;
+                background: rgba(255, 255, 255, 0.55);
+            }
+            .cp-mode-btn.active {
+                color: #ffffff;
+                background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+                box-shadow: 0 4px 14px rgba(37, 99, 235, 0.34);
+                transform: scale(1.02);
+            }
+            .cp-mode-btn[data-mode="exams"].active {
+                background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+                box-shadow: 0 4px 14px rgba(5, 150, 105, 0.34);
+            }
+            .cp-mode-count {
+                font-size: 0.68rem;
+                font-weight: 900;
+                padding: 1px 6px;
+                border-radius: 9999px;
+                background: rgba(15, 23, 42, 0.08);
+                color: inherit;
+            }
+            .cp-mode-btn.active .cp-mode-count {
+                background: rgba(255, 255, 255, 0.24);
+                color: #ffffff;
+            }
+            @media (max-width: 720px) {
+                .cp-modal-header {
+                    padding: 0.85rem 0.95rem;
+                }
+                .cp-mode-toggle {
+                    order: 3;
+                    width: 100%;
+                    justify-content: center;
+                }
+                .cp-mode-btn {
+                    flex: 1;
+                    padding: 7px 10px;
+                    font-size: 0.76rem;
+                }
+            }
+            .cp-exam-search-input {
+                width: 100%;
+                padding: 7px 12px;
+                border-radius: 12px;
+                border: 1.5px solid #cbd5e1;
+                background: rgba(255, 255, 255, 0.95);
+                color: #0f172a;
+                font-size: 0.76rem;
+                font-weight: 700;
+                outline: none;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            }
+            .cp-exam-search-input:focus {
+                border-color: #0d9488;
+                box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+            }
+            .cp-exam-year-pill {
+                padding: 3px 9px;
+                border-radius: 9999px;
+                font-size: 0.68rem;
+                font-weight: 800;
+                cursor: pointer;
+                border: 1px solid #cbd5e1;
+                background: #ffffff;
+                color: #334155;
+                transition: all 0.18s ease;
+            }
+            .cp-exam-year-pill:hover {
+                border-color: #0d9488;
+                color: #0f766e;
+            }
+            .cp-exam-year-pill.active {
+                background: linear-gradient(135deg, #059669, #0d9488);
+                border-color: #0d9488;
+                color: #ffffff;
+                box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+            }
+            .cp-pool-pill {
+                padding: 4px 10px;
+                border-radius: 9999px;
+                font-size: 0.7rem;
+                font-weight: 800;
+                cursor: pointer;
+                border: 1.5px solid #99f6e4;
+                background: #f0fdfa;
+                color: #0f766e;
+                transition: all 0.18s ease;
+            }
+            .cp-pool-pill.active {
+                background: linear-gradient(135deg, #0f766e, #059669);
+                border-color: #0f766e;
+                color: #ffffff;
+                box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+            }
+            .cp-hidden-view {
+                display: none !important;
+            }
         `;
         document.head.appendChild(style);
     }
@@ -2190,6 +2332,131 @@
     let modalSelectedUnitId = null;
     let modalHoveredUnitId = null;
     let modalFilter = 'all';
+    let modalMode = 'units'; // 'units' | 'exams'
+    let modalSelectedPool = 'all';
+    let modalSelectedYear = null;
+    let modalHoveredYear = null;
+    let modalExamFilter = 'all';
+    let modalExamSearch = '';
+
+    function loadExamStatusesByKey(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveExamStatusForKey(key, examId, status) {
+        try {
+            const data = loadExamStatusesByKey(key);
+            data[examId] = status;
+            localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function normalizeExamStatus(raw) {
+        if (raw === 'learned' || raw === 'mastered' || raw === 'done') return 'learned';
+        if (raw === 'review' || raw === 'in_progress') return 'review';
+        return 'unlearned';
+    }
+
+    function computeExamStats() {
+        const statusMaps = {};
+        EXAMS_STATUS_KEYS.forEach(k => { statusMaps[k] = loadExamStatusesByKey(k); });
+
+        const poolExams = modalSelectedPool === 'all'
+            ? EXAMS_CONFIG.exams
+            : EXAMS_CONFIG.exams.filter(ex => ex.poolId === modalSelectedPool);
+
+        const segMap = new Map();
+        const usePoolSegments = (EXAMS_CONFIG.pools.length > 1 && modalSelectedPool === 'all');
+        let totalLearned = 0;
+        let totalReview = 0;
+
+        poolExams.forEach(ex => {
+            const st = normalizeExamStatus((statusMaps[ex.statusKey] || {})[ex.id]);
+            if (st === 'learned') totalLearned++;
+            else if (st === 'review') totalReview++;
+            const segKey = usePoolSegments ? ex.poolId : String(ex.year || 'אחר');
+            const segLabel = usePoolSegments
+                ? ((EXAMS_CONFIG.pools.find(p => p.id === ex.poolId) || {}).label || segKey)
+                : (segKey === '2010' ? 'לדוגמה' : segKey);
+            if (!segMap.has(segKey)) {
+                segMap.set(segKey, { key: segKey, label: segLabel, exams: [], learned: 0, review: 0 });
+            }
+            const grp = segMap.get(segKey);
+            grp.exams.push({ ...ex, status: st });
+            if (st === 'learned') grp.learned++;
+            else if (st === 'review') grp.review++;
+        });
+
+        const totalExams = poolExams.length;
+        const allStats = { learned: 0, total: EXAMS_CONFIG.exams.length };
+        EXAMS_CONFIG.exams.forEach(ex => {
+            if (normalizeExamStatus((statusMaps[ex.statusKey] || {})[ex.id]) === 'learned') allStats.learned++;
+        });
+
+        const yearStats = Array.from(segMap.values()).map(g => ({
+            year: g.key,
+            label: g.label,
+            exams: g.exams,
+            total: g.exams.length,
+            learned: g.learned,
+            review: g.review,
+            unlearned: g.exams.length - g.learned - g.review,
+            percent: g.exams.length ? Math.round((g.learned / g.exams.length) * 100) : 0
+        }));
+
+        return {
+            usePoolSegments,
+            totalExams,
+            totalLearned,
+            totalReview,
+            totalUnlearned: totalExams - totalLearned - totalReview,
+            overallPercent: totalExams ? Math.round((totalLearned / totalExams) * 100) : 0,
+            allOverallPercent: allStats.total ? Math.round((allStats.learned / allStats.total) * 100) : 0,
+            yearStats
+        };
+    }
+
+    function getLastVisitedDisplay(lastVisited) {
+        if (!lastVisited) {
+            return { isExam: false, shortLoc: 'פרק 1.1', hubLoc: 'פרק 1.1', fullLabel: 'פרק 1', title: 'התחל למידה בפרק 1' };
+        }
+        if (lastVisited.type === 'exam') {
+            const fullShort = lastVisited.shortLabel || ('מבחן ' + (lastVisited.examId || ''));
+            let hubShort = lastVisited.hubLoc || '';
+            if (!hubShort) {
+                const rawId = String(lastVisited.examId || '');
+                let m = rawId.match(/^(?:exam_)?(d{4})([abc])[-_](.+)$/i);
+                if (m) {
+                    const semH = m[2].toLowerCase() === 'a' ? 'א' : (m[2].toLowerCase() === 'b' ? 'ב' : 'ג');
+                    hubShort = m[1] + semH + '·' + m[3];
+                } else if ((m = rawId.match(/^(?:exam_|y)(d{2})[-_]?([abc])[-_]?(.+)$/i))) {
+                    const semH = m[2].toLowerCase() === 'a' ? 'א' : (m[2].toLowerCase() === 'b' ? 'ב' : 'ג');
+                    hubShort = '20' + m[1] + semH + '·' + m[3];
+                } else {
+                    hubShort = fullShort.replace(/^מבחןs*/, '').slice(0, 11);
+                }
+            }
+            const fullLabel = lastVisited.tabLabel || fullShort;
+            return { isExam: true, shortLoc: fullShort, hubLoc: hubShort, fullLabel, title: 'חזרה למבחן האחרון שנכנסת אליו: ' + fullLabel };
+        }
+        const numMatch = (lastVisited.tabLabel || '').match(/^(d+.d+)/);
+        const shortLoc = numMatch ? ('פרק ' + numMatch[1]) : (lastVisited.shortLabel || ('פרק ' + lastVisited.unitId));
+        const fullLabel = lastVisited.tabLabel || shortLoc;
+        return { isExam: false, shortLoc, hubLoc: shortLoc, fullLabel, title: 'חזרה לפרק האחרון שנכנסת אליו: ' + fullLabel };
+    }
+
+    function getExamHref(ex) {
+        if (EXAMS_CONFIG.isEmbeddedPL) {
+            return '5.html#exam=' + encodeURIComponent(ex.id);
+        }
+        return ex.file + '#exam=' + encodeURIComponent(ex.id);
+    }
 
     function anchorOtherCoursesButton() {
         // Ensure the "לקורסים נוספים" button is also anchored at the top (never scrolls down over content)
@@ -2293,21 +2560,25 @@
         if (pctEl) pctEl.textContent = stats.overallPercent + '%';
         if (subEl) subEl.textContent = stats.totalLearned + '/' + stats.totalTabs + ' נלמדו';
 
+        const lvInfo = getLastVisitedDisplay(state.lastVisited);
         if (resumeTitleEl && resumeLocEl) {
             if (state.lastVisited) {
-                resumeTitleEl.textContent = 'המשך';
-                const numMatch = (state.lastVisited.tabLabel || '').match(/^(\d+\.\d+)/);
-                const shortLoc = numMatch ? ('פרק ' + numMatch[1]) : (state.lastVisited.shortLabel || ('פרק ' + state.lastVisited.unitId));
-                resumeLocEl.textContent = shortLoc;
-                if (resumeBtn) {
-                    resumeBtn.title = 'חזרה לפרק האחרון שנכנסת אליו: ' + (state.lastVisited.tabLabel || shortLoc);
-                }
+                resumeTitleEl.textContent = lvInfo.isExam ? 'המשך מבחן' : 'המשך';
+                resumeLocEl.textContent = lvInfo.hubLoc || lvInfo.shortLoc;
+                if (resumeBtn) resumeBtn.title = lvInfo.title;
             } else {
                 resumeTitleEl.textContent = 'התחל';
-                resumeLocEl.textContent = 'פרק 1.1';
-                if (resumeBtn) resumeBtn.title = 'התחל למידה בפרק 1';
+                resumeLocEl.textContent = lvInfo.hubLoc || lvInfo.shortLoc;
+                if (resumeBtn) resumeBtn.title = lvInfo.title;
             }
         }
+        const modalResumeText = state.lastVisited
+            ? ('▶ המשך: ' + lvInfo.shortLoc)
+            : '▶ התחל למידה בפרק 1';
+        const r1 = document.getElementById('cp-modal-resume-btn');
+        const r2 = document.getElementById('cp-modal-resume-btn-exams');
+        if (r1) { r1.textContent = modalResumeText; r1.title = lvInfo.title; }
+        if (r2) { r2.textContent = modalResumeText; r2.title = lvInfo.title; }
     }
 
     function handleResumeClick() {
@@ -2343,21 +2614,31 @@
         backdrop.innerHTML = `
             <div id="cp-progress-modal-card" role="dialog" aria-modal="true" aria-labelledby="cp-modal-heading">
                 <div class="cp-modal-header">
-                    <div>
+                    <div style="min-width:0; flex:1 1 220px;">
                         <h2 id="cp-modal-heading" style="margin:0; font-size:1.15rem; font-weight:900; color:#0f172a;">
                             🎯 מפת ההתקדמות שלי — ${COURSE_CONFIG.courseTitle}
                         </h2>
-                        <p style="margin:2px 0 0; font-size:0.76rem; color:#475569; font-weight:600;">
+                        <p id="cp-modal-subtitle" style="margin:2px 0 0; font-size:0.76rem; color:#475569; font-weight:600;">
                             העבירו עכבר או לחצו על כל פרק במעגל כדי לראות מה נלמד, מה לחזרה, ומה ממתין לכם
                         </p>
                     </div>
+                    <div class="cp-mode-toggle" id="cp-mode-toggle" role="tablist" aria-label="מעבר בין מפת התקדמות יחידות הלימוד ומבחנים">
+                        <button type="button" class="cp-mode-btn active" data-mode="units" role="tab" aria-selected="true">
+                            <span>📚 יחידות הלימוד</span>
+                            <span class="cp-mode-count" id="cp-mode-count-units">0%</span>
+                        </button>
+                        <button type="button" class="cp-mode-btn" data-mode="exams" role="tab" aria-selected="false">
+                            <span>📝 מבחנים</span>
+                            <span class="cp-mode-count" id="cp-mode-count-exams">0%</span>
+                        </button>
+                    </div>
                     <button id="cp-modal-close-btn" type="button" aria-label="סגירה"
-                        style="width:36px; height:36px; border-radius:12px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-size:1.1rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                        style="width:36px; height:36px; border-radius:12px; border:1px solid #cbd5e1; background:#fff; color:#334155; font-size:1.1rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         ✕
                     </button>
                 </div>
 
-                <div class="cp-modal-body">
+                <div class="cp-modal-body" id="cp-modal-units-view">
                     <!-- Continuous 7-Unit Radial Circle Stage -->
                     <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
                         <div class="cp-ring-stage" id="cp-ring-stage">
@@ -2420,6 +2701,74 @@
                     </div>
                 </div>
 
+                <!-- Separate Exams Progress Map View -->
+                <div class="cp-modal-body cp-hidden-view" id="cp-modal-exams-view">
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+                        <div class="cp-ring-stage" id="cp-exam-ring-stage">
+                            <svg class="cp-ring-svg" id="cp-exam-ring-svg" viewBox="0 0 360 360"></svg>
+                            <div class="cp-ring-center" id="cp-exam-ring-center">
+                                <div class="cp-center-wave-fill" id="cp-exam-center-wave-fill" style="--cp-center-pct: 0%;">
+                                    <svg class="cp-liquid-wave-back" style="top:-7px; height:10px;" viewBox="0 0 240 20" preserveAspectRatio="none">
+                                        <path d="M0,10 C30,2 60,18 90,10 C120,2 150,18 180,10 C210,2 225,14 240,10 L240,20 L0,20 Z" fill="rgba(52, 211, 153, 0.55)"></path>
+                                    </svg>
+                                    <svg class="cp-liquid-wave" style="top:-9px; height:11px;" viewBox="0 0 240 20" preserveAspectRatio="none">
+                                        <path d="M0,10 C30,18 60,2 90,10 C120,18 150,2 180,10 C210,18 225,6 240,10 L240,20 L0,20 Z" fill="rgba(16, 185, 129, 0.65)"></path>
+                                    </svg>
+                                </div>
+                                <div class="cp-center-content" id="cp-exam-center-content"></div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; font-size:0.72rem; font-weight:800;">
+                            <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:9999px; background:#ecfdf5; color:#047857; border:1px solid #6ee7b7;">
+                                <span style="width:9px; height:9px; border-radius:9999px; background:#10b981;"></span>
+                                <span id="cp-exam-legend-learned">נלמד: 0</span>
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:9999px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d;">
+                                <span style="width:9px; height:9px; border-radius:9999px; background:#f59e0b;"></span>
+                                <span id="cp-exam-legend-review">לחזרה: 0</span>
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:9999px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">
+                                <span style="width:9px; height:9px; border-radius:9999px; background:#94a3b8;"></span>
+                                <span id="cp-exam-legend-unlearned">לא נלמד: 0</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:9px; min-width:0;">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                            <div id="cp-exam-inspector-title" style="font-size:0.95rem; font-weight:900; color:#065f46;"></div>
+                            <div style="display:flex; gap:4px;" id="cp-exam-filter-pills">
+                                <button type="button" data-exam-filter="all" class="cp-exam-filter-btn" style="padding:4px 9px; border-radius:9999px; font-size:0.7rem; font-weight:800; cursor:pointer; border:1px solid #cbd5e1;">הכל</button>
+                                <button type="button" data-exam-filter="learned" class="cp-exam-filter-btn" style="padding:4px 9px; border-radius:9999px; font-size:0.7rem; font-weight:800; cursor:pointer; border:1px solid #6ee7b7;">נלמד</button>
+                                <button type="button" data-exam-filter="review" class="cp-exam-filter-btn" style="padding:4px 9px; border-radius:9999px; font-size:0.7rem; font-weight:800; cursor:pointer; border:1px solid #fcd34d;">לחזרה</button>
+                                <button type="button" data-exam-filter="unlearned" class="cp-exam-filter-btn" style="padding:4px 9px; border-radius:9999px; font-size:0.7rem; font-weight:800; cursor:pointer; border:1px solid #cbd5e1;">נותר</button>
+                            </div>
+                        </div>
+                        
+                        <input type="search" id="cp-exam-search-input" class="cp-exam-search-input" placeholder="חיפוש מועד, שנה או שם מבחן..." />
+                        <div id="cp-exam-year-pills" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+                        <div id="cp-exams-list" style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto; padding-left:4px;"></div>
+
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid rgba(167,243,208,0.85); margin-top:auto;">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                <button id="cp-modal-resume-btn-exams" type="button"
+                                    style="padding:7px 14px; border-radius:12px; border:none; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-size:0.76rem; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(2,132,199,0.28);">
+                                    ▶ המשך מאיפה שהפסקתי
+                                </button>
+                                <a href="${EXAMS_CONFIG.examsUrl}"
+                                    style="padding:7px 12px; border-radius:12px; border:1px solid #6ee7b7; background:#ecfdf5; color:#047857; font-size:0.74rem; font-weight:900; text-decoration:none;">
+                                    📂 פתח מאגר מבחנים
+                                </a>
+                            </div>
+                            <button id="cp-exam-reset-btn" type="button"
+                                style="padding:6px 11px; border-radius:10px; border:1px solid #fecaca; background:#fff5f5; color:#b91c1c; font-size:0.72rem; font-weight:800; cursor:pointer;">
+                                איפוס סימוני מבחנים
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Settings Strip: Auto-Mark as Learned on Next -->
                 <div class="cp-settings-strip">
                     <div style="display:flex; flex-direction:column; gap:1px;">
@@ -2476,6 +2825,44 @@
             });
         });
 
+        backdrop.querySelectorAll('.cp-mode-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                switchModalMode(btn.getAttribute('data-mode') || 'units', true);
+            });
+        });
+
+        const examResumeBtn = document.getElementById('cp-modal-resume-btn-exams');
+        if (examResumeBtn) examResumeBtn.addEventListener('click', handleResumeClick);
+
+        backdrop.querySelectorAll('.cp-exam-filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                modalExamFilter = btn.getAttribute('data-exam-filter') || 'all';
+                renderExamsModalContent(false);
+            });
+        });
+
+        const examSearchEl = document.getElementById('cp-exam-search-input');
+        if (examSearchEl) {
+            examSearchEl.addEventListener('input', function () {
+                modalExamSearch = examSearchEl.value || '';
+                renderExamsListOnly();
+            });
+        }
+
+        const examResetBtn = document.getElementById('cp-exam-reset-btn');
+        if (examResetBtn) {
+            examResetBtn.addEventListener('click', function () {
+                if (window.confirm('לאפס את כל סימוני ההתקדמות במבחנים בלבד? (סימוני יחידות הלימוד לא יושפעו)')) {
+                    const keysToClear = modalSelectedPool === 'all'
+                        ? EXAMS_STATUS_KEYS
+                        : EXAMS_CONFIG.pools.filter(p => p.id === modalSelectedPool).map(p => p.statusKey);
+                    keysToClear.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                    renderExamsModalContent(true);
+                    updateModeToggleCounts();
+                }
+            });
+        }
+
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && backdrop.classList.contains('open')) {
                 closeProgressModal();
@@ -2483,21 +2870,348 @@
         });
     }
 
+    function updateModeToggleCounts() {
+        const uStats = computeStats(loadState());
+        const eStats = computeExamStats();
+        const uBadge = document.getElementById('cp-mode-count-units');
+        const eBadge = document.getElementById('cp-mode-count-exams');
+        if (uBadge) uBadge.textContent = uStats.overallPercent + '%';
+        if (eBadge) eBadge.textContent = eStats.allOverallPercent + '%';
+    }
+
+    function switchModalMode(mode, animate) {
+        modalMode = mode === 'exams' ? 'exams' : 'units';
+        const backdrop = document.getElementById('cp-progress-modal-backdrop');
+        if (!backdrop) return;
+        backdrop.querySelectorAll('.cp-mode-btn').forEach(btn => {
+            const isAct = btn.getAttribute('data-mode') === modalMode;
+            btn.classList.toggle('active', isAct);
+            btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        const unitsView = document.getElementById('cp-modal-units-view');
+        const examsView = document.getElementById('cp-modal-exams-view');
+        const subtitle = document.getElementById('cp-modal-subtitle');
+        const settingsStrip = backdrop.querySelector('.cp-settings-strip');
+        if (modalMode === 'exams') {
+            if (unitsView) unitsView.classList.add('cp-hidden-view');
+            if (examsView) examsView.classList.remove('cp-hidden-view');
+            if (settingsStrip) settingsStrip.classList.add('cp-hidden-view');
+            if (subtitle) subtitle.textContent = 'מעקב נפרד אחר ' + EXAMS_CONFIG.exams.length + ' המבחנים — סמנו או לחצו לפתיחת בחינה';
+            renderExamsModalContent(!!animate);
+        } else {
+            if (examsView) examsView.classList.add('cp-hidden-view');
+            if (unitsView) unitsView.classList.remove('cp-hidden-view');
+            if (settingsStrip) settingsStrip.classList.remove('cp-hidden-view');
+            if (subtitle) subtitle.textContent = 'העבירו עכבר או לחצו על כל פרק במעגל כדי לראות מה נלמד, מה לחזרה, ומה ממתין לכם';
+            renderProgressModalContent(!!animate);
+        }
+        updateModeToggleCounts();
+        updateControlHub();
+    }
+
+    function renderExamCenterHub(eStats, focusedYear) {
+        const waveFill = document.getElementById('cp-exam-center-wave-fill');
+        const centerContent = document.getElementById('cp-exam-center-content');
+        if (!waveFill || !centerContent) return;
+
+        if (focusedYear) {
+            const yStat = eStats.yearStats.find(s => s.year === focusedYear);
+            if (yStat) {
+                const visualPct = yStat.percent === 0 ? 0 : Math.max(12, yStat.percent);
+                waveFill.style.setProperty('--cp-center-pct', visualPct + '%');
+                centerContent.innerHTML = `
+                    <span style="font-size:0.72rem; font-weight:900; color:#0f766e; background:rgba(204,251,241,0.92); padding:2px 9px; border-radius:9999px;">
+                        ${yStat.label}
+                    </span>
+                    <span style="font-size:2rem; font-weight:900; color:#065f46; line-height:1.05; margin-top:2px; text-shadow:0 1px 6px rgba(255,255,255,0.9);">
+                        ${yStat.percent}%
+                    </span>
+                    <span style="font-size:0.7rem; font-weight:800; color:#334155; line-height:1.2; max-width:144px; text-shadow:0 1px 4px rgba(255,255,255,0.9);">
+                        <span dir="ltr">${yStat.learned} / ${yStat.total}</span> מועדים
+                    </span>
+                    ${yStat.review > 0 ? `<span style="font-size:0.65rem; font-weight:800; color:#b45309;">🔖 ${yStat.review} לחזרה</span>` : ''}
+                `;
+                return;
+            }
+        }
+
+        const overallVisual = eStats.overallPercent === 0 ? 0 : Math.max(12, eStats.overallPercent);
+        waveFill.style.setProperty('--cp-center-pct', overallVisual + '%');
+        centerContent.innerHTML = `
+            <span style="font-size:0.68rem; font-weight:900; color:#0f766e;">התקדמות במבחנים</span>
+            <span style="font-size:2.1rem; font-weight:900; color:#065f46; line-height:1.05; text-shadow:0 1px 6px rgba(255,255,255,0.9);">
+                ${eStats.overallPercent}%
+            </span>
+            <span style="font-size:0.72rem; font-weight:800; color:#334155; text-shadow:0 1px 4px rgba(255,255,255,0.9);">
+                <span dir="ltr">${eStats.totalLearned} / ${eStats.totalExams}</span> נלמדו
+            </span>
+        `;
+    }
+
+    function updateExamRingClasses(activeYear) {
+        const svg = document.getElementById('cp-exam-ring-svg');
+        if (!svg) return;
+        svg.querySelectorAll('.cp-seg-group').forEach(g => {
+            g.classList.toggle('active', g.getAttribute('data-year') === activeYear);
+        });
+    }
+
+    function renderExamsListOnly() {
+        const eStats = computeExamStats();
+        const activeYear = modalHoveredYear || modalSelectedYear;
+        const listEl = document.getElementById('cp-exams-list');
+        const titleEl = document.getElementById('cp-exam-inspector-title');
+        if (!listEl || !titleEl) return;
+
+        let pool = [];
+        if (activeYear) {
+            const ys = eStats.yearStats.find(s => s.year === activeYear);
+            pool = ys ? ys.exams : [];
+            titleEl.textContent = (ys ? ys.label : activeYear) + ' (' + pool.length + ' מועדים)';
+        } else {
+            eStats.yearStats.forEach(s => { pool = pool.concat(s.exams); });
+            titleEl.textContent = (modalSelectedPool === 'all' ? 'כל המבחנים' : ((EXAMS_CONFIG.pools.find(p => p.id === modalSelectedPool) || {}).label || 'מבחנים')) + ' (' + eStats.totalExams + ' מועדים)';
+        }
+
+        const q = (modalExamSearch || '').trim().toLowerCase();
+        const filtered = pool.filter(ex => {
+            if (modalExamFilter !== 'all' && ex.status !== modalExamFilter) return false;
+            if (q) {
+                const hay = (ex.title + ' ' + ex.short + ' ' + ex.id + ' ' + ex.year).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = '<div style="padding:18px; text-align:center; font-size:0.78rem; color:#64748b; font-weight:700; background:rgba(248,250,252,0.85); border-radius:12px; border:1px dashed #cbd5e1;">לא נמצאו מבחנים תואמים לסינון</div>';
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(ex => {
+            const rowCls = ex.status === 'learned' ? 'st-learned' : (ex.status === 'review' ? 'st-review' : '');
+            const badge = ex.status === 'learned'
+                ? '<span style="font-size:0.65rem; font-weight:900; color:#047857; background:#d1fae5; padding:1px 7px; border-radius:9999px;">✓ נלמד</span>'
+                : (ex.status === 'review'
+                    ? '<span style="font-size:0.65rem; font-weight:900; color:#b45309; background:#fef3c7; padding:1px 7px; border-radius:9999px;">🔖 לחזרה</span>'
+                    : '<span style="font-size:0.65rem; font-weight:800; color:#64748b; background:#f1f5f9; padding:1px 7px; border-radius:9999px;">לא נלמד</span>');
+            const poolTag = EXAMS_CONFIG.pools.length > 1
+                ? `<span style="font-size:0.62rem; font-weight:800; color:#0f766e; background:#ccfbf1; padding:1px 6px; border-radius:9999px;">${ex.poolId}</span>`
+                : '';
+            const exHref = getExamHref(ex);
+            return `
+                <div class="cp-subtab-row ${rowCls}" data-exam-row="${ex.id}">
+                    <a href="${exHref}" style="flex:1; min-width:0; text-decoration:none; color:#0f172a; display:flex; flex-direction:column; gap:2px;">
+                        <span style="font-size:0.78rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ex.title}</span>
+                        <span style="display:flex; align-items:center; gap:6px; font-size:0.66rem; color:#475569; font-weight:700;">
+                            ${poolTag}
+                            <span>${ex.qCount} שאלות</span>
+                            ${badge}
+                        </span>
+                    </a>
+                    <div style="display:flex; align-items:center; gap:3px; flex-shrink:0;">
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="learned" title="סמן כנלמד"
+                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'learned' ? '#059669' : '#cbd5e1'}; background:${ex.status === 'learned' ? '#10b981' : '#fff'}; color:${ex.status === 'learned' ? '#fff' : '#059669'}; font-size:0.7rem; font-weight:900; cursor:pointer;">✓</button>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="review" title="סמן לחזרה"
+                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'review' ? '#d97706' : '#cbd5e1'}; background:${ex.status === 'review' ? '#f59e0b' : '#fff'}; color:${ex.status === 'review' ? '#fff' : '#b45309'}; font-size:0.66rem; font-weight:900; cursor:pointer;">★</button>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="not_learned" title="סמן כלא נלמד"
+                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'unlearned' ? '#64748b' : '#cbd5e1'}; background:${ex.status === 'unlearned' ? '#e2e8f0' : '#fff'}; color:#475569; font-size:0.66rem; font-weight:900; cursor:pointer;">○</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        listEl.querySelectorAll('.cp-exam-st-btn').forEach(btn => {
+            btn.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                saveExamStatusForKey(btn.getAttribute('data-exam-key'), btn.getAttribute('data-exam-id'), btn.getAttribute('data-status'));
+                renderExamsModalContent(false);
+                updateModeToggleCounts();
+            });
+        });
+    }
+
+    function renderExamsModalContent(animateFromZero) {
+        const eStats = computeExamStats();
+        const svg = document.getElementById('cp-exam-ring-svg');
+        if (!svg) return;
+
+        const legL = document.getElementById('cp-exam-legend-learned');
+        const legR = document.getElementById('cp-exam-legend-review');
+        const legU = document.getElementById('cp-exam-legend-unlearned');
+        if (legL) legL.textContent = 'נלמד: ' + eStats.totalLearned;
+        if (legR) legR.textContent = 'לחזרה: ' + eStats.totalReview;
+        if (legU) legU.textContent = 'לא נלמד: ' + eStats.totalUnlearned;
+
+        // Multi-pool pills (e.g., 20604)
+        const poolPillsEl = document.getElementById('cp-exam-pool-pills');
+        if (poolPillsEl && EXAMS_CONFIG.pools.length > 1) {
+            poolPillsEl.innerHTML =
+                `<button type="button" class="cp-pool-pill ${modalSelectedPool === 'all' ? 'active' : ''}" data-pool="all">הכל <span dir="ltr">(${EXAMS_CONFIG.exams.length})</span></button>` +
+                EXAMS_CONFIG.pools.map(p => {
+                    const cnt = EXAMS_CONFIG.exams.filter(x => x.poolId === p.id).length;
+                    return `<button type="button" class="cp-pool-pill ${modalSelectedPool === p.id ? 'active' : ''}" data-pool="${p.id}">${p.label} <span dir="ltr">(${cnt})</span></button>`;
+                }).join('');
+            poolPillsEl.querySelectorAll('.cp-pool-pill').forEach(pill => {
+                pill.addEventListener('click', function () {
+                    modalSelectedPool = pill.getAttribute('data-pool') || 'all';
+                    modalSelectedYear = null;
+                    modalHoveredYear = null;
+                    renderExamsModalContent(true);
+                });
+            });
+        }
+
+        document.querySelectorAll('.cp-exam-filter-btn').forEach(btn => {
+            const f = btn.getAttribute('data-exam-filter');
+            const isSel = f === modalExamFilter;
+            btn.style.background = isSel ? '#0f766e' : '#ffffff';
+            btn.style.color = isSel ? '#ffffff' : '#334155';
+            btn.style.borderColor = isSel ? '#0f766e' : '#cbd5e1';
+        });
+
+        const yearPillsEl = document.getElementById('cp-exam-year-pills');
+        if (yearPillsEl) {
+            yearPillsEl.innerHTML =
+                `<button type="button" class="cp-exam-year-pill ${!modalSelectedYear ? 'active' : ''}" data-year="">הכל <span dir="ltr">(${eStats.totalExams})</span></button>` +
+                eStats.yearStats.map(ys =>
+                    `<button type="button" class="cp-exam-year-pill ${modalSelectedYear === ys.year ? 'active' : ''}" data-year="${ys.year}">${ys.label} <span dir="ltr">(${ys.learned}/${ys.total})</span></button>`
+                ).join('');
+            yearPillsEl.querySelectorAll('.cp-exam-year-pill').forEach(pill => {
+                pill.addEventListener('click', function () {
+                    const y = pill.getAttribute('data-year');
+                    modalSelectedYear = y ? y : null;
+                    renderExamsModalContent(false);
+                });
+            });
+        }
+
+        const cx = 180, cy = 180, r = 132, labelR = 166;
+        const count = eStats.yearStats.length || 1;
+        const spanDeg = 360 / count;
+        const microGap = count === 1 ? 0 : 1.2;
+        const drawSpan = Math.max(1, spanDeg - microGap);
+        const arcLen = (drawSpan / 360) * (2 * Math.PI * r);
+
+        let defsHtml = `
+            <defs>
+                <linearGradient id="cp-exam-teal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2dd4bf"/>
+                    <stop offset="50%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+            </defs>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="24"></circle>
+        `;
+
+        let segsHtml = '';
+        let dividersHtml = '';
+        eStats.yearStats.forEach((yStat, idx) => {
+            const rawStart = idx * spanDeg;
+            const startAngle = rawStart + microGap / 2;
+            const endAngle = startAngle + Math.min(359.5, drawSpan);
+            const midAngle = rawStart + spanDeg / 2;
+
+            const d = describeArc(cx, cy, r, startAngle, endAngle);
+            const hitD = describeArc(cx, cy, r, rawStart + 0.1, rawStart + Math.min(359.5, spanDeg - 0.1));
+            const labelPos = polarToCartesian(cx, cy, labelR, midAngle);
+            if (count > 1) {
+                const innerTick = polarToCartesian(cx, cy, r - 12.5, rawStart);
+                const outerTick = polarToCartesian(cx, cy, r + 12.5, rawStart);
+                dividersHtml += `<line x1="${innerTick.x.toFixed(1)}" y1="${innerTick.y.toFixed(1)}" x2="${outerTick.x.toFixed(1)}" y2="${outerTick.y.toFixed(1)}" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" pointer-events="none"></line>`;
+            }
+
+            const targetOffset = arcLen * (1 - yStat.percent / 100);
+            const reviewRatio = yStat.total ? (yStat.review / yStat.total) : 0;
+            const reviewTargetOffset = arcLen * (1 - reviewRatio);
+            const isActive = (modalHoveredYear || modalSelectedYear) === yStat.year;
+            const shortLbl = yStat.label.length > 10 ? yStat.label.split(' ')[0] : yStat.label;
+
+            segsHtml += `
+                <g class="cp-seg-group ${isActive ? 'active' : ''}" data-year="${yStat.year}">
+                    <path class="cp-seg-hover-halo" d="${d}"></path>
+                    <path class="cp-seg-track-tint" d="${d}"></path>
+                    ${yStat.review > 0 ? `
+                        <path class="cp-seg-review" d="${d}"
+                            stroke-dasharray="${arcLen.toFixed(2)}"
+                            stroke-dashoffset="${animateFromZero ? arcLen.toFixed(2) : reviewTargetOffset.toFixed(2)}"
+                            data-target-offset="${reviewTargetOffset.toFixed(2)}"></path>
+                    ` : ''}
+                    <path class="cp-seg-fill" d="${d}"
+                        stroke="url(#cp-exam-teal-grad)"
+                        stroke-dasharray="${arcLen.toFixed(2)}"
+                        stroke-dashoffset="${animateFromZero ? arcLen.toFixed(2) : targetOffset.toFixed(2)}"
+                        data-target-offset="${targetOffset.toFixed(2)}"
+                        data-arc-len="${arcLen.toFixed(2)}"
+                        style="${yStat.percent === 0 ? 'opacity:0;' : ''}"></path>
+                    <path class="cp-seg-hit" d="${hitD}"></path>
+                    <text class="cp-seg-label" style="font-size:${count > 16 ? '8.5' : '10'}px;" x="${labelPos.x.toFixed(1)}" y="${labelPos.y.toFixed(1)}">
+                        ${shortLbl}
+                    </text>
+                </g>
+            `;
+        });
+
+        svg.innerHTML = defsHtml + segsHtml + dividersHtml;
+
+        if (animateFromZero) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    svg.querySelectorAll('.cp-seg-fill, .cp-seg-review').forEach((pathEl, i) => {
+                        const target = pathEl.getAttribute('data-target-offset');
+                        setTimeout(() => { pathEl.style.strokeDashoffset = target; }, i * 30);
+                    });
+                });
+            });
+        }
+
+        svg.querySelectorAll('.cp-seg-group').forEach(group => {
+            const yr = group.getAttribute('data-year');
+            group.addEventListener('mouseenter', function () {
+                if (modalHoveredYear === yr) return;
+                modalHoveredYear = yr;
+                renderExamCenterHub(eStats, yr);
+                renderExamsListOnly();
+                updateExamRingClasses(yr);
+            });
+            group.addEventListener('click', function () {
+                modalSelectedYear = (modalSelectedYear === yr) ? null : yr;
+                renderExamsModalContent(false);
+            });
+        });
+
+        const stage = document.getElementById('cp-exam-ring-stage');
+        if (stage) {
+            stage.onmouseleave = function () {
+                modalHoveredYear = null;
+                renderExamCenterHub(eStats, modalSelectedYear);
+                renderExamsListOnly();
+                updateExamRingClasses(modalSelectedYear);
+            };
+        }
+
+        renderExamCenterHub(eStats, modalHoveredYear || modalSelectedYear);
+        renderExamsListOnly();
+    }
+
     function openProgressModal() {
         ensureProgressModal();
         const state = loadState();
-        if (!modalSelectedUnitId && state.lastVisited) {
+        if (!modalSelectedUnitId && state.lastVisited && state.lastVisited.type !== 'exam' && state.lastVisited.unitId) {
             modalSelectedUnitId = state.lastVisited.unitId;
         }
         const backdrop = document.getElementById('cp-progress-modal-backdrop');
         backdrop.classList.add('open');
-        renderProgressModalContent(true);
+        updateModeToggleCounts();
+        switchModalMode(modalMode, true);
     }
 
     function closeProgressModal() {
         const backdrop = document.getElementById('cp-progress-modal-backdrop');
         if (backdrop) backdrop.classList.remove('open');
         modalHoveredUnitId = null;
+        modalHoveredYear = null;
     }
 
     function renderCenterHub(stats, focusedUnitId) {
@@ -3416,10 +4130,18 @@
                 refreshChapterUI(currentUnit);
             } else if (isIndexPage()) {
                 updateControlHub();
+                updateModeToggleCounts();
                 const backdrop = document.getElementById('cp-progress-modal-backdrop');
                 if (backdrop && backdrop.classList.contains('open')) {
-                    renderProgressModalContent(false);
+                    if (modalMode === 'exams') renderExamsModalContent(false);
+                    else renderProgressModalContent(false);
                 }
+            }
+        } else if (EXAMS_STATUS_KEYS.includes(e.key) && isIndexPage()) {
+            updateModeToggleCounts();
+            const backdrop = document.getElementById('cp-progress-modal-backdrop');
+            if (backdrop && backdrop.classList.contains('open') && modalMode === 'exams') {
+                renderExamsModalContent(false);
             }
         }
     });
@@ -3429,6 +4151,8 @@
         getState: loadState,
         getStats: () => computeStats(loadState()),
         setTabStatus,
-        openProgressModal
+        openProgressModal,
+        openExamsProgressModal: function () { modalMode = 'exams'; openProgressModal(); },
+        getExamStats: computeExamStats
     };
 })();
