@@ -606,6 +606,98 @@
     }
 </style>
 <script src="theme-manager.js"></script>
+
+<style id="cp-exam-mood-css">
+  @keyframes cpPortalMoodPop {
+    0%   { transform: scale(1); }
+    38%  { transform: scale(1.035); }
+    100% { transform: scale(1); }
+  }
+  @keyframes cpPortalGlowRing {
+    0%   { box-shadow: 0 0 0 0 var(--cp-glow, rgba(16, 185, 129, 0.45)); }
+    100% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+  }
+  /* Rounded, atmospheric exam cards */
+  .exam-square-card,
+  [id^="exam-card-"],
+  .exam-card-not-learned,
+  .exam-card-review,
+  .exam-card-learned {
+    border-radius: 1.35rem !important;
+    transition: background 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease,
+                transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .exam-card-not-learned {
+    background: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(255,241,242,0.88) 100%) !important;
+    border-color: rgba(244, 63, 94, 0.32) !important;
+    box-shadow: 0 8px 22px -10px rgba(225, 29, 72, 0.16), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+  }
+  .exam-card-review {
+    background: linear-gradient(145deg, rgba(255,253,242,0.98) 0%, rgba(254,243,199,0.92) 100%) !important;
+    border-color: rgba(245, 158, 11, 0.62) !important;
+    box-shadow: 0 10px 26px -10px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255,255,255,0.92) !important;
+  }
+  .exam-card-learned {
+    background: linear-gradient(145deg, rgba(240,253,249,0.98) 0%, rgba(209,250,229,0.92) 100%) !important;
+    border-color: rgba(16, 185, 129, 0.62) !important;
+    box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255,255,255,0.92) !important;
+  }
+  .exam-card-not-learned:hover,
+  .exam-card-review:hover,
+  .exam-card-learned:hover {
+    transform: translateY(-3px) !important;
+  }
+  /* Rounded, tactile, dynamic status toggle buttons inside exam cards & readers */
+  button[onclick*="cycleExamStudyStatus"],
+  button[onclick*="toggleExamStudyStatus"],
+  button[onclick*="cycleExamStatus"],
+  button[id*="study-status-btn"],
+  button[id*="exam-status-btn"] {
+    border-radius: 9999px !important;
+    transition: transform 0.24s cubic-bezier(0.34, 1.45, 0.64, 1),
+                background 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.28s ease !important;
+  }
+  button[onclick*="cycleExamStudyStatus"]:hover,
+  button[onclick*="toggleExamStudyStatus"]:hover,
+  button[onclick*="cycleExamStatus"]:hover,
+  button[id*="study-status-btn"]:hover,
+  button[id*="exam-status-btn"]:hover {
+    transform: scale(1.06) !important;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.2) !important;
+  }
+  button[onclick*="cycleExamStudyStatus"]:active,
+  button[onclick*="toggleExamStudyStatus"]:active,
+  button[onclick*="cycleExamStatus"]:active {
+    transform: scale(0.94) !important;
+  }
+  .cp-card-mood-flash {
+    animation: cpPortalMoodPop 0.36s cubic-bezier(0.22, 1, 0.36, 1), cpPortalGlowRing 0.55s ease-out !important;
+  }
+</style>
+<script id="cp-exam-mood-js">
+  document.addEventListener('click', function(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button[onclick*="cycleExamStudyStatus"], button[onclick*="toggleExamStudyStatus"], button[onclick*="cycleExamStatus"], button[id*="study-status-btn"], button[id*="exam-status-btn"]') : null;
+    if (!btn) return;
+    setTimeout(function() {
+      var card = btn.closest('.exam-square-card, [id^="exam-card-"], .exam-card-not-learned, .exam-card-review, .exam-card-learned');
+      var target = card || btn;
+      var glow = target.classList && target.classList.contains('exam-card-learned')
+        ? 'rgba(16, 185, 129, 0.45)'
+        : (target.classList && target.classList.contains('exam-card-review')
+          ? 'rgba(245, 158, 11, 0.45)'
+          : 'rgba(244, 63, 94, 0.38)');
+      target.style.setProperty('--cp-glow', glow);
+      target.classList.remove('cp-card-mood-flash');
+      void target.offsetWidth;
+      target.classList.add('cp-card-mood-flash');
+    }, 30);
+  }, true);
+</script>
+
 </head>
 <body class="min-h-screen flex flex-col">
 

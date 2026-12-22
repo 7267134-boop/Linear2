@@ -2319,6 +2319,156 @@
                 color: #ffffff;
                 box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
             }
+
+            /* ============================================================
+               DYNAMIC ROUNDED 3-STATE EXAM STATUS PILL & ATMOSPHERIC MOOD
+               ============================================================ */
+            @keyframes cpMoodPop {
+                0%   { transform: scale(1); }
+                40%  { transform: scale(1.03); }
+                100% { transform: scale(1); }
+            }
+            @keyframes cpThumbGlow {
+                0%   { box-shadow: 0 0 0 0 var(--cp-pulse-c, rgba(16, 185, 129, 0.55)); }
+                100% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+            }
+            .cp-subtab-row[data-exam-row] {
+                position: relative;
+                border-radius: 16px;
+                padding: 9px 12px;
+                border-width: 1.5px;
+                transition: background 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.3s ease,
+                            box-shadow 0.35s ease,
+                            transform 0.22s ease;
+                flex-shrink: 0;
+                min-height: 54px;
+            }
+            .cp-subtab-row[data-exam-row]::before {
+                content: '';
+                position: absolute;
+                top: 6px;
+                bottom: 6px;
+                right: 0;
+                width: 4px;
+                border-radius: 9999px;
+                background: #e11d48;
+                opacity: 0.32;
+                transition: background 0.32s ease, opacity 0.32s ease, box-shadow 0.32s ease;
+            }
+            .cp-subtab-row[data-exam-row].st-unlearned {
+                background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+                border-color: rgba(244, 63, 94, 0.28);
+            }
+            .cp-subtab-row[data-exam-row].st-review {
+                background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 100%);
+                border-color: rgba(245, 158, 11, 0.58);
+                box-shadow: 0 6px 18px -8px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255,255,255,0.85);
+            }
+            .cp-subtab-row[data-exam-row].st-review::before {
+                background: linear-gradient(180deg, #fbbf24, #d97706);
+                opacity: 0.95;
+                box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+            }
+            .cp-subtab-row[data-exam-row].st-learned {
+                background: linear-gradient(135deg, #f0fdf9 0%, #d1fae5 100%);
+                border-color: rgba(16, 185, 129, 0.58);
+                box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.44), inset 0 1px 0 rgba(255,255,255,0.85);
+            }
+            .cp-subtab-row[data-exam-row].st-learned::before {
+                background: linear-gradient(180deg, #34d399, #059669);
+                opacity: 0.95;
+                box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+            }
+            .cp-subtab-row[data-exam-row].cp-mood-anim {
+                animation: cpMoodPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .cp-exam-seg {
+                position: relative;
+                display: inline-grid;
+                grid-template-columns: repeat(3, 1fr);
+                align-items: center;
+                padding: 3px;
+                border-radius: 9999px;
+                background: rgba(255, 255, 255, 0.85);
+                border: 1.5px solid rgba(148, 163, 184, 0.35);
+                box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08);
+                gap: 2px;
+                flex-shrink: 0;
+                direction: ltr;
+            }
+            .cp-exam-seg-thumb {
+                position: absolute;
+                top: 3px;
+                bottom: 3px;
+                left: 3px;
+                width: calc((100% - 6px - 4px) / 3);
+                border-radius: 9999px;
+                transition: transform 0.34s cubic-bezier(0.34, 1.38, 0.64, 1),
+                            background 0.28s ease,
+                            box-shadow 0.28s ease;
+                z-index: 0;
+            }
+            .cp-exam-seg[data-cur="unlearned"] .cp-exam-seg-thumb {
+                transform: translateX(0);
+                background: linear-gradient(135deg, #fb7185, #e11d48);
+                box-shadow: 0 3px 10px rgba(225, 29, 72, 0.34);
+                --cp-pulse-c: rgba(244, 63, 94, 0.48);
+            }
+            .cp-exam-seg[data-cur="review"] .cp-exam-seg-thumb {
+                transform: translateX(calc(100% + 2px));
+                background: linear-gradient(135deg, #fbbf24, #d97706);
+                box-shadow: 0 3px 12px rgba(217, 119, 6, 0.42);
+                --cp-pulse-c: rgba(245, 158, 11, 0.52);
+            }
+            .cp-exam-seg[data-cur="learned"] .cp-exam-seg-thumb {
+                transform: translateX(calc(200% + 4px));
+                background: linear-gradient(135deg, #34d399, #059669);
+                box-shadow: 0 3px 12px rgba(5, 150, 105, 0.42);
+                --cp-pulse-c: rgba(16, 185, 129, 0.52);
+            }
+            .cp-exam-seg.just-changed .cp-exam-seg-thumb {
+                animation: cpThumbGlow 0.55s ease-out;
+            }
+            .cp-exam-seg .cp-exam-st-btn {
+                position: relative;
+                z-index: 1;
+                width: 28px !important;
+                height: 26px !important;
+                border-radius: 9999px !important;
+                border: none !important;
+                background: transparent !important;
+                color: #64748b !important;
+                font-size: 0.74rem !important;
+                font-weight: 900 !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: color 0.22s ease, transform 0.18s ease;
+                padding: 0 !important;
+            }
+            .cp-exam-seg .cp-exam-st-btn:hover {
+                color: #0f172a !important;
+                transform: scale(1.1);
+            }
+            .cp-exam-seg[data-cur="unlearned"] .cp-exam-st-btn[data-status="not_learned"],
+            .cp-exam-seg[data-cur="review"] .cp-exam-st-btn[data-status="review"],
+            .cp-exam-seg[data-cur="learned"] .cp-exam-st-btn[data-status="learned"] {
+                color: #ffffff !important;
+                text-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+            }
+            .cp-exam-mood-badge {
+                font-size: 0.65rem;
+                font-weight: 900;
+                padding: 2px 8px;
+                border-radius: 9999px;
+                transition: all 0.25s ease;
+            }
+            .cp-exam-mood-badge.st-unlearned { color: #be123c; background: rgba(255, 228, 230, 0.9); border: 1px solid rgba(244, 63, 94, 0.28); }
+            .cp-exam-mood-badge.st-review    { color: #92400e; background: rgba(254, 243, 199, 0.95); border: 1px solid rgba(245, 158, 11, 0.45); }
+            .cp-exam-mood-badge.st-learned   { color: #065f46; background: rgba(209, 250, 229, 0.95); border: 1px solid rgba(16, 185, 129, 0.45); }
+
             .cp-hidden-view {
                 display: none !important;
             }
@@ -2989,12 +3139,12 @@
         }
 
         listEl.innerHTML = filtered.map(ex => {
-            const rowCls = ex.status === 'learned' ? 'st-learned' : (ex.status === 'review' ? 'st-review' : '');
+            const rowCls = ex.status === 'learned' ? 'st-learned' : (ex.status === 'review' ? 'st-review' : 'st-unlearned');
             const badge = ex.status === 'learned'
-                ? '<span style="font-size:0.65rem; font-weight:900; color:#047857; background:#d1fae5; padding:1px 7px; border-radius:9999px;">✓ נלמד</span>'
+                ? '<span class="cp-exam-mood-badge st-learned">✓ נלמד</span>'
                 : (ex.status === 'review'
-                    ? '<span style="font-size:0.65rem; font-weight:900; color:#b45309; background:#fef3c7; padding:1px 7px; border-radius:9999px;">🔖 לחזרה</span>'
-                    : '<span style="font-size:0.65rem; font-weight:800; color:#64748b; background:#f1f5f9; padding:1px 7px; border-radius:9999px;">לא נלמד</span>');
+                    ? '<span class="cp-exam-mood-badge st-review">★ לחזרה</span>'
+                    : '<span class="cp-exam-mood-badge st-unlearned">○ לא נלמד</span>');
             const poolTag = EXAMS_CONFIG.pools.length > 1
                 ? `<span style="font-size:0.62rem; font-weight:800; color:#0f766e; background:#ccfbf1; padding:1px 6px; border-radius:9999px;">${ex.poolId}</span>`
                 : '';
@@ -3009,13 +3159,11 @@
                             ${badge}
                         </span>
                     </a>
-                    <div style="display:flex; align-items:center; gap:3px; flex-shrink:0;">
-                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="learned" title="סמן כנלמד"
-                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'learned' ? '#059669' : '#cbd5e1'}; background:${ex.status === 'learned' ? '#10b981' : '#fff'}; color:${ex.status === 'learned' ? '#fff' : '#059669'}; font-size:0.7rem; font-weight:900; cursor:pointer;">✓</button>
-                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="review" title="סמן לחזרה"
-                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'review' ? '#d97706' : '#cbd5e1'}; background:${ex.status === 'review' ? '#f59e0b' : '#fff'}; color:${ex.status === 'review' ? '#fff' : '#b45309'}; font-size:0.66rem; font-weight:900; cursor:pointer;">★</button>
-                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="not_learned" title="סמן כלא נלמד"
-                            style="width:24px; height:24px; border-radius:9999px; border:1px solid ${ex.status === 'unlearned' ? '#64748b' : '#cbd5e1'}; background:${ex.status === 'unlearned' ? '#e2e8f0' : '#fff'}; color:#475569; font-size:0.66rem; font-weight:900; cursor:pointer;">○</button>
+                    <div class="cp-exam-seg" data-cur="${ex.status}">
+                        <span class="cp-exam-seg-thumb" aria-hidden="true"></span>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="not_learned" title="לא נלמד">○</button>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="review" title="לחזרה בהמשך">★</button>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="learned" title="נלמד">✓</button>
                     </div>
                 </div>
             `;
@@ -3025,9 +3173,32 @@
             btn.addEventListener('click', function (ev) {
                 ev.preventDefault();
                 ev.stopPropagation();
-                saveExamStatusForKey(btn.getAttribute('data-exam-key'), btn.getAttribute('data-exam-id'), btn.getAttribute('data-status'));
-                renderExamsModalContent(false);
-                updateModeToggleCounts();
+                const exId = btn.getAttribute('data-exam-id');
+                const nextRaw = btn.getAttribute('data-status');
+                const nextNorm = nextRaw === 'learned' ? 'learned' : (nextRaw === 'review' ? 'review' : 'unlearned');
+                saveExamStatusForKey(btn.getAttribute('data-exam-key'), exId, nextRaw);
+                // Animate sliding pill + row atmospheric mood shift immediately before updating stats!
+                const seg = btn.closest('.cp-exam-seg');
+                const row = btn.closest('.cp-subtab-row');
+                if (seg) {
+                    seg.setAttribute('data-cur', nextNorm);
+                    seg.classList.remove('just-changed');
+                    void seg.offsetWidth;
+                    seg.classList.add('just-changed');
+                }
+                if (row) {
+                    row.classList.remove('st-unlearned', 'st-review', 'st-learned', 'cp-mood-anim');
+                    row.classList.add('st-' + nextNorm, 'cp-mood-anim');
+                    const badgeEl = row.querySelector('.cp-exam-mood-badge');
+                    if (badgeEl) {
+                        badgeEl.className = 'cp-exam-mood-badge st-' + nextNorm;
+                        badgeEl.textContent = nextNorm === 'learned' ? '✓ נלמד' : (nextNorm === 'review' ? '★ לחזרה' : '○ לא נלמד');
+                    }
+                }
+                setTimeout(() => {
+                    renderExamsModalContent(false);
+                    updateModeToggleCounts();
+                }, 310);
             });
         });
     }
