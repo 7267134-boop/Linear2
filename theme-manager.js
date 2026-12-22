@@ -2653,6 +2653,24 @@
                 65%  { opacity: 1; transform: translate(-50%, -50%) scale(1.0) translate(var(--cp-dx), var(--cp-dy)); }
                 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.75) translate(var(--cp-dx), calc(var(--cp-dy) + 18px)); }
             }
+
+            .cp-fx-dance {
+                position: fixed;
+                font-size: var(--cp-size, 32px);
+                line-height: 1;
+                user-select: none;
+                will-change: transform, opacity;
+                filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+                animation: cpEdgeDance var(--cp-dur, 1450ms) cubic-bezier(0.22, 1, 0.36, 1) var(--cp-delay, 0ms) both;
+            }
+            @keyframes cpEdgeDance {
+                0%   { opacity: 0; transform: translate(-50%, -50%) translate(var(--cp-ix, 0px), var(--cp-iy, 0px)) scale(0.25) rotate(-18deg); }
+                16%  { opacity: 1; transform: translate(-50%, -50%) translate(0px, -6px) scale(1.2) rotate(14deg); }
+                34%  { opacity: 1; transform: translate(-50%, -50%) translate(var(--cp-wx, 10px), -14px) scale(1.06) rotate(-14deg); }
+                52%  { opacity: 1; transform: translate(-50%, -50%) translate(calc(var(--cp-wx, 10px) * -0.8), 6px) scale(1.14) rotate(12deg); }
+                72%  { opacity: 0.95; transform: translate(-50%, -50%) translate(calc(var(--cp-wx, 10px) * 0.6), -10px) scale(1.0) rotate(-10deg); }
+                100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--cp-ex, 0px), var(--cp-ey, 24px)) scale(0.45) rotate(22deg); }
+            }
             @media (prefers-reduced-motion: reduce) {
                 .cp-fx-layer { display: none !important; }
             }
@@ -3748,102 +3766,98 @@
     function triggerStatusFX(_anchorEl, status) {
         try {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            // Remove any previous peek burst so rapid clicks stay super crisp
             document.querySelectorAll('.cp-fx-layer').forEach(el => el.remove());
             const layer = document.createElement('div');
             layer.className = 'cp-fx-layer';
             document.body.appendChild(layer);
 
-            // Launch from the LEFT edge (never covering the toggle or list!)
-            const baseX = Math.max(46, Math.min(72, window.innerWidth * 0.055));
-            const baseY = Math.round(window.innerHeight * 0.62);
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            const isNarrow = W < 640;
 
+            const palettes = {
+                learned: ['🥳', '🎉', '🎊', '🏆', '🌟', '💯', '🚀', '🎯', '👏', '✨', '🔥', '👑', '😎', '🎈', '🎶', '✅'],
+                review:  ['⭐', '✨', '💡', '🤓', '🧐', '📌', '🔔', '📝', '🎯', '💎', '👀', '⚡', '🔖', '🌟', '🧠', '🔍'],
+                unlearned: ['🥲', '😢', '💧', '😅', '🙈', '🫣', '😬', '🤷', '💦', '🫠', '😓', '😭', '🩹', '🫣', '💧', '🥲']
+            };
+            const emojis = palettes[status] || palettes.unlearned;
+
+            // Place dancing emojis cleanly along ALL 4 OUTER EDGES (never blocking the center!)
+            const edgePoints = [];
+            const sideCount = isNarrow ? 3 : 6;
+            const horizCount = isNarrow ? 4 : 7;
+
+            // Left edge
+            for (let i = 0; i < sideCount; i++) {
+                const y = H * (0.14 + (0.74 * i) / Math.max(1, sideCount - 1)) + (Math.random() - 0.5) * 34;
+                const x = (isNarrow ? 22 : 34) + Math.random() * (isNarrow ? 20 : 54);
+                edgePoints.push({ x, y, ix: -55, iy: 0, ex: -35, ey: 18 });
+            }
+            // Right edge
+            for (let i = 0; i < sideCount; i++) {
+                const y = H * (0.14 + (0.74 * i) / Math.max(1, sideCount - 1)) + (Math.random() - 0.5) * 34;
+                const x = W - ((isNarrow ? 22 : 34) + Math.random() * (isNarrow ? 20 : 54));
+                edgePoints.push({ x, y, ix: 55, iy: 0, ex: 35, ey: 18 });
+            }
+            // Top edge
+            for (let i = 0; i < horizCount; i++) {
+                const x = W * (0.1 + (0.8 * i) / Math.max(1, horizCount - 1)) + (Math.random() - 0.5) * 38;
+                const y = 26 + Math.random() * (isNarrow ? 24 : 44);
+                edgePoints.push({ x, y, ix: 0, iy: -50, ex: 0, ey: -24 });
+            }
+            // Bottom edge
+            for (let i = 0; i < horizCount; i++) {
+                const x = W * (0.1 + (0.8 * i) / Math.max(1, horizCount - 1)) + (Math.random() - 0.5) * 38;
+                const y = H - (28 + Math.random() * (isNarrow ? 24 : 46));
+                edgePoints.push({ x, y, ix: 0, iy: 50, ex: 0, ey: 28 });
+            }
+
+            edgePoints.forEach((pt, idx) => {
+                const el = document.createElement('span');
+                el.className = 'cp-fx-dance';
+                el.textContent = emojis[(idx + Math.floor(Math.random() * 3)) % emojis.length];
+                el.style.left = Math.round(pt.x) + 'px';
+                el.style.top = Math.round(pt.y) + 'px';
+                el.style.setProperty('--cp-ix', pt.ix + 'px');
+                el.style.setProperty('--cp-iy', pt.iy + 'px');
+                el.style.setProperty('--cp-ex', pt.ex + 'px');
+                el.style.setProperty('--cp-ey', pt.ey + 'px');
+                el.style.setProperty('--cp-wx', ((Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 14)).toFixed(0) + 'px');
+                el.style.setProperty('--cp-size', (isNarrow ? (24 + Math.random() * 10) : (30 + Math.random() * 18)).toFixed(0) + 'px');
+                el.style.setProperty('--cp-dur', (1250 + Math.random() * 450).toFixed(0) + 'ms');
+                el.style.setProperty('--cp-delay', Math.round(Math.random() * 180) + 'ms');
+                layer.appendChild(el);
+            });
+
+            // Extra colorful confetti ribbons shooting from ALL 4 corners when Learned!
             if (status === 'learned') {
-                // Confetti cannon bursting from the left edge!
                 const colors = ['#10b981', '#34d399', '#fbbf24', '#38bdf8', '#a78bfa', '#fb7185', '#f97316'];
-                for (let i = 0; i < 24; i++) {
-                    const p = document.createElement('span');
-                    p.className = 'cp-fx-confetti';
-                    const angle = (-Math.PI * 0.46) + Math.random() * (Math.PI * 0.42);
-                    const dist = 70 + Math.random() * 145;
-                    const dx = Math.cos(angle) * dist + 14;
-                    const dy = Math.sin(angle) * dist + 20;
-                    const rot = (Math.random() - 0.5) * 760;
-                    p.style.left = (baseX - 10) + 'px';
-                    p.style.top = (baseY + 26) + 'px';
-                    p.style.background = colors[i % colors.length];
-                    p.style.borderRadius = (i % 3 === 0) ? '9999px' : '2px';
-                    p.style.setProperty('--cp-dx', dx.toFixed(1) + 'px');
-                    p.style.setProperty('--cp-dy', dy.toFixed(1) + 'px');
-                    p.style.setProperty('--cp-rot', rot.toFixed(0) + 'deg');
-                    p.style.setProperty('--cp-dur', (820 + Math.random() * 420).toFixed(0) + 'ms');
-                    layer.appendChild(p);
-                }
-                const mascot = document.createElement('span');
-                mascot.className = 'cp-fx-emoji';
-                mascot.textContent = '🥳';
-                mascot.style.left = baseX + 'px';
-                mascot.style.top = baseY + 'px';
-                mascot.style.setProperty('--cp-dx', '28px');
-                mascot.style.setProperty('--cp-dy', '-36px');
-                mascot.style.setProperty('--cp-size', '52px');
-                mascot.style.setProperty('--cp-dur', '1150ms');
-                layer.appendChild(mascot);
-                const popper = document.createElement('span');
-                popper.className = 'cp-fx-emoji';
-                popper.textContent = '🎉';
-                popper.style.left = (baseX + 34) + 'px';
-                popper.style.top = (baseY - 12) + 'px';
-                popper.style.setProperty('--cp-dx', '56px');
-                popper.style.setProperty('--cp-dy', '-60px');
-                popper.style.setProperty('--cp-size', '30px');
-                popper.style.setProperty('--cp-dur', '1050ms');
-                layer.appendChild(popper);
-            } else if (status === 'review') {
-                // Cute importance smiley + twinkling golden stars peeking from the left edge!
-                const items = [
-                    { ch: '🤓', ox: 0, oy: 0, dx: 26, dy: -26, size: 52, dur: 1180 },
-                    { ch: '⭐', ox: 28, oy: -28, dx: 54, dy: -66, size: 24, dur: 1020 },
-                    { ch: '✨', ox: 36, oy: 6, dx: 70, dy: -26, size: 26, dur: 980 },
-                    { ch: '⭐', ox: -6, oy: -32, dx: 18, dy: -82, size: 20, dur: 1080 },
-                    { ch: '💡', ox: 18, oy: -44, dx: 42, dy: -94, size: 24, dur: 1120 }
+                const corners = [
+                    { x: 16, y: 16, a0: 0.15, a1: 1.35 },
+                    { x: W - 16, y: 16, a0: 1.75, a1: 2.95 },
+                    { x: 16, y: H - 16, a0: -1.35, a1: -0.15 },
+                    { x: W - 16, y: H - 16, a0: -2.95, a1: -1.75 }
                 ];
-                items.forEach(it => {
-                    const e = document.createElement('span');
-                    e.className = 'cp-fx-emoji';
-                    e.textContent = it.ch;
-                    e.style.left = (baseX + it.ox) + 'px';
-                    e.style.top = (baseY + it.oy) + 'px';
-                    e.style.setProperty('--cp-dx', it.dx + 'px');
-                    e.style.setProperty('--cp-dy', it.dy + 'px');
-                    e.style.setProperty('--cp-size', it.size + 'px');
-                    e.style.setProperty('--cp-dur', it.dur + 'ms');
-                    layer.appendChild(e);
-                });
-            } else {
-                // Playful comedic teary smiley + cute little cartoon teardrops peeking from the left edge!
-                const items = [
-                    { ch: '🥲', ox: 0, oy: 0, dx: 22, dy: -16, size: 52, dur: 1200 },
-                    { ch: '💧', ox: 28, oy: -4, dx: 64, dy: 28, size: 22, dur: 980 },
-                    { ch: '💧', ox: 18, oy: -12, dx: 46, dy: 44, size: 18, dur: 1060 },
-                    { ch: '💧', ox: -8, oy: -6, dx: -16, dy: 34, size: 18, dur: 1020 },
-                    { ch: '💧', ox: 34, oy: -20, dx: 76, dy: 4, size: 16, dur: 940 }
-                ];
-                items.forEach(it => {
-                    const e = document.createElement('span');
-                    e.className = 'cp-fx-emoji';
-                    e.textContent = it.ch;
-                    e.style.left = (baseX + it.ox) + 'px';
-                    e.style.top = (baseY + it.oy) + 'px';
-                    e.style.setProperty('--cp-dx', it.dx + 'px');
-                    e.style.setProperty('--cp-dy', it.dy + 'px');
-                    e.style.setProperty('--cp-size', it.size + 'px');
-                    e.style.setProperty('--cp-dur', it.dur + 'ms');
-                    layer.appendChild(e);
+                corners.forEach(c => {
+                    for (let i = 0; i < 8; i++) {
+                        const p = document.createElement('span');
+                        p.className = 'cp-fx-confetti';
+                        const ang = c.a0 + Math.random() * (c.a1 - c.a0);
+                        const dist = 80 + Math.random() * 170;
+                        p.style.left = c.x + 'px';
+                        p.style.top = c.y + 'px';
+                        p.style.background = colors[(i + Math.floor(Math.random() * colors.length)) % colors.length];
+                        p.style.borderRadius = (i % 3 === 0) ? '9999px' : '2px';
+                        p.style.setProperty('--cp-dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+                        p.style.setProperty('--cp-dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+                        p.style.setProperty('--cp-rot', ((Math.random() - 0.5) * 820).toFixed(0) + 'deg');
+                        p.style.setProperty('--cp-dur', (950 + Math.random() * 480).toFixed(0) + 'ms');
+                        layer.appendChild(p);
+                    }
                 });
             }
 
-            setTimeout(() => { layer.remove(); }, 1320);
+            setTimeout(() => { layer.remove(); }, 2000);
         } catch (_e) {}
     }
 
