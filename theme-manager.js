@@ -2716,6 +2716,19 @@
                 80%  { opacity: 1; transform: translate(-50%, -50%) translateY(-6px) scale(1); }
                 100% { opacity: 0; transform: translate(-50%, -50%) translateY(-22px) scale(0.8); }
             }
+
+            .cp-fx-dvd {
+                position: fixed;
+                left: 0;
+                top: 0;
+                font-size: 32px;
+                line-height: 1;
+                user-select: none;
+                pointer-events: none;
+                will-change: transform, opacity;
+                filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.18));
+                transition: opacity 0.65s ease;
+            }
             @media (prefers-reduced-motion: reduce) {
                 .cp-fx-layer { display: none !important; }
             }
@@ -3811,126 +3824,154 @@
     function triggerStatusFX(_anchorEl, status) {
         try {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (window.__cpFxRaf) { cancelAnimationFrame(window.__cpFxRaf); window.__cpFxRaf = 0; }
             document.querySelectorAll('.cp-fx-layer').forEach(el => el.remove());
+
             const layer = document.createElement('div');
             layer.className = 'cp-fx-layer';
             document.body.appendChild(layer);
 
             const W = window.innerWidth;
             const H = window.innerHeight;
-
-            // Compute STRICT Left & Right side lanes OUTSIDE #cp-progress-modal-card (never top/bottom or inside card!)
             const backdrop = document.getElementById('cp-progress-modal-backdrop');
             const card = document.getElementById('cp-progress-modal-card');
-            let leftOuter = 0, leftInner = Math.max(48, Math.round(W * 0.11));
-            let rightInner = Math.min(W - 48, Math.round(W * 0.89)), rightOuter = W;
+            let leftMin = 22, leftMax = Math.max(70, Math.round(W * 0.13));
+            let rightMin = Math.min(W - 70, Math.round(W * 0.87)), rightMax = W - 22;
             if (backdrop && backdrop.classList.contains('open') && card) {
                 const cr = card.getBoundingClientRect();
-                if (cr.left > 44) leftInner = Math.round(cr.left - 18);
-                if (W - cr.right > 44) rightInner = Math.round(cr.right + 18);
+                if (cr.left > 76) leftMax = Math.round(cr.left - 24);
+                if (W - cr.right > 76) rightMin = Math.round(cr.right + 24);
             }
 
             const palettes = {
-                learned:   ['🥳', '🎉', '🎊', '🏆', '🌟', '💯', '🚀', '🎯', '👏', '✨', '🔥', '👑', '😎', '🎈'],
-                review:    ['⭐', '✨', '💡', '🤓', '🧐', '📌', '🔔', '📝', '💎', '👀', '⚡', '🧠', '🔍'],
-                unlearned: ['🥲', '😢', '💧', '😅', '🙈', '🫣', '😬', '🤷', '💦', '🫠', '😓', '😭', '🩹']
+                learned:   ['🥳', '🏆', '🚀', '😎', '🌟', '🎉', '👑', '💯'],
+                review:    ['⭐', '🤓', '💡', '🧐', '📌', '🔔', '✨', '🧠'],
+                unlearned: ['🥲', '💧', '😅', '🙈', '🫠', '🫣', '😬', '🤷']
             };
             const slogans = {
-                learned:   ['אלוף! עוד צעד ל-100! 🏆', 'נלמד ונקלט! 💪', 'יאללה, בכיס! 🚀', 'עבודה מושלמת! ✨'],
-                review:    ['מסומן לחזרה — חשוב! ⭐', 'נחזור לזה ונפצח! 💡', 'פוקוס על זה בהמשך! 🤓'],
-                unlearned: ['אופס... עוד נחזור! 🥲', 'לא נורא, זה הבא בתור! 😅', 'בקטנה, נכבוש את זה! 💧']
+                learned: [
+                    'אלוף! עוד צעד ל-100! 🏆',
+                    'נלמד ונקלט! 💪',
+                    'יאללה, בכיס! 🚀',
+                    'עבודה מושלמת! ✨',
+                    'פשוט מדהים! ממשיכים ככה! 🌟',
+                    'בואנה, אתה טס! ✈️',
+                    'ככה נראית שליטה בחומר! 👑',
+                    'V אחד קטן לסטודנט, קפיצה גדולה לציון! 💯',
+                    'נקלט במערכת! הלאה! 😎',
+                    'איזה כיף לסמן את זה! 🎯',
+                    'חומר זה? כבר לא מאיים עליך! 🔥',
+                    'המרצה היה גאה בך! 👏'
+                ],
+                review: [
+                    'מסומן לחזרה — חשוב! ⭐',
+                    'נחזור לזה ונפצח! 💡',
+                    'פוקוס על זה בהמשך! 🤓',
+                    'סומן במעודפים של המוח! 🧠',
+                    'כדאי להעיף עוד מבט לפני המבחן! 👀',
+                    'שומר מקום של כבוד לחזרה! 📌',
+                    'רגע לפני הבחינה — יושבים על זה! ⏰',
+                    'נקודה חשובה ששווה עוד סיבוב! 🔁',
+                    'פצצה מתקתקת של נקודות — לחזור! 💎',
+                    'לא שוכחים, חוזרים ומדייקים! 🎯'
+                ],
+                unlearned: [
+                    'אופס... עוד נחזור! 🥲',
+                    'לא נורא, זה הבא בתור! 😅',
+                    'בקטנה, נכבוש את זה! 💧',
+                    'שמור לרגע של השראה! 🫣',
+                    'כולנו מתחילים מאיפשהו! 🌱',
+                    'אוקיי, הסטטוס הכי כנה שיש! 🙈',
+                    'רק שלא יראו המרצים... 😬',
+                    'יש לזה את כל הסמסטר! ⏳',
+                    'טיפת סבלנות — גם זה ייעלם בירוק! 💧',
+                    'מותר לפתוח דף חדש! 🤷',
+                    'לא בוכים על חלב שנשפך... רק קצת! 🥲'
+                ]
             };
-            const emojis = palettes[status] || palettes.unlearned;
+
+            const pool = palettes[status] || palettes.unlearned;
+            const pickShuffled = n => {
+                const copy = pool.slice().sort(() => Math.random() - 0.5);
+                return copy.slice(0, n);
+            };
             const sloganList = slogans[status] || slogans.unlearned;
             const chosenSlogan = sloganList[Math.floor(Math.random() * sloganList.length)];
 
-            const leftWidth = Math.max(36, leftInner - leftOuter);
-            const rightWidth = Math.max(36, rightOuter - rightInner);
-            const perSide = leftWidth < 80 ? 3 : 6;
+            // Calm WinXP / DVD screensaver physics: ONLY 2-3 gentle emojis per side!
+            const perSide = (leftMax - leftMin) < 95 ? 2 : 3;
+            const picks = pickShuffled(perSide * 2);
+            const sprites = [];
 
-            // Left lane emojis: start outside left edge, dash & bump into modal left border, bounce & disappear!
-            for (let i = 0; i < perSide; i++) {
-                const y = H * (0.14 + (0.74 * i) / Math.max(1, perSide - 1)) + (Math.random() - 0.5) * 30;
-                const midX = leftOuter + leftWidth * (0.42 + Math.random() * 0.22);
-                const bumpOffset = Math.max(12, Math.min(leftInner - midX, 62));
-                const el = document.createElement('span');
-                el.className = 'cp-fx-side-bump';
-                el.textContent = emojis[(i + Math.floor(Math.random() * 3)) % emojis.length];
-                el.style.left = Math.round(midX) + 'px';
-                el.style.top = Math.round(y) + 'px';
-                el.style.setProperty('--cp-start-x', (-Math.round(midX + 36)) + 'px');
-                el.style.setProperty('--cp-bump-x', Math.round(bumpOffset) + 'px');
-                el.style.setProperty('--cp-size', (leftWidth < 90 ? 26 : (32 + Math.random() * 14)).toFixed(0) + 'px');
-                el.style.setProperty('--cp-dur', (1350 + Math.random() * 420).toFixed(0) + 'ms');
-                el.style.setProperty('--cp-delay', Math.round(Math.random() * 200) + 'ms');
-                layer.appendChild(el);
+            function spawnLane(minX, maxX, startIdx, count, dirHint) {
+                const laneW = Math.max(24, maxX - minX);
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'cp-fx-dvd';
+                    el.textContent = picks[startIdx + i] || pool[i % pool.length];
+                    el.style.opacity = '0';
+                    el.style.fontSize = (laneW < 95 ? 26 : 34) + 'px';
+                    layer.appendChild(el);
+                    const y = H * (0.2 + (0.6 * i) / Math.max(1, count - 1)) + (Math.random() - 0.5) * 40;
+                    const x = minX + laneW * (0.25 + Math.random() * 0.5);
+                    const speed = 1.05 + Math.random() * 0.75; // gentle & calm!
+                    const vx = (dirHint * (0.75 + Math.random() * 0.45)) * speed;
+                    const vy = ((Math.random() > 0.5 ? 1 : -1) * (0.65 + Math.random() * 0.55)) * speed;
+                    sprites.push({ el, x, y, vx, vy, minX, maxX, minY: 36, maxY: H - 36, rot: 0, spin: (Math.random() - 0.5) * 0.35, pop: 1 });
+                }
             }
 
-            // Right lane emojis: start outside right edge, dash & bump into modal right border, bounce & disappear!
-            for (let i = 0; i < perSide; i++) {
-                const y = H * (0.14 + (0.74 * i) / Math.max(1, perSide - 1)) + (Math.random() - 0.5) * 30;
-                const midX = rightInner + rightWidth * (0.36 + Math.random() * 0.22);
-                const bumpOffset = -Math.max(12, Math.min(midX - rightInner, 62));
-                const el = document.createElement('span');
-                el.className = 'cp-fx-side-bump';
-                el.textContent = emojis[(i + 5 + Math.floor(Math.random() * 3)) % emojis.length];
-                el.style.left = Math.round(midX) + 'px';
-                el.style.top = Math.round(y) + 'px';
-                el.style.setProperty('--cp-start-x', Math.round(W - midX + 36) + 'px');
-                el.style.setProperty('--cp-bump-x', Math.round(bumpOffset) + 'px');
-                el.style.setProperty('--cp-size', (rightWidth < 90 ? 26 : (32 + Math.random() * 14)).toFixed(0) + 'px');
-                el.style.setProperty('--cp-dur', (1350 + Math.random() * 420).toFixed(0) + 'ms');
-                el.style.setProperty('--cp-delay', Math.round(Math.random() * 200) + 'ms');
-                layer.appendChild(el);
+            spawnLane(leftMin, leftMax, 0, perSide, 1);
+            spawnLane(rightMin, rightMax, perSide, perSide, -1);
+
+            // Fade in gently
+            requestAnimationFrame(() => { sprites.forEach(s => { s.el.style.opacity = '0.92'; }); });
+
+            // Tasteful mini-slogan pill in the left lane (if there's room)
+            const leftW = leftMax - leftMin;
+            if (leftW >= 100) {
+                const sl = document.createElement('div');
+                sl.className = 'cp-fx-slogan st-' + status;
+                sl.textContent = chosenSlogan;
+                sl.style.left = Math.round(leftMin + leftW / 2) + 'px';
+                sl.style.top = Math.round(H * 0.5) + 'px';
+                sl.style.setProperty('--cp-slogan-max', Math.min(195, Math.max(105, leftW - 12)) + 'px');
+                sl.style.animationDuration = '3200ms';
+                layer.appendChild(sl);
             }
 
-            // Confetti ribbons shooting strictly from the LEFT & RIGHT side edges when Learned!
-            if (status === 'learned') {
-                const colors = ['#10b981', '#34d399', '#fbbf24', '#38bdf8', '#a78bfa', '#fb7185', '#f97316'];
-                [0.28, 0.72].forEach(yf => {
-                    for (let i = 0; i < 8; i++) {
-                        // Left cannon
-                        const pl = document.createElement('span');
-                        pl.className = 'cp-fx-confetti';
-                        const al = (-0.85 + Math.random() * 1.4);
-                        const dl = Math.min(leftWidth + 10, 60 + Math.random() * 95);
-                        pl.style.left = '12px';
-                        pl.style.top = Math.round(H * yf) + 'px';
-                        pl.style.background = colors[i % colors.length];
-                        pl.style.setProperty('--cp-dx', (Math.cos(al) * dl).toFixed(1) + 'px');
-                        pl.style.setProperty('--cp-dy', (Math.sin(al) * dl).toFixed(1) + 'px');
-                        pl.style.setProperty('--cp-rot', ((Math.random() - 0.5) * 760).toFixed(0) + 'deg');
-                        pl.style.setProperty('--cp-dur', (950 + Math.random() * 420).toFixed(0) + 'ms');
-                        layer.appendChild(pl);
-                        // Right cannon
-                        const pr = document.createElement('span');
-                        pr.className = 'cp-fx-confetti';
-                        const ar = (Math.PI - 0.55 + Math.random() * 1.4);
-                        const dr = Math.min(rightWidth + 10, 60 + Math.random() * 95);
-                        pr.style.left = (W - 12) + 'px';
-                        pr.style.top = Math.round(H * yf) + 'px';
-                        pr.style.background = colors[(i + 3) % colors.length];
-                        pr.style.setProperty('--cp-dx', (Math.cos(ar) * dr).toFixed(1) + 'px');
-                        pr.style.setProperty('--cp-dy', (Math.sin(ar) * dr).toFixed(1) + 'px');
-                        pr.style.setProperty('--cp-rot', ((Math.random() - 0.5) * 760).toFixed(0) + 'deg');
-                        pr.style.setProperty('--cp-dur', (950 + Math.random() * 420).toFixed(0) + 'ms');
-                        layer.appendChild(pr);
-                    }
+            const startTime = performance.now();
+            const duration = 3600;
+            let fading = false;
+
+            function tick(now) {
+                const elapsed = now - startTime;
+                sprites.forEach(s => {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    let bounced = false;
+                    if (s.x <= s.minX) { s.x = s.minX; s.vx = Math.abs(s.vx); bounced = true; }
+                    else if (s.x >= s.maxX) { s.x = s.maxX; s.vx = -Math.abs(s.vx); bounced = true; }
+                    if (s.y <= s.minY) { s.y = s.minY; s.vy = Math.abs(s.vy); bounced = true; }
+                    else if (s.y >= s.maxY) { s.y = s.maxY; s.vy = -Math.abs(s.vy); bounced = true; }
+                    if (bounced) { s.pop = 1.18; s.spin = -s.spin; }
+                    s.pop += (1 - s.pop) * 0.12;
+                    s.rot += s.spin;
+                    s.el.style.transform = 'translate(' + s.x.toFixed(1) + 'px, ' + s.y.toFixed(1) + 'px) translate(-50%, -50%) rotate(' + s.rot.toFixed(1) + 'deg) scale(' + s.pop.toFixed(2) + ')';
                 });
-            }
 
-            // Cute playful mini-slogan pill strictly inside the wider side lane (if >= 110px wide)
-            if (leftWidth >= 110) {
-                const s = document.createElement('div');
-                s.className = 'cp-fx-slogan st-' + status;
-                s.textContent = chosenSlogan;
-                s.style.left = Math.round(leftOuter + leftWidth / 2) + 'px';
-                s.style.top = Math.round(H * 0.5) + 'px';
-                s.style.setProperty('--cp-slogan-max', Math.min(185, Math.max(105, leftWidth - 16)) + 'px');
-                layer.appendChild(s);
+                if (elapsed > duration - 700 && !fading) {
+                    fading = true;
+                    sprites.forEach(s => { s.el.style.opacity = '0'; });
+                }
+                if (elapsed < duration && document.body.contains(layer)) {
+                    window.__cpFxRaf = requestAnimationFrame(tick);
+                } else {
+                    window.__cpFxRaf = 0;
+                    layer.remove();
+                }
             }
-
-            setTimeout(() => { layer.remove(); }, 2050);
+            window.__cpFxRaf = requestAnimationFrame(tick);
         } catch (_e) {}
     }
 
