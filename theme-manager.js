@@ -11,7 +11,7 @@
  *         * Bottom:    Animated rising liquid wave (0%-100%) -> opens seamless 7-chapter circular modal
  *     - Chapter pages (1.html - 7.html):
  *         * Soft emerald-green sidebar tint for learned sub-chapters (and soft amber for review-later)
- *         * 3-state status selector (✓ נלמד | 🔖 לחזרה בהמשך | ○ לא נלמד) between Previous and Next buttons
+ *         * 3-state status selector (✓ נלמד | 🔖 לחזרה בהמשך | ✕ לא נלמד) between Previous and Next buttons
  *         * Automatic tracking of last visited unit + sub-chapter & deep-link hash support (#tab-...)
  *         * Live cross-tab synchronization via localStorage storage events
  */
@@ -2335,14 +2335,14 @@
             .cp-subtab-row[data-exam-row] {
                 position: relative;
                 border-radius: 16px;
-                padding: 9px 12px;
+                padding: 8px 12px;
                 border-width: 1.5px;
                 transition: background 0.36s cubic-bezier(0.22, 1, 0.36, 1),
                             border-color 0.3s ease,
                             box-shadow 0.35s ease,
                             transform 0.22s ease;
                 flex-shrink: 0;
-                min-height: 54px;
+                min-height: 50px;
             }
             .cp-subtab-row[data-exam-row]::before {
                 content: '';
@@ -2468,6 +2468,194 @@
             .cp-exam-mood-badge.st-unlearned { color: #be123c; background: rgba(255, 228, 230, 0.9); border: 1px solid rgba(244, 63, 94, 0.28); }
             .cp-exam-mood-badge.st-review    { color: #92400e; background: rgba(254, 243, 199, 0.95); border: 1px solid rgba(245, 158, 11, 0.45); }
             .cp-exam-mood-badge.st-learned   { color: #065f46; background: rgba(209, 250, 229, 0.95); border: 1px solid rgba(16, 185, 129, 0.45); }
+
+
+            /* ============================================================
+               UNIFIED ROUNDED 3-STATE MOOD FOR STUDY UNITS & CELEBRATION FX
+               ============================================================ */
+            .cp-subtab-row[data-unit-row] {
+                position: relative;
+                border-radius: 16px;
+                padding: 8px 12px;
+                border-width: 1.5px;
+                flex-shrink: 0;
+                min-height: 46px;
+                transition: background 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                            border-color 0.3s ease,
+                            box-shadow 0.35s ease,
+                            transform 0.22s ease;
+            }
+            .cp-subtab-row[data-unit-row]::before {
+                content: '';
+                position: absolute;
+                top: 6px;
+                bottom: 6px;
+                right: 0;
+                width: 4px;
+                border-radius: 9999px;
+                background: #e11d48;
+                opacity: 0.32;
+                transition: background 0.32s ease, opacity 0.32s ease, box-shadow 0.32s ease;
+            }
+            .cp-subtab-row[data-unit-row].st-unlearned {
+                background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+                border-color: rgba(244, 63, 94, 0.28);
+            }
+            .cp-subtab-row[data-unit-row].st-review {
+                background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 100%);
+                border-color: rgba(245, 158, 11, 0.58);
+                box-shadow: 0 6px 18px -8px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255,255,255,0.85);
+            }
+            .cp-subtab-row[data-unit-row].st-review::before {
+                background: linear-gradient(180deg, #fbbf24, #d97706);
+                opacity: 0.95;
+                box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+            }
+            .cp-subtab-row[data-unit-row].st-learned {
+                background: linear-gradient(135deg, #f0fdf9 0%, #d1fae5 100%);
+                border-color: rgba(16, 185, 129, 0.58);
+                box-shadow: 0 6px 18px -8px rgba(16, 185, 129, 0.44), inset 0 1px 0 rgba(255,255,255,0.85);
+            }
+            .cp-subtab-row[data-unit-row].st-learned::before {
+                background: linear-gradient(180deg, #34d399, #059669);
+                opacity: 0.95;
+                box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+            }
+            .cp-subtab-row[data-unit-row].cp-mood-anim {
+                animation: cpMoodPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            /* Red X icon styling on inactive unlearned button too */
+            .cp-exam-seg .cp-exam-st-btn[data-status="not_learned"],
+            .cp-exam-seg .cp-unit-st-btn[data-status="unlearned"] {
+                color: #e11d48 !important;
+            }
+            .cp-exam-seg[data-cur="unlearned"] .cp-exam-st-btn[data-status="not_learned"],
+            .cp-exam-seg[data-cur="unlearned"] .cp-unit-st-btn[data-status="unlearned"],
+            .cp-exam-seg[data-cur="review"] .cp-exam-st-btn[data-status="review"],
+            .cp-exam-seg[data-cur="review"] .cp-unit-st-btn[data-status="review"],
+            .cp-exam-seg[data-cur="learned"] .cp-exam-st-btn[data-status="learned"],
+            .cp-exam-seg[data-cur="learned"] .cp-unit-st-btn[data-status="learned"] {
+                color: #ffffff !important;
+            }
+            .cp-exam-seg .cp-unit-st-btn {
+                position: relative;
+                z-index: 1;
+                width: 28px !important;
+                height: 26px !important;
+                border-radius: 9999px !important;
+                border: none !important;
+                background: transparent !important;
+                color: #64748b !important;
+                font-size: 0.74rem !important;
+                font-weight: 900 !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: color 0.22s ease, transform 0.18s ease;
+                padding: 0 !important;
+            }
+            .cp-exam-seg .cp-unit-st-btn:hover {
+                transform: scale(1.12);
+            }
+
+            /* Upgraded Chapter Footer Status Bar (Site-wide dynamic mood pill!) */
+            .cp-status-bar {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 5px;
+                border-radius: 9999px;
+                background: rgba(255, 255, 255, 0.94);
+                border: 1.5px solid rgba(186, 230, 253, 0.95);
+                box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.14);
+                transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            }
+            .cp-status-bar[data-cur="learned"] {
+                background: linear-gradient(135deg, #f0fdf9, #d1fae5);
+                border-color: rgba(16, 185, 129, 0.58);
+                box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.42);
+            }
+            .cp-status-bar[data-cur="review"] {
+                background: linear-gradient(135deg, #fffdf4, #fef3c7);
+                border-color: rgba(245, 158, 11, 0.6);
+                box-shadow: 0 8px 24px -8px rgba(245, 158, 11, 0.42);
+            }
+            .cp-status-bar[data-cur="unlearned"] {
+                background: linear-gradient(135deg, #ffffff, #fff1f2);
+                border-color: rgba(244, 63, 94, 0.38);
+                box-shadow: 0 6px 20px -8px rgba(225, 29, 72, 0.25);
+            }
+            .cp-status-btn {
+                border-radius: 9999px !important;
+                padding: 7px 14px !important;
+                transition: transform 0.26s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease, color 0.22s ease !important;
+            }
+            .cp-status-btn[data-status="unlearned"]:not(.active-unlearned) {
+                color: #be123c !important;
+            }
+            .cp-status-btn.active-learned {
+                background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
+                color: #ffffff !important;
+                border-color: #34d399 !important;
+                box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45) !important;
+                transform: scale(1.06) !important;
+            }
+            .cp-status-btn.active-review {
+                background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
+                color: #ffffff !important;
+                border-color: #fcd34d !important;
+                box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45) !important;
+                transform: scale(1.06) !important;
+            }
+            .cp-status-btn.active-unlearned {
+                background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%) !important;
+                color: #ffffff !important;
+                border-color: #fb7185 !important;
+                box-shadow: 0 4px 14px rgba(225, 29, 72, 0.38) !important;
+                transform: scale(1.06) !important;
+            }
+
+            /* Celebration / Emotion Burst Particles */
+            .cp-fx-layer {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 999999;
+                overflow: hidden;
+            }
+            .cp-fx-confetti {
+                position: fixed;
+                width: 8px;
+                height: 11px;
+                border-radius: 2px;
+                will-change: transform, opacity;
+                animation: cpFxBurst var(--cp-dur, 920ms) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+            }
+            .cp-fx-emoji {
+                position: fixed;
+                font-size: var(--cp-size, 22px);
+                line-height: 1;
+                user-select: none;
+                will-change: transform, opacity;
+                filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.18));
+                animation: cpFxFloat var(--cp-dur, 980ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }
+            @keyframes cpFxBurst {
+                0%   { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(1); }
+                75%  { opacity: 1; }
+                100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--cp-dx), var(--cp-dy)) rotate(var(--cp-rot)) scale(0.55); }
+            }
+            @keyframes cpFxFloat {
+                0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4) translateY(0); }
+                18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.22) translateY(-10px); }
+                65%  { opacity: 1; transform: translate(-50%, -50%) scale(1.0) translate(var(--cp-dx), var(--cp-dy)); }
+                100% { opacity: 0; transform: translate(-50%, -50%) scale(0.75) translate(var(--cp-dx), calc(var(--cp-dy) + 18px)); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .cp-fx-layer { display: none !important; }
+            }
 
             .cp-hidden-view {
                 display: none !important;
@@ -3144,7 +3332,7 @@
                 ? '<span class="cp-exam-mood-badge st-learned">✓ נלמד</span>'
                 : (ex.status === 'review'
                     ? '<span class="cp-exam-mood-badge st-review">★ לחזרה</span>'
-                    : '<span class="cp-exam-mood-badge st-unlearned">○ לא נלמד</span>');
+                    : '<span class="cp-exam-mood-badge st-unlearned">✕ לא נלמד</span>');
             const poolTag = EXAMS_CONFIG.pools.length > 1
                 ? `<span style="font-size:0.62rem; font-weight:800; color:#0f766e; background:#ccfbf1; padding:1px 6px; border-radius:9999px;">${ex.poolId}</span>`
                 : '';
@@ -3156,12 +3344,11 @@
                         <span style="display:flex; align-items:center; gap:6px; font-size:0.66rem; color:#475569; font-weight:700;">
                             ${poolTag}
                             <span>${ex.qCount} שאלות</span>
-                            ${badge}
                         </span>
                     </a>
                     <div class="cp-exam-seg" data-cur="${ex.status}">
                         <span class="cp-exam-seg-thumb" aria-hidden="true"></span>
-                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="not_learned" title="לא נלמד">○</button>
+                        <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="not_learned" title="לא נלמד">✕</button>
                         <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="review" title="לחזרה בהמשך">★</button>
                         <button type="button" class="cp-exam-st-btn" data-exam-key="${ex.statusKey}" data-exam-id="${ex.id}" data-status="learned" title="נלמד">✓</button>
                     </div>
@@ -3180,6 +3367,7 @@
                 // Animate sliding pill + row atmospheric mood shift immediately before updating stats!
                 const seg = btn.closest('.cp-exam-seg');
                 const row = btn.closest('.cp-subtab-row');
+                triggerStatusFX(btn, nextNorm);
                 if (seg) {
                     seg.setAttribute('data-cur', nextNorm);
                     seg.classList.remove('just-changed');
@@ -3192,7 +3380,7 @@
                     const badgeEl = row.querySelector('.cp-exam-mood-badge');
                     if (badgeEl) {
                         badgeEl.className = 'cp-exam-mood-badge st-' + nextNorm;
-                        badgeEl.textContent = nextNorm === 'learned' ? '✓ נלמד' : (nextNorm === 'review' ? '★ לחזרה' : '○ לא נלמד');
+                        badgeEl.textContent = nextNorm === 'learned' ? '✓ נלמד' : (nextNorm === 'review' ? '★ לחזרה' : '✕ לא נלמד');
                     }
                 }
                 setTimeout(() => {
@@ -3556,6 +3744,109 @@
         });
     }
 
+
+    function triggerStatusFX(_anchorEl, status) {
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            // Remove any previous peek burst so rapid clicks stay super crisp
+            document.querySelectorAll('.cp-fx-layer').forEach(el => el.remove());
+            const layer = document.createElement('div');
+            layer.className = 'cp-fx-layer';
+            document.body.appendChild(layer);
+
+            // Launch from the LEFT edge (never covering the toggle or list!)
+            const baseX = Math.max(46, Math.min(72, window.innerWidth * 0.055));
+            const baseY = Math.round(window.innerHeight * 0.62);
+
+            if (status === 'learned') {
+                // Confetti cannon bursting from the left edge!
+                const colors = ['#10b981', '#34d399', '#fbbf24', '#38bdf8', '#a78bfa', '#fb7185', '#f97316'];
+                for (let i = 0; i < 24; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'cp-fx-confetti';
+                    const angle = (-Math.PI * 0.46) + Math.random() * (Math.PI * 0.42);
+                    const dist = 70 + Math.random() * 145;
+                    const dx = Math.cos(angle) * dist + 14;
+                    const dy = Math.sin(angle) * dist + 20;
+                    const rot = (Math.random() - 0.5) * 760;
+                    p.style.left = (baseX - 10) + 'px';
+                    p.style.top = (baseY + 26) + 'px';
+                    p.style.background = colors[i % colors.length];
+                    p.style.borderRadius = (i % 3 === 0) ? '9999px' : '2px';
+                    p.style.setProperty('--cp-dx', dx.toFixed(1) + 'px');
+                    p.style.setProperty('--cp-dy', dy.toFixed(1) + 'px');
+                    p.style.setProperty('--cp-rot', rot.toFixed(0) + 'deg');
+                    p.style.setProperty('--cp-dur', (820 + Math.random() * 420).toFixed(0) + 'ms');
+                    layer.appendChild(p);
+                }
+                const mascot = document.createElement('span');
+                mascot.className = 'cp-fx-emoji';
+                mascot.textContent = '🥳';
+                mascot.style.left = baseX + 'px';
+                mascot.style.top = baseY + 'px';
+                mascot.style.setProperty('--cp-dx', '28px');
+                mascot.style.setProperty('--cp-dy', '-36px');
+                mascot.style.setProperty('--cp-size', '52px');
+                mascot.style.setProperty('--cp-dur', '1150ms');
+                layer.appendChild(mascot);
+                const popper = document.createElement('span');
+                popper.className = 'cp-fx-emoji';
+                popper.textContent = '🎉';
+                popper.style.left = (baseX + 34) + 'px';
+                popper.style.top = (baseY - 12) + 'px';
+                popper.style.setProperty('--cp-dx', '56px');
+                popper.style.setProperty('--cp-dy', '-60px');
+                popper.style.setProperty('--cp-size', '30px');
+                popper.style.setProperty('--cp-dur', '1050ms');
+                layer.appendChild(popper);
+            } else if (status === 'review') {
+                // Cute importance smiley + twinkling golden stars peeking from the left edge!
+                const items = [
+                    { ch: '🤓', ox: 0, oy: 0, dx: 26, dy: -26, size: 52, dur: 1180 },
+                    { ch: '⭐', ox: 28, oy: -28, dx: 54, dy: -66, size: 24, dur: 1020 },
+                    { ch: '✨', ox: 36, oy: 6, dx: 70, dy: -26, size: 26, dur: 980 },
+                    { ch: '⭐', ox: -6, oy: -32, dx: 18, dy: -82, size: 20, dur: 1080 },
+                    { ch: '💡', ox: 18, oy: -44, dx: 42, dy: -94, size: 24, dur: 1120 }
+                ];
+                items.forEach(it => {
+                    const e = document.createElement('span');
+                    e.className = 'cp-fx-emoji';
+                    e.textContent = it.ch;
+                    e.style.left = (baseX + it.ox) + 'px';
+                    e.style.top = (baseY + it.oy) + 'px';
+                    e.style.setProperty('--cp-dx', it.dx + 'px');
+                    e.style.setProperty('--cp-dy', it.dy + 'px');
+                    e.style.setProperty('--cp-size', it.size + 'px');
+                    e.style.setProperty('--cp-dur', it.dur + 'ms');
+                    layer.appendChild(e);
+                });
+            } else {
+                // Playful comedic teary smiley + cute little cartoon teardrops peeking from the left edge!
+                const items = [
+                    { ch: '🥲', ox: 0, oy: 0, dx: 22, dy: -16, size: 52, dur: 1200 },
+                    { ch: '💧', ox: 28, oy: -4, dx: 64, dy: 28, size: 22, dur: 980 },
+                    { ch: '💧', ox: 18, oy: -12, dx: 46, dy: 44, size: 18, dur: 1060 },
+                    { ch: '💧', ox: -8, oy: -6, dx: -16, dy: 34, size: 18, dur: 1020 },
+                    { ch: '💧', ox: 34, oy: -20, dx: 76, dy: 4, size: 16, dur: 940 }
+                ];
+                items.forEach(it => {
+                    const e = document.createElement('span');
+                    e.className = 'cp-fx-emoji';
+                    e.textContent = it.ch;
+                    e.style.left = (baseX + it.ox) + 'px';
+                    e.style.top = (baseY + it.oy) + 'px';
+                    e.style.setProperty('--cp-dx', it.dx + 'px');
+                    e.style.setProperty('--cp-dy', it.dy + 'px');
+                    e.style.setProperty('--cp-size', it.size + 'px');
+                    e.style.setProperty('--cp-dur', it.dur + 'ms');
+                    layer.appendChild(e);
+                });
+            }
+
+            setTimeout(() => { layer.remove(); }, 1320);
+        } catch (_e) {}
+    }
+
     function renderInspectorPanel(state, stats, activeUnitId) {
         const titleEl = document.getElementById('cp-inspector-title');
         const unitPillsEl = document.getElementById('cp-unit-pills');
@@ -3630,31 +3921,53 @@
                 shownCount++;
                 const st = getTabStatus(state, uStat.unit.id, tab.id);
                 const row = document.createElement('div');
-                row.className = 'cp-subtab-row' + (st === 'learned' ? ' st-learned' : (st === 'review' ? ' st-review' : ''));
+                row.className = 'cp-subtab-row ' + (st === 'learned' ? 'st-learned' : (st === 'review' ? 'st-review' : 'st-unlearned'));
+                row.setAttribute('data-unit-row', uStat.unit.id + ':' + tab.id);
 
                 const statusBadge = st === 'learned'
-                    ? '<span style="font-size:0.68rem; font-weight:900; color:#047857; background:rgba(16,185,129,0.16); padding:2px 8px; border-radius:9999px;">✓ נלמד</span>'
+                    ? '<span class="cp-exam-mood-badge st-learned">✓ נלמד</span>'
                     : st === 'review'
-                        ? '<span style="font-size:0.68rem; font-weight:900; color:#b45309; background:rgba(245,158,11,0.18); padding:2px 8px; border-radius:9999px;">🔖 לחזרה</span>'
-                        : '<span style="font-size:0.68rem; font-weight:800; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:9999px;">○ לא נלמד</span>';
+                        ? '<span class="cp-exam-mood-badge st-review">★ לחזרה</span>'
+                        : '<span class="cp-exam-mood-badge st-unlearned">✕ לא נלמד</span>';
 
                 row.innerHTML = `
-                    <a href="${uStat.unit.file}#${tab.id}" style="flex:1; min-width:0; text-decoration:none; color:#0f172a; font-size:0.78rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="מעבר אל ${tab.label}">
-                        ${tab.label}
+                    <a href="${uStat.unit.file}#${tab.id}" style="flex:1; min-width:0; text-decoration:none; color:#0f172a; display:flex; flex-direction:column; gap:3px;" title="מעבר אל ${tab.label}">
+                        <span style="font-size:0.78rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${tab.label}</span>
                     </a>
-                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                        <button type="button" class="cp-quick-cycle-btn" title="לחיצה להחלפת סטטוס (נלמד / לחזרה / לא נלמד)"
-                            style="border:none; background:transparent; cursor:pointer; padding:0;">
-                            ${statusBadge}
-                        </button>
+                    <div class="cp-exam-seg" data-cur="${st}">
+                        <span class="cp-exam-seg-thumb" aria-hidden="true"></span>
+                        <button type="button" class="cp-unit-st-btn" data-status="unlearned" title="לא נלמד">✕</button>
+                        <button type="button" class="cp-unit-st-btn" data-status="review" title="לחזרה בהמשך">★</button>
+                        <button type="button" class="cp-unit-st-btn" data-status="learned" title="נלמד">✓</button>
                     </div>
                 `;
 
-                row.querySelector('.cp-quick-cycle-btn').addEventListener('click', function () {
-                    const next = st === 'unlearned' ? 'learned' : (st === 'learned' ? 'review' : 'unlearned');
-                    setTabStatus(uStat.unit.id, tab.id, next);
-                    updateControlHub();
-                    renderProgressModalContent(false);
+                row.querySelectorAll('.cp-unit-st-btn').forEach(btn => {
+                    btn.addEventListener('click', function (ev) {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        const next = btn.getAttribute('data-status') || 'unlearned';
+                        setTabStatus(uStat.unit.id, tab.id, next);
+                        triggerStatusFX(btn, next);
+                        const seg = row.querySelector('.cp-exam-seg');
+                        if (seg) {
+                            seg.setAttribute('data-cur', next);
+                            seg.classList.remove('just-changed');
+                            void seg.offsetWidth;
+                            seg.classList.add('just-changed');
+                        }
+                        row.classList.remove('st-unlearned', 'st-review', 'st-learned', 'cp-mood-anim');
+                        row.classList.add('st-' + next, 'cp-mood-anim');
+                        const badgeEl = row.querySelector('.cp-exam-mood-badge');
+                        if (badgeEl) {
+                            badgeEl.className = 'cp-exam-mood-badge st-' + next;
+                            badgeEl.textContent = next === 'learned' ? '✓ נלמד' : (next === 'review' ? '★ לחזרה' : '✕ לא נלמד');
+                        }
+                        setTimeout(() => {
+                            updateControlHub();
+                            renderProgressModalContent(false);
+                        }, 310);
+                    });
                 });
 
                 listEl.appendChild(row);
@@ -3703,7 +4016,7 @@
                 btn.classList.add('cp-nav-review');
                 badge = document.createElement('span');
                 badge.className = 'cp-nav-badge cp-nav-badge-review';
-                badge.textContent = '🔖';
+                badge.textContent = '★';
                 badge.title = 'פרק זה סומן לחזרה בהמשך';
                 btn.appendChild(badge);
             }
@@ -3720,6 +4033,7 @@
         document.querySelectorAll('.cp-status-bar[data-tab-id]').forEach(bar => {
             const tabId = bar.getAttribute('data-tab-id');
             const st = getTabStatus(state, unit.id, tabId);
+            bar.setAttribute('data-cur', st);
             bar.querySelectorAll('.cp-status-btn').forEach(btn => {
                 const val = btn.getAttribute('data-status');
                 btn.classList.remove('active-learned', 'active-review', 'active-unlearned');
@@ -3742,8 +4056,8 @@
 
         const options = [
             { value: 'learned', icon: '✓', label: 'נלמד' },
-            { value: 'review', icon: '🔖', label: 'לחזרה בהמשך' },
-            { value: 'unlearned', icon: '○', label: 'לא נלמד' }
+            { value: 'review', icon: '★', label: 'לחזרה בהמשך' },
+            { value: 'unlearned', icon: '✕', label: 'לא נלמד' }
         ];
 
         options.forEach(opt => {
@@ -3755,6 +4069,8 @@
             btn.addEventListener('click', function (e) {
                 e.stopPropagation();
                 setTabStatus(unit.id, tabId, opt.value);
+                bar.setAttribute('data-cur', opt.value);
+                triggerStatusFX(btn, opt.value);
                 // Unconditionally hide any redundant outer prevTab()/nextTab() bar sitting outside sections in <main>
         // (e.g. Linear 1 ch.9 / Infi 1 ch.6) when per-section standardized footers are present!
         const mainForOuter = document.querySelector('main');
