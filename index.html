@@ -1253,6 +1253,316 @@
         });
     </script>
     <script src="ai_widget.js"></script>
+    <!-- ============================================================= -->
+    <!-- חלונית מודאל (מהכניסה ה-2, עד פעם ביום, מקסימום פעמיים): תוסף Chrome לאו"פ -->
+    <!-- ============================================================= -->
+    <style>
+        @keyframes extModalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .ext-animate-pop {
+            animation: extModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes extSoftPulseGlow {
+            0%, 100% { box-shadow: 0 10px 28px rgba(2, 132, 199, 0.32); }
+            50% { box-shadow: 0 14px 36px rgba(79, 70, 229, 0.45); }
+        }
+        .ext-btn-chrome-glow {
+            animation: extSoftPulseGlow 2.8s ease-in-out infinite;
+        }
+        @keyframes extSubtleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .ext-animate-float {
+            animation: extSubtleFloat 3s ease-in-out infinite;
+        }
+    </style>
+
+    <div id="modal-chrome-extension"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="ext-modal-title"
+         class="fixed inset-0 z-[100001] hidden items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md">
+        <article class="relative w-full max-w-xl max-h-[92vh] bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl shadow-[0_24px_70px_rgba(15,23,42,0.35)] overflow-hidden flex flex-col ext-animate-pop text-right font-sans">
+            <!-- פס צבע עליון דקורטיבי -->
+            <div class="h-1.5 w-full bg-gradient-to-l from-sky-500 via-blue-600 to-indigo-600 shrink-0"></div>
+
+            <!-- כפתור סגירה עליון -->
+            <button type="button"
+                    onclick="closeChromeExtModal()"
+                    aria-label="סגירת ההודעה"
+                    title="סגירה"
+                    class="absolute top-4 left-4 z-20 w-8 h-8 rounded-full bg-slate-100/90 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-all hover:scale-105 cursor-pointer shadow-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+
+            <!-- תוכן החלונית -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-4">
+                <!-- תגית וכותרת -->
+                <div class="flex flex-col items-center text-center pt-1">
+                    <div class="relative mb-3 ext-animate-float">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 border border-white/40">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+                                <line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-amber-400 text-slate-900 border-2 border-white flex items-center justify-center shadow-sm">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[11px] font-extrabold tracking-wide mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        חדש! תוסף Chrome למחשב
+                    </span>
+
+                    <h3 id="ext-modal-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
+                        ניהול קורסים ועזר לאו״פ 🚀
+                    </h3>
+                </div>
+
+                <!-- גוף ההודעה -->
+                <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                    <p class="text-center font-bold text-slate-800 text-sm sm:text-base">
+                        היי חברים! 👋
+                    </p>
+                    <p>
+                        לאחרונה פיתחתי, בנוסף לאתרים, גם <strong>תוסף יעיל ושימושי לגוגל כרום למחשב</strong> 💻✨
+                        מטרת התוסף היא להקל על השליטה והגישה לקורסים, ולתזכר אתכם בנוגע לכל מה שחשוב במהלך הסמסטר:
+                    </p>
+
+                    <!-- גריד יתרונות קצר -->
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-sky-50/80 border border-sky-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📝</span>
+                            <span>מטלות והגשות</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50/80 border border-indigo-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📅</span>
+                            <span>אירועים קרובים</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50/80 border border-emerald-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">🎓</span>
+                            <span>הרשמה לבחינות</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📊</span>
+                            <span>מעקב אחר ציונים</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        אני בטוח שהתוסף יעזור מאוד לכולם כאן! 💪😊
+                        אשמח ממש שתורידו, ובעיקר <strong>תעדכנו אותי אם מצאתם באגים, טעויות</strong> או כל דבר שלדעתכם אפשר להוסיף, לשפר ולתקן 🛠️💬
+                    </p>
+                    <p class="text-slate-600 text-[11px] sm:text-xs">
+                        הגרסה עברה כבר כמה וכמה בדיקות, אבל עדיין — כל עין נוספת תעזור לי המון! 🙏
+                    </p>
+                </div>
+
+                <!-- כפתורי פעולה -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <a href="https://chromewebstore.google.com/detail/%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%A1%D7%99%D7%9D-%D7%95%D7%A2%D7%96%D7%A8-%D7%9C%D7%90%D7%95%D7%B4%D7%A4-%E2%80%94/pfjboiondopdfnebbocbhbfgalkhhmff?utm_source=item-share-cb"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="ext-btn-chrome-glow w-full py-3 px-5 rounded-2xl bg-gradient-to-l from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-600 hover:via-blue-700 hover:to-indigo-700 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.99]">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+                            <line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/>
+                        </svg>
+                        <span>להורדת התוסף בחנות Chrome</span>
+                        <svg class="w-3.5 h-3.5 opacity-90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        </svg>
+                    </a>
+
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <a href="https://wa.me/972586736525"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 448 512" aria-hidden="true">
+                                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                            </svg>
+                            <span>דיווח על באג / הצעה</span>
+                        </a>
+                        <button type="button"
+                                onclick="closeChromeExtModal()"
+                                class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/80 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+                            המשך לאתר הקורס
+                        </button>
+                    </div>
+                </div>
+
+                <!-- תיבת הדגשה תחתונה לדירוג והמשך -->
+                <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300/90 px-4 py-3 text-center shadow-sm">
+                    <div class="text-base tracking-widest mb-1" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+                    <p class="text-xs sm:text-sm font-black text-amber-950 leading-snug">
+                        לאחר ההתקנה, אשמח ממש שתדרגו ותקפידו לכתוב ולעדכן בהמשך! 🌟
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        (function () {
+            const CONFIG = {
+                stateKey: 'chrome_ext_popup_state_20229_v2',
+                sessionKey: 'chrome_ext_popup_session_20229_v2',
+                oldV1Key: '',
+                firstVisitKeys: ['lin2_modal_first_seen_ts'],
+                welcomeShownKeys: ['lin2_welcome_modal_shown'],
+                visitCountKeys: [],
+                minVisitToShow: 2,
+                maxShows: 2
+            };
+
+            function getLocalDayKey() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function closeChromeExtModal() {
+                const m = document.getElementById('modal-chrome-extension');
+                if (m) {
+                    m.classList.add('hidden');
+                    m.classList.remove('flex');
+                }
+                document.body.classList.remove('overflow-hidden');
+            }
+            window.closeChromeExtModal = closeChromeExtModal;
+
+            function evaluateChromeExtPopup(checkedBeforeDomReady) {
+                let state = null;
+                let stateExisted = false;
+                const now = Date.now();
+                const today = getLocalDayKey();
+
+                try {
+                    const testKey = '__ext_ls_test__';
+                    localStorage.setItem(testKey, '1');
+                    localStorage.removeItem(testKey);
+
+                    const raw = localStorage.getItem(CONFIG.stateKey);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            stateExisted = true;
+                            state = {
+                                visits: Math.max(0, parseInt(parsed.visits, 10) || 0),
+                                shownCount: Math.max(0, parseInt(parsed.shownCount, 10) || 0),
+                                lastShownDay: typeof parsed.lastShownDay === 'string' ? parsed.lastShownDay : ''
+                            };
+                        }
+                    }
+                    if (!state) {
+                        state = { visits: 0, shownCount: 0, lastShownDay: '' };
+                    }
+
+                    // חיבור למעקב הקיים בדפדפן (ללא קוקיז) עבור משתמשים חוזרים
+                    if (!stateExisted) {
+                        let isReturning = false;
+
+                        for (let i = 0; i < CONFIG.firstVisitKeys.length; i++) {
+                            const ts = parseInt(localStorage.getItem(CONFIG.firstVisitKeys[i]) || '0', 10);
+                            if (ts > 0 && !isNaN(ts) && (now - ts) > 60 * 1000) {
+                                isReturning = true;
+                            }
+                        }
+
+                        for (let i = 0; i < CONFIG.visitCountKeys.length; i++) {
+                            const vc = parseInt(localStorage.getItem(CONFIG.visitCountKeys[i]) || '0', 10);
+                            if (vc >= 2 && !isNaN(vc)) {
+                                state.visits = Math.max(state.visits, vc - 1);
+                                isReturning = true;
+                            }
+                        }
+
+                        if (checkedBeforeDomReady) {
+                            for (let i = 0; i < CONFIG.welcomeShownKeys.length; i++) {
+                                if (localStorage.getItem(CONFIG.welcomeShownKeys[i]) === 'true') {
+                                    isReturning = true;
+                                }
+                            }
+                        }
+
+                        if (isReturning) {
+                            state.visits = Math.max(state.visits, 1);
+                        }
+
+                        if (CONFIG.oldV1Key && localStorage.getItem(CONFIG.oldV1Key) === 'true') {
+                            state.visits = Math.max(state.visits, 1);
+                            state.shownCount = Math.max(state.shownCount, 1);
+                            state.lastShownDay = today;
+                        }
+                    }
+
+                    let countedThisSession = false;
+                    try {
+                        countedThisSession = sessionStorage.getItem(CONFIG.sessionKey) === '1';
+                        if (!countedThisSession) {
+                            state.visits += 1;
+                            sessionStorage.setItem(CONFIG.sessionKey, '1');
+                        }
+                    } catch (se) {
+                        state.visits += 1;
+                    }
+
+                    const shouldShow = (
+                        state.visits >= CONFIG.minVisitToShow &&
+                        state.shownCount < CONFIG.maxShows &&
+                        state.lastShownDay !== today
+                    );
+
+                    if (shouldShow) {
+                        state.shownCount += 1;
+                        state.lastShownDay = today;
+                    }
+
+                    localStorage.setItem(CONFIG.stateKey, JSON.stringify(state));
+
+                    if (!shouldShow) return;
+                } catch (e) {
+                    return;
+                }
+
+                const showNow = function () {
+                    const m = document.getElementById('modal-chrome-extension');
+                    if (m) {
+                        m.classList.remove('hidden');
+                        m.classList.add('flex');
+                        document.body.classList.add('overflow-hidden');
+                    }
+                };
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', showNow);
+                } else {
+                    showNow();
+                }
+            }
+
+            const checkedBeforeDomReady = document.readyState === 'loading';
+            evaluateChromeExtPopup(checkedBeforeDomReady);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeChromeExtModal();
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
