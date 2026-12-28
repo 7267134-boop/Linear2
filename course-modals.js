@@ -991,6 +991,16 @@
     };
 
 
+    function isChromeExtPopupBlocking() {
+        try {
+            if (window.__chromeExtPopupShownThisLoad === true) return true;
+            const extEl = document.getElementById('modal-chrome-extension');
+            return !!(extEl && !extEl.classList.contains('hidden'));
+        } catch (e) {
+            return false;
+        }
+    }
+
     function evaluateTriggers() {
         try {
             if (!isMainPage()) return;
@@ -1003,12 +1013,17 @@
                 localStorage.setItem(STORAGE_KEYS.FIRST_VISIT, firstVisitTs.toString());
             }
 
+            // מניעת התנגשות: אם הודעת תוסף ה-Chrome מוצגת/מתוכננת בכניסה זו, דחה את המודאל לכניסה הבאה
+            if (isChromeExtPopupBlocking()) return;
+
             const welcomeShown = localStorage.getItem(STORAGE_KEYS.WELCOME_SHOWN) === 'true';
 
             // תרחיש 1: כניסה ראשונה אי-פעם לעמוד הראשי של האתר בלבד
             if (!welcomeShown) {
-                localStorage.setItem(STORAGE_KEYS.WELCOME_SHOWN, 'true');
+                window.__courseModalScheduledThisLoad = true;
                 setTimeout(() => {
+                    if (isChromeExtPopupBlocking()) return;
+                    try { localStorage.setItem(STORAGE_KEYS.WELCOME_SHOWN, 'true'); } catch (e) {}
                     createWelcomeModal();
                 }, 800);
                 return;
@@ -1021,8 +1036,10 @@
             if (timeSinceFirstVisit >= ONE_DAY_MS) {
                 const timeSinceLastShare = now - lastShareTs;
                 if (!lastShareTs || isNaN(lastShareTs) || timeSinceLastShare >= FIVE_DAYS_MS) {
-                    localStorage.setItem(STORAGE_KEYS.SHARE_LAST_SHOWN, now.toString());
+                    window.__courseModalScheduledThisLoad = true;
                     setTimeout(() => {
+                        if (isChromeExtPopupBlocking()) return;
+                        try { localStorage.setItem(STORAGE_KEYS.SHARE_LAST_SHOWN, Date.now().toString()); } catch (e) {}
                         createShareModal();
                     }, 1200);
                 }

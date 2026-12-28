@@ -18,7 +18,7 @@
 
     <!-- Theme Manager & Course Modals -->
     <script src="theme-manager.js"></script>
-    <script src="course-modals.js?v=20261130"></script>
+    <script src="course-modals.js?v=20261228"></script>
 
     <!-- Google Fonts: Gveret Levin (Handwriting), Heebo, Rubik, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1520,12 +1520,14 @@
                     }
 
                     const shouldShow = (
+                        window.__courseModalScheduledThisLoad !== true &&
                         state.visits >= CONFIG.minVisitToShow &&
                         state.shownCount < CONFIG.maxShows &&
                         state.lastShownDay !== today
                     );
 
                     if (shouldShow) {
+                        window.__chromeExtPopupShownThisLoad = true;
                         state.shownCount += 1;
                         state.lastShownDay = today;
                     }
